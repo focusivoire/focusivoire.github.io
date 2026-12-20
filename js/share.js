@@ -1,6 +1,6 @@
 // "Partager sur WhatsApp": opens WhatsApp (app on phones, web on computers) with a ready message.
 
-const SITE = "https://focusivoire.github.io/";
+const SITE = "https://focusivoire.com/";
 
 /** WhatsApp link with the message and the page address on its own line. */
 export function whatsappLink(message, page) {

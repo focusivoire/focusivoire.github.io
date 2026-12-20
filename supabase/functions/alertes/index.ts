@@ -6,7 +6,7 @@ import webpush from "npm:web-push@3.6.7";
 
 // Public half of the signing key; the browser uses the same one (js/alertes.js).
 const VAPID_PUBLIC = "BCW0pbUyJ5SuOk0YxBzBEudkoY_Hpq4NKXd_n0EjlXKk37QjlfXPqJ60koTEm6p1pqOdSJ5PCqF7rLU5xw6-d7o";
-const SITE = "https://focusivoire.github.io/";
+const SITE = "https://focusivoire.com/";
 
 type Doc = { id: string; title: string };
 type Probleme = { id: string; titre: string };

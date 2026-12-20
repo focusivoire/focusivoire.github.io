@@ -38,7 +38,7 @@ Tests : `cd tests && npm install && npm test`.
 1. Créez un compte et un projet gratuit (région Europe). Aucune carte n'est demandée pour l'offre gratuite.
 2. **SQL Editor** : collez et exécutez `supabase/migrations/20261214150000_bibliotheque.sql`.
 3. **Edge Functions** : créez une fonction `bibliotheque` avec les fichiers `index.ts` et `stamp.ts` (ou `npx supabase functions deploy bibliotheque`).
-4. **Authentication > URL Configuration** : Site URL `https://focusivoire.github.io`, et ajoutez `https://focusivoire.github.io/**` aux Redirect URLs.
+4. **Authentication > URL Configuration** : Site URL `https://focusivoire.com`, et ajoutez `https://focusivoire.com/**` aux Redirect URLs.
 5. **Authentication > Providers** : activez Google (identifiants OAuth créés dans Google Cloud Console, gratuit) ; le lien par e-mail est actif par défaut.
 6. Copiez l'URL du projet et la clé publique (publishable / anon) dans `js/supabase-config.js`.
 7. Dans le SQL Editor : `insert into public.admin_emails values ('votre@adresse');`. Ce compte devient administrateur à sa première connexion (pour un compte déjà créé : `update public.profiles set role = 'admin' where email = 'votre@adresse';`).
@@ -47,4 +47,4 @@ Limites de l'offre gratuite : 1 Go de fichiers, 5 Go téléchargés par mois, mi
 
 ## Adresse du site
 
-https://focusivoire.github.io/
+https://focusivoire.com/
