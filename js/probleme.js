@@ -108,9 +108,8 @@ async function send(e, p) {
 }
 
 function winnerLine(p) {
-  return p.gagnant_nom
-    ? `<p class="winner">🏆 Meilleure solution : <strong>${esc(p.gagnant_nom)}</strong></p>`
-    : `<p class="small">Le gagnant sera annoncé ici très bientôt.</p>`;
+  if (p.gagnant_nom) return `<p class="winner">🏆 Meilleure solution : <strong>${esc(p.gagnant_nom)}</strong></p>`;
+  return `<p class="small">${p.participants ? "Le gagnant sera annoncé ici très bientôt." : "Personne n'a envoyé de solution."}</p>`;
 }
 
 function solutionBlock(p) {
