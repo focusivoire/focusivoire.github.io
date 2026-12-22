@@ -1,4 +1,4 @@
-// Small helpers for the problem of the week (kept apart so the tests can import them).
+// Small helpers for the problem of the day (kept apart so the tests can import them).
 
 const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",

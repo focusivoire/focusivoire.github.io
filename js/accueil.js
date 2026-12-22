@@ -1,4 +1,4 @@
-// Home page: the problem-of-the-week banner shows the current puzzle's title and time left.
+// Home page: the problem-of-the-day banner shows the current puzzle's title and time left.
 import { sb } from "./app.js";
 import { timeLeft } from "./enigme.js";
 

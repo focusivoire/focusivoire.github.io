@@ -1,5 +1,5 @@
-// Problem of the week: the current puzzle, sending a scanned solution, past winners,
-// and for moderators the solutions received and the form for next week's problem.
+// Problem of the day: the current puzzle, sending a scanned solution, past winners,
+// and for moderators the solutions received and the form for the next problem.
 import { sb, currentUser, getProfile, esc, formatDate, errorText } from "./app.js";
 import { paragraphs, timeLeft } from "./enigme.js";
 import { showShare } from "./share.js";
@@ -19,10 +19,10 @@ async function load() {
   status.textContent = "Chargement…";
   const { data, error } = await sb.rpc("problemes_publics");
   if (error) {
-    status.textContent = navigator.onLine ? errorText(error) : "Le problème de la semaine s'affiche avec une connexion internet.";
+    status.textContent = navigator.onLine ? errorText(error) : "Le problème du jour s'affiche avec une connexion internet.";
     return;
   }
-  status.textContent = data.length ? "" : "Le premier problème arrive bientôt. Revenez dans quelques jours !";
+  status.textContent = data.length ? "" : "Le premier problème arrive bientôt. Revenez demain !";
   const open = data.find((p) => p.ouvert);
   const past = data.filter((p) => !p.ouvert);
   showCurrent(open || past[0]);
@@ -41,8 +41,8 @@ function showCurrent(p) {
   const people = p.participants ? ` · ${p.participants} participant${p.participants > 1 ? "s" : ""}` : "";
   $("countdown").textContent = (p.ouvert ? timeLeft(p.fin) : "Terminé") + people;
   showShare($("share"), p.ouvert
-    ? `🧩 Problème de la semaine sur FocusIvoire : « ${p.titre} ». Tu trouves la réponse ? Envoie ta solution avant la fin !`
-    : `🧩 Problème de la semaine sur FocusIvoire : « ${p.titre} ». Découvre la solution et le gagnant !`, "probleme.html");
+    ? `🧩 Problème du jour sur FocusIvoire : « ${p.titre} ». Tu trouves la réponse ? Envoie ta solution avant la fin !`
+    : `🧩 Problème du jour sur FocusIvoire : « ${p.titre} ». Découvre la solution et le gagnant !`, "probleme.html");
 }
 
 async function showParticipation(p) {
@@ -98,7 +98,7 @@ async function send(e, p) {
     if (error) throw error;
     form.reset();
     showMine(mine, p);
-    say("Merci ! Votre solution est bien arrivée. Rendez-vous à la fin de la semaine pour découvrir le gagnant.");
+    say("Merci ! Votre solution est bien arrivée. Rendez-vous après la clôture pour découvrir le gagnant.");
   } catch (err) {
     say(errorText(err));
   } finally {
@@ -131,7 +131,7 @@ function showPast(list) {
   if (!list.length) return;
   $("past").hidden = false;
   $("past-list").innerHTML = list.map((p) => `<div class="card">
-    <span class="small">Semaine du ${formatDate(p.debut)}</span>
+    <span class="small">Problème du ${formatDate(p.debut)}</span>
     <h3>${esc(p.titre)}</h3>${winnerLine(p)}${solutionBlock(p)}</div>`).join("");
 }
 

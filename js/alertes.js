@@ -1,4 +1,4 @@
-// Phone alerts: a notification when new subjects or a new problem of the week come out.
+// Phone alerts: a notification when new subjects or a new problem of the day come out.
 // The box (#alertes) offers to turn them on; the service worker (sw.js) shows them.
 import { sb } from "./app.js";
 
@@ -39,18 +39,18 @@ function show(state, message = "") {
   tip.hidden = true;
   btn.disabled = false;
   if (state === "on") {
-    text.textContent = "Alertes activées : vous serez prévenu des nouveaux sujets et de chaque nouveau problème de la semaine.";
+    text.textContent = "Alertes activées : vous serez prévenu des nouveaux sujets et de chaque nouveau problème du jour.";
     btn.textContent = "Désactiver";
     btn.className = "cta ghost";
   } else if (state === "blocked") {
     text.textContent = "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis revenez ici.";
     btn.hidden = true;
   } else if (state === "ios") {
-    text.textContent = "Recevez une alerte à chaque nouveau sujet et à chaque nouveau problème de la semaine.";
+    text.textContent = "Recevez une alerte à chaque nouveau sujet et à chaque nouveau problème du jour.";
     tip.hidden = false;
     btn.hidden = true;
   } else {
-    text.textContent = "Recevez une alerte sur votre téléphone à chaque nouveau sujet et à chaque nouveau problème de la semaine.";
+    text.textContent = "Recevez une alerte sur votre téléphone à chaque nouveau sujet et à chaque nouveau problème du jour.";
     btn.textContent = "Activer les alertes";
     btn.className = "cta sun";
   }

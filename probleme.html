@@ -6,8 +6,8 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<title>Problème de la semaine – FocusIvoire</title>
-<meta name="description" content="Chaque semaine, un problème de logique à résoudre. Rédigez votre solution, envoyez-la en PDF ou en photo : le nom de l'auteur de la meilleure solution est affiché sur FocusIvoire.">
+<title>Problème du jour – FocusIvoire</title>
+<meta name="description" content="Chaque jour, un problème de logique à résoudre. Rédigez votre solution, envoyez-la en PDF ou en photo : le nom de l'auteur de la meilleure solution est affiché sur FocusIvoire.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
@@ -19,8 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FocusIvoire">
 <meta property="og:locale" content="fr_CI">
-<meta property="og:title" content="Problème de la semaine – FocusIvoire">
-<meta property="og:description" content="Un problème de logique chaque semaine. Envoyez votre solution : la meilleure est affichée sur le site avec le nom de son auteur.">
+<meta property="og:title" content="Problème du jour – FocusIvoire">
+<meta property="og:description" content="Un problème de logique chaque jour. Envoyez votre solution : la meilleure est affichée sur le site avec le nom de son auteur.">
 <meta property="og:url" content="https://focusivoire.com/probleme.html">
 <meta property="og:image" content="https://focusivoire.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 <body>
 <header><div class="top">
   <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html" aria-current="page">Problème de la semaine</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
+  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html" aria-current="page">Problème du jour</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
 </div></header>
 <main>
 <p class="status" id="status" role="status"></p>
@@ -36,7 +36,7 @@
 <article class="enigme" id="current" hidden>
   <div class="enigme-head">
     <span class="pill"><span class="dot"></span><span id="countdown"></span></span>
-    <span class="kicker">🧩 Problème de la semaine</span>
+    <span class="kicker">🧩 Problème du jour</span>
     <h1 id="title"></h1>
   </div>
   <div class="enigme-body" id="statement"></div>
@@ -68,7 +68,7 @@
   </form>
   <p id="signin" hidden><a class="cta sun big" id="signin-link" href="connexion.html?next=probleme.html">Se connecter pour participer</a></p>
   <p class="status" id="send-status" role="status"></p>
-  <div class="note"><strong>Comment le gagnant est choisi.</strong> À la fin de la semaine, l'équipe FocusIvoire lit toutes les solutions. La meilleure est celle qui est juste, complète et la plus clairement expliquée. Le nom de son auteur est affiché sur cette page, avec la solution du problème.</div>
+  <div class="note"><strong>Comment le gagnant est choisi.</strong> Après la clôture, l'équipe FocusIvoire lit toutes les solutions. La meilleure est celle qui est juste, complète et la plus clairement expliquée. Le nom de son auteur est affiché sur cette page, avec la solution du problème.</div>
 </section>
 
 <section id="closed-now" hidden></section>

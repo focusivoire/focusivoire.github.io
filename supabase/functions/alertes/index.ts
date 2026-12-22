@@ -1,4 +1,4 @@
-// FocusIvoire phone alerts: announces new subjects and a new problem of the week.
+// FocusIvoire phone alerts: announces new subjects and a new problem of the day.
 // Called every 10 minutes by the database (pg_cron, see migrations/…_alertes.sql) when something is new.
 // Safe to call by anyone: it only sends what has not been announced yet, and marks it as announced.
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -17,7 +17,7 @@ function messages(docs: Doc[], problemes: Probleme[]): Message[] {
   const out: Message[] = [];
   if (problemes.length) {
     out.push({
-      title: "🧩 Nouveau problème de la semaine",
+      title: "🧩 Nouveau problème du jour",
       body: `${problemes[0].titre}. À vous de jouer !`,
       url: `${SITE}probleme.html`,
       tag: "probleme",
