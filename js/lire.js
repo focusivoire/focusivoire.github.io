@@ -1,5 +1,3 @@
-// "legacy" build: the default one needs very recent browsers and hangs on many phones.
-import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs";
 import { KINDS, levelLabel, subjectLabel, classeLabel } from "./catalog.js";
 import { starsText, viewsText } from "./notes.js";
 import { showDiscussions } from "./discussions.js";
@@ -7,7 +5,19 @@ import { showShare } from "./share.js";
 import { showMarks } from "./suivi.js";
 import { saveCopy, getCopy, deleteCopy, clearCopies } from "./offline.js";
 
-pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs";
+// PDF reader 3.11, "legacy" build, on purpose: from 6.x on, even the legacy build fails on
+// iPhones before iOS 17.4 and on Chrome before 119. Test on an old Safari before upgrading.
+const READER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/";
+let reader = null;
+function loadReader() {
+  reader ??= import(`${READER}pdf.min.js`).then(() => {
+    const { pdfjsLib } = globalThis; // this version is a classic script, not a module
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `${READER}pdf.worker.min.js`;
+    return pdfjsLib;
+  });
+  reader.catch(() => { reader = null; }); // network cut: the next try starts again
+  return reader;
+}
 
 const status = document.getElementById("status");
 const pagesEl = document.getElementById("pages");
@@ -24,6 +34,7 @@ if (saved && !navigator.onLine) {
 
 /** The usual path: signed-in member, fresh watermarked copy from the server, kept on the device. */
 async function openOnline() {
+  loadReader(); // starts now, so it is ready when the subject arrives
   let app;
   try {
     app = await import("./app.js");
@@ -53,7 +64,14 @@ async function openOnline() {
 
     status.textContent = "Préparation de votre copie filigranée…";
     const blob = await app.call("open", { docId });
-    await render(blob);
+    try {
+      await render(blob);
+    } catch (err) {
+      console.error(err);
+      pagesEl.replaceChildren();
+      status.textContent = "Le sujet n'a pas pu s'afficher. Rechargez la page ou essayez avec un autre navigateur (Chrome, Safari).";
+      return;
+    }
     status.textContent = "";
     showMarks(app, x.id);
     showRating(app, x, member.id);
@@ -138,7 +156,10 @@ function showHeader(title, line) {
 }
 
 async function render(blob) {
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+  const pdfjs = await loadReader();
+  const data = new Uint8Array(await blob.arrayBuffer());
+  // isEvalSupported: false closes CVE-2024-4367 (a booby-trapped font running code) in this version.
+  const pdf = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
   for (let n = 1; n <= pdf.numPages; n++) {
     const page = await pdf.getPage(n);
     const width = Math.min(pagesEl.clientWidth || 800, 900);
@@ -150,7 +171,7 @@ async function render(blob) {
     canvas.style.width = `${width}px`;
     canvas.setAttribute("aria-label", `Page ${n} sur ${pdf.numPages}`);
     pagesEl.appendChild(canvas);
-    await page.render({ canvas, viewport }).promise;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
   }
 }
 

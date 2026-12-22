@@ -3,7 +3,7 @@
 // Versioned libraries from the CDN and Google Fonts: saved copy first.
 // Supabase calls are never touched. Saved subjects live in their own store (js/offline.js).
 const SHELL = "focusivoire-site-v1";
-const LIBS = "focusivoire-libs-v2"; // v2: PDF reader switched to the build that works on older phones
+const LIBS = "focusivoire-libs-v3"; // v3: PDF reader 3.11, the one that works on older phones
 const KEEP = [SHELL, LIBS, "focusivoire-sujets"];
 
 const PAGES = [
@@ -18,8 +18,8 @@ const PAGES = [
 ];
 // The PDF reader is needed to show a saved subject offline.
 const READER = [
-  "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs",
-  "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs",
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js",
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js",
 ];
 const NETWORK_WAIT = 3000; // on a very slow connection, fall back to the saved page after 3 s
 
