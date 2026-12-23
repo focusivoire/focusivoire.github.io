@@ -37,10 +37,43 @@ document.getElementById("google").addEventListener("click", async () => {
   if (error) say(errorText(error));
 });
 
-document.getElementById("email-form").addEventListener("submit", async (e) => {
+// The server sends one link per minute and per address. The button waits with it: a second tap
+// only brought back an error, although the first link had already left.
+const form = document.getElementById("email-form");
+const send = form.querySelector("button");
+const sendLabel = send.textContent;
+let countdown;
+function pause(seconds) {
+  const end = Date.now() + seconds * 1000;
+  const tick = () => {
+    const left = Math.ceil((end - Date.now()) / 1000);
+    send.disabled = left > 0;
+    send.textContent = left > 0 ? `Nouveau lien possible dans ${left} s` : sendLabel;
+    if (left <= 0) clearInterval(countdown);
+  };
+  clearInterval(countdown);
+  countdown = setInterval(tick, 1000);
+  tick();
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const email = new FormData(e.target).get("email").trim();
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: back } });
-  if (error) return say(errorText(error));
-  say(`Un lien de connexion a été envoyé à ${email}. Ouvrez-le dans ce même navigateur. Pensez à vérifier les courriers indésirables.`);
+  if (send.disabled) return;
+  const email = new FormData(form).get("email").trim();
+  send.disabled = true;
+  send.textContent = "Envoi en cours…";
+  say("");
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: back } })
+    .catch((err) => ({ error: err }));
+  const wait = Number(/after (\d+) seconds?/i.exec(error?.message || "")?.[1]);
+  if (error && !wait) {
+    send.disabled = false;
+    send.textContent = sendLabel;
+    if (error.code === "over_email_send_rate_limit") {
+      return say(`Le site a envoyé trop de liens pour le moment. ${inApp ? "Réessayez dans une heure." : "Touchez « Continuer avec Google », ou réessayez dans une heure."}`);
+    }
+    return say(errorText(error));
+  }
+  pause(wait || 60);
+  say(`${wait ? "Un lien est déjà parti" : "Un lien de connexion a été envoyé"} à ${email}. Le message vient de noreply@mail.app.supabase.io : regardez aussi dans les courriers indésirables. Ouvrez le lien dans ce même navigateur.`);
 });
