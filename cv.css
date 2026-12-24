@@ -1,0 +1,73 @@
+/* Style voulu : fond vert uni, orange réservé aux actions, blanc réservé à la feuille. */
+.page-cv{background-image:none}
+.page-cv main{max-width:1160px;padding-bottom:110px}
+.page-cv main.etroit{max-width:720px}
+.intro{max-width:680px;margin-bottom:34px}
+.intro .lead{margin-bottom:10px}
+.intro .small{font-size:.95rem;margin:0}
+.atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
+.atelier>*{min-width:0}
+fieldset{border:0;border-top:1px solid var(--border);margin:0;padding:26px 0 34px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;line-height:1.2;color:var(--brand)}
+legend+*{clear:both}
+.page-cv label{display:block;font-weight:500;font-size:.95rem;margin-bottom:14px}
+.page-cv input:not([type=radio]){display:block;margin-top:5px;font-size:1rem;border-color:#2B6B4C;border-radius:8px;min-height:46px}
+.page-cv input::placeholder{color:#7FA392;opacity:1}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.aide{color:var(--muted);font-size:.95rem;margin:0 0 16px;max-width:60ch}
+.deux+.aide{margin-top:-6px}
+.choix{display:flex;gap:10px;margin:0 0 16px}
+.choix label{position:relative;margin:0;flex:1}
+.choix input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choix span{display:block;text-align:center;padding:11px;border:1px solid #2B6B4C;border-radius:8px;font-weight:600}
+.choix input:checked+span{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.choix input:focus+span{outline:2px solid var(--sun);outline-offset:2px}
+.entree{display:grid;grid-template-columns:150px 1fr;gap:0 16px;padding:0 0 10px;margin:0 0 16px;border-bottom:1px solid rgba(24,85,58,.6)}
+.entree .c-lieu,.entree .c-detail{grid-column:2}
+.retirer{grid-column:2;justify-self:start;padding:4px 0 8px!important;font-size:.9rem!important}
+.page-cv button.link{color:var(--muted)}
+.page-cv button.link:hover{color:var(--brand)}
+.ajout{font:inherit;font-weight:600;color:var(--sun-2);background:none;border:1px solid currentColor;border-radius:8px;padding:10px 16px;cursor:pointer}
+.brouillon{border-top:1px solid var(--border);padding-top:18px;color:var(--muted);font-size:.92rem}
+.cote{position:-webkit-sticky;position:sticky;top:96px;scroll-margin-top:96px}
+.cadre{max-height:52vh;overflow:auto;background:#fff;border-radius:3px}
+.cadre canvas{display:block;width:100%;height:auto}
+.alerte{color:var(--sun-2)}
+#achat h2{margin:22px 0 4px;font-size:1.35rem}
+#prix{margin:0 0 10px;font-weight:600}
+.etapes{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:.95rem}
+.lien-wa{font-weight:600}
+.ligne-code{display:flex;gap:10px;align-items:stretch}
+#deblocage label{margin:0}
+#code{flex:1;min-width:0;letter-spacing:.06em;text-transform:uppercase}
+#code::placeholder{letter-spacing:.06em}
+#telecharger,#creer button,.barre{font:inherit;font-weight:700;color:#04261A;background:var(--sun);border:0;border-radius:8px;cursor:pointer;text-decoration:none}
+#telecharger{margin-top:5px;padding:0 20px}
+#telecharger:disabled{opacity:.55}
+.message{min-height:1.5em;margin:8px 0 6px;color:var(--sun-2);overflow-wrap:break-word}
+.message.bien{color:var(--brand)}
+.barre{display:none}
+#creer button{padding:13px 20px}
+.gros-code{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem;font-weight:800;margin:26px 0 10px;letter-spacing:.02em}
+.codes{list-style:none;padding:0;margin:0}
+.codes li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
+.codes li>div:first-child{display:grid;gap:1px;min-width:0;overflow-wrap:anywhere}
+.codes .actions{display:grid;gap:8px;justify-items:end;flex:none}
+@media (max-width:900px){
+  .atelier{grid-template-columns:minmax(0,1fr);gap:20px}
+  .cote{position:static}
+  .cadre{max-height:none}
+  .barre{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:4;text-align:center;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+  .barre.cachee{display:none}
+}
+@media (max-width:560px){
+  .page-cv main{padding-top:24px}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  .entree{grid-template-columns:minmax(0,1fr)}
+  .entree .c-lieu,.entree .c-detail,.retirer{grid-column:1}
+}
+.numero{white-space:nowrap;color:var(--brand);font-size:1.05rem}
+.etapes li{margin-bottom:6px}
+.page-cv .note{border-radius:8px;border-left:0;margin:18px 0 0}
+.page-cv .etroit .note{margin:0 0 22px}
+.page-cv .note p{margin:0 0 8px}

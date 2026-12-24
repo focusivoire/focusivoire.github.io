@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cv.css">
+<title>CV pour le dossier ENSEA – FocusIvoire</title>
+<meta name="description" content="Faites le CV demandé dans le dossier ENSEA (AS et ISE) : répondez aux questions, la mise en page se fait toute seule, sur une page.">
+<link rel="canonical" href="https://focusivoire.com/cv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FocusIvoire">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="CV pour le dossier ENSEA – FocusIvoire">
+<meta property="og:description" content="Faites le CV demandé dans le dossier ENSEA (AS et ISE) : répondez aux questions, la mise en page se fait toute seule, sur une page.">
+<meta property="og:url" content="https://focusivoire.com/cv.html">
+<meta property="og:image" content="https://focusivoire.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04261A">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="FocusIvoire">
+<script src="js/pwa.js" defer></script>
+</head>
+<body class="page-cv">
+<header><div class="top">
+  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
+  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="probleme.html">Problème du jour</a><a href="cv.html" aria-current="page">CV ENSEA</a></nav>
+</div></header>
+<main>
+<div class="intro">
+  <h1>Votre CV pour l’ENSEA</h1>
+  <p class="lead">Le CV est obligatoire dans le dossier AS comme dans le dossier ISE. Répondez aux questions, le vôtre se met en page tout seul.</p>
+  <p class="small">Vos informations restent sur votre appareil. Remplir et voir l’aperçu est gratuit, le téléchargement coûte 1 000 F CFA. FocusIvoire est indépendant de l’ENSEA.</p>
+  <div class="note" id="dans-app" hidden>
+    <p>Vous êtes dans <span id="dans-app-nom">une application</span>, qui bloque les téléchargements. Ouvrez cette page dans votre navigateur avant de commencer : menu <b>···</b> ou <b>⋮</b>, puis <b>Ouvrir dans le navigateur</b>.</p>
+    <p><a id="dans-app-ouvrir" hidden>Ouvrir dans Chrome</a></p>
+  </div>
+</div>
+
+<div class="atelier">
+<form id="cv" autocomplete="on" novalidate>
+  <fieldset>
+    <legend>Vous</legend>
+    <div class="deux">
+      <label>Prénoms<input name="prenoms" autocomplete="given-name" maxlength="60"></label>
+      <label>Nom<input name="nom" autocomplete="family-name" maxlength="40"></label>
+    </div>
+    <p class="aide">Comme sur votre extrait de naissance.</p>
+    <div class="choix" role="radiogroup" aria-label="Concours visé">
+      <label><input type="radio" name="concours" value="AS"> <span>AS</span></label>
+      <label><input type="radio" name="concours" value="ISE"> <span>ISE</span></label>
+    </div>
+    <div class="deux">
+      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="80"></label>
+      <label>Ville<input name="ville" maxlength="40"></label>
+      <label>Date de naissance<input name="naissance" placeholder="14 mars 2009" maxlength="30"></label>
+      <label>Nationalité<input name="nationalite" maxlength="30"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Formation</legend>
+    <p class="aide">Commencez par cette année, puis remontez jusqu’au BEPC.</p>
+    <div class="liste" data-liste="formation" data-titre="Classe ou diplôme" data-lieu="Établissement" data-detail="Précision" data-ex-quand="2026-2027" data-ex-titre="Terminale C" data-ex-lieu="Lycée moderne de Bouaké" data-ex-detail="Moyenne, mention, bac prévu en…"></div>
+    <button type="button" class="ajout" data-ajout="formation">Ajouter une année</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Résultats et distinctions</legend>
+    <p class="aide">Un bon rang, un prix, un tableau d’honneur, des olympiades. Rien à mettre ? Laissez vide, la rubrique n’apparaîtra pas.</p>
+    <div class="liste" data-liste="resultats" data-titre="Résultat" data-detail="Précision" data-ex-quand="2026" data-ex-titre="2e de la classe en mathématiques" data-ex-detail="Moyenne annuelle : 16,25/20"></div>
+    <button type="button" class="ajout" data-ajout="resultats">Ajouter un résultat</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Expériences et engagements</legend>
+    <p class="aide">Pas besoin d’avoir eu un emploi. Chef de classe, club, association, cours donnés à des plus jeunes, aide dans un commerce : tout cela compte. N’écrivez que ce que vous avez vraiment fait.</p>
+    <div class="liste" data-liste="experiences" data-titre="Votre rôle" data-lieu="Où" data-detail="Ce que vous faisiez" data-ex-quand="Depuis 2025" data-ex-titre="Trésorière du club scientifique" data-ex-lieu="Lycée moderne de Bouaké" data-ex-detail="Suivi des cotisations de 32 membres"></div>
+    <button type="button" class="ajout" data-ajout="experiences">Ajouter une expérience</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Compétences et loisirs</legend>
+    <label>Matières fortes<input name="matieres" placeholder="Mathématiques, physique-chimie" maxlength="140"></label>
+    <label>Langues, avec votre niveau<input name="langues" placeholder="Français (courant), anglais (niveau scolaire)" maxlength="160"></label>
+    <label>Informatique<input name="informatique" placeholder="Word, Excel" maxlength="140"></label>
+    <label>Loisirs<input name="loisirs" placeholder="Lecture, football" maxlength="140"></label>
+  </fieldset>
+
+  <p class="brouillon"><span id="etat-brouillon">Votre brouillon se garde tout seul sur cet appareil.</span> <button type="button" class="link" id="effacer">Tout effacer</button></p>
+</form>
+
+<section class="cote" id="apercu" aria-label="Aperçu et téléchargement">
+  <div class="cadre"><canvas id="feuille" role="img" aria-label="Aperçu de votre CV"></canvas></div>
+  <p class="small" id="legende" role="status"></p>
+  <div id="achat">
+    <h2>Télécharger le PDF</h2>
+    <p id="prix">1 000 F CFA, une seule fois.</p>
+    <ol class="etapes">
+      <li>Payez par Wave au <strong class="numero">05 74 82 88 08</strong>. <button type="button" class="link" id="copier-numero">Copier le numéro</button></li>
+      <li><a class="lien-wa" id="demander" href="https://wa.me/2250574828808" target="_blank" rel="noopener">Envoyez la capture du paiement sur WhatsApp</a>, au même numéro.</li>
+      <li>Vous recevez votre code. Entrez-le ici et le PDF se télécharge.</li>
+    </ol>
+    <form id="deblocage" novalidate>
+      <label for="code">Votre code</label>
+      <div class="ligne-code">
+        <input id="code" placeholder="CV-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16">
+        <button type="submit" id="telecharger">Télécharger</button>
+      </div>
+      <p class="message" id="message" role="alert"></p>
+    </form>
+    <p class="small">Le code marche pour un seul nom. Une faute à corriger ? Changez votre CV et téléchargez-le de nouveau avec le même code. <a href="mentions-legales.html#cv">Conditions</a></p>
+  </div>
+  <p class="small" id="apres" hidden>Bon courage pour le concours. <a href="bibliotheque.html?niveau=concours&amp;matiere=ensea">Les anciens sujets de l’ENSEA sont ici</a>, gratuits.</p>
+</section>
+</div>
+</main>
+<a class="barre" id="barre" href="#apercu">Voir mon CV</a>
+<footer>
+  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
+  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
+</footer>
+<script type="module" src="js/cv.js"></script>
+</body>
+</html>
