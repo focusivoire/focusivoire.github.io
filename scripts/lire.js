@@ -185,6 +185,7 @@ async function apres(app, s, x) {
   const quoi = C.nom(s).includes(C.ecole(s)) ? C.nom(s) : `${C.nom(s)}, ${C.ecole(s)}`; // « DS n° 3, maths 2026, Prépa 1re année »
   $("partager").href = whatsappLink(`${quoi} : le sujet est gratuit sur FocusIvoire`, `lire.html?doc=${docId}`);
   $("apres").hidden = false;
+  if ($("carte-cv")) $("carte-cv").hidden = C.ecole(C.sujet(docId)) !== "ENSEA";
 
   const { data } = await app.sb.from("suivi").select("document_id, favori, a_faire, travaille_le");
   let ligne = data?.find((r) => r.document_id === docId) || {};

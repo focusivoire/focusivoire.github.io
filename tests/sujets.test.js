@@ -34,7 +34,7 @@ test("page 1 only: the pictures exist, and no other page of a paper is public", 
   for (const s of C.sujets.filter((x) => x.image)) {
     for (const l of [600, 900]) assert.ok(existsSync(new URL(`images/${s.serie}-${s.an}-${l}.webp`, racine)), C.nom(s));
   }
-  assert.deepEqual(readdirSync(new URL("images/", racine)).filter((f) => !/^(logo\.webp|mot\.svg|[a-z0-9-]+-\d{4}-(600|900)\.webp)$/.test(f)), []);
+  assert.deepEqual(readdirSync(new URL("images/", racine)).filter((f) => !/^(logo\.webp|mot\.svg|cv-exemple\.webp|[a-z0-9-]+-\d{4}-(600|900)\.webp)$/.test(f)), []);
 });
 
 test("the deposit list offers every class and every contest of scripts/catalog.js", () => {

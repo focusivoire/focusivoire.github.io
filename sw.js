@@ -11,7 +11,7 @@ const PAGES = [
   "hors-ligne.html", "anciens-sujets-ensea.html", "classement.html", "cv.html", "liens.html",
   "mentions-legales.html", "confidentialite.html", "moderation.html", "statistiques.html", "codes-cv.html",
   "site.css", "page-cv.css", "admin.css", "fonts/texte.woff2", "fonts/titres.woff2", "fonts/chiffres.woff2",
-  "logo.png", "images/logo.webp", "images/mot.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
+  "logo.png", "images/logo.webp", "images/mot.svg", "images/cv-exemple.webp", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "scripts/supabase-config.js", "scripts/vendor/supabase.js", "scripts/app.js", "scripts/adresses.js", "scripts/memoire.js", "scripts/offline.js", "scripts/pwa.js",
   "scripts/sujets.js", "scripts/series.js", "scripts/search.js", "scripts/catalog.js", "scripts/dates.js", "scripts/rangs.js", "scripts/share.js", "scripts/photos.js",
   "scripts/accueil.js", "scripts/lire.js", "scripts/pages.js", "scripts/discussions.js", "scripts/entrer.js", "scripts/connexion.js", "scripts/compte.js", "scripts/alertes.js",
