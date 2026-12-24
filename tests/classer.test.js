@@ -14,7 +14,7 @@ test("the words fill in the class or the contest", () => {
     "Seconde C": "lycee/seconde", "BEPC": "lycee/troisieme", "Devoir de 3e": "lycee/troisieme",
     "DS de MPSI": "prepa/prepa1", "Prépa 1re année": "prepa/prepa1", "Prépa 2e année": "prepa/prepa2", "Concours blanc MP": "prepa/prepa2", "BCPST 2": "prepa/prepa2",
     "BTS blanc": "universite/bts", "Licence 2": "universite/l2", "L3": "universite/l3", "Master 1": "universite/m1",
-    "Présélection AS": "concours/ensea", "ISE maths": "concours/ensea", "Concours INP-HB": "concours/inphb", "Esatic": "concours/esatic", "Miss Mathématique, 3e": "concours/olympiade",
+    "Présélection AS": "concours/ensea", "ISE maths": "concours/ensea", "Concours INP-HB": "concours/inphb", "Esatic": "concours/esatic",
     "DS n° 3": "", "Devoir de classe": "", "Concours de la police": "", "Classe prépa": "", "": "",
   })) assert.equal(deviner(mots), attendu, mots);
 });
@@ -23,8 +23,6 @@ test("contests go to their school", () => {
   assert.equal(rayon("Présélection AS", "Maths"), "concours/entree/ensea/examen");
   assert.equal(rayon("concours as", "maths"), "concours/entree/ensea/examen");
   assert.equal(rayon("Concours d’entrée", "Physique", "concours/inphb"), "concours/entree/inphb/examen");
-  assert.equal(rayon("Miss Mathématique, 3e", "Maths"), "concours/troisieme/olympiade/examen");
-  assert.equal(rayon("Miss Mathématique, Terminale", "Maths"), "concours/terminale/olympiade/examen");
   assert.equal(rayon("Corrigé présélection AS", "Maths"), "concours/entree/ensea/corrige");
   assert.equal(rayon("Concours de la police", "Français", "concours/autre"), "concours/entree/Concours de la police/examen");
 });

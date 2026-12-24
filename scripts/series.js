@@ -2,6 +2,7 @@
 import { fold } from "./search.js";
 import { LEVELS, KINDS, INCONNU, groupeLabel, subjectLabel, classeLabel } from "./catalog.js";
 import { rpcPublic } from "./supabase-config.js";
+import { garderListe } from "./memoire.js";
 
 /** « BAC D 2005 – Mathématiques » → ["BAC D", "Mathématiques"]: the year is already in the cell. */
 function parties(titre, an) {
@@ -13,9 +14,6 @@ function parties(titre, an) {
 function connue(doc) {
   const t = fold(doc.title);
   if (doc.level !== "concours" || doc.kind === "cours") return "";
-  if (doc.subject === "olympiade" && /miss mathematique/.test(t)) {
-    return doc.classe === "troisieme" || /\b3e\b|troisieme/.test(t) ? "miss-3e" : "miss-tle";
-  }
   if (doc.subject !== "ensea") return "";
   if (/preselection/.test(t)) return "preselection";
   if (/economie/.test(t)) return "ise-eco";
@@ -67,15 +65,17 @@ export function rangeeDe(doc) {
   return liste ? { ...r, liste, texte: majuscule(mots.filter((x) => x !== m).join(", ")) || doc.school || nom } : r;
 }
 
-/** Groups in the order of the board: the classes, then the schools; anything new comes before the olympiads. */
+/** Groups in the order of the board: the classes, then the schools, then anything new. */
 const GROUPES = ["lycee", "prepa", "universite"].flatMap((level) => Object.keys(LEVELS[level].classes).map((classe) => groupeLabel({ level, classe })))
   .concat(["ensea", "inphb", "esatic"].map((subject) => groupeLabel({ level: "concours", subject })));
-const DERNIERS = ["Miss Mathématique", "Olympiades"];
-export const placeDe = (groupe) => (DERNIERS.includes(groupe) ? 90 + DERNIERS.indexOf(groupe) : GROUPES.indexOf(groupe) + 1 || 50);
+export const placeDe = (groupe) => GROUPES.indexOf(groupe) + 1 || 50;
 
-/** Every published paper, or null when the list cannot be read. */
+/** Every published paper, or null when the list cannot be read. This device keeps those added since scripts/sujets.js was written. */
+const ecrits = new Set(globalThis.CATALOGUE?.sujets.map((s) => s.id));
 export async function publies() {
-  try { return await rpcPublic("catalogue"); } catch { return null; }
+  const docs = await rpcPublic("catalogue").catch(() => null);
+  if (docs) garderListe(docs.filter((d) => !ecrits.has(d.id)).slice(0, 600));
+  return docs;
 }
 
 /** One published document, in the form of scripts/sujets.js. */

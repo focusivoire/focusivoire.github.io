@@ -3,7 +3,7 @@
 import { fold } from "./search.js";
 import { rpcPublic } from "./supabase-config.js";
 import { publies, completer, placeDe } from "./series.js";
-import { connecte, lireSuivi, garderSuivi, suiviDe, lireOuvert, garderNiveau, lireListe, garderListe, prendreNouveau } from "./memoire.js";
+import { connecte, lireSuivi, garderSuivi, suiviDe, lireOuvert, garderNiveau, lireListe, prendreNouveau } from "./memoire.js";
 import "./dates.js";
 
 const C = globalThis.CATALOGUE;
@@ -296,7 +296,6 @@ function manques() {
 function mettreAJour(docs, copie = false) {
   if (!docs?.length) return;
   const { ajoutes, retires } = completer(docs, copie);
-  if (!copie) garderListe(docs.filter((d) => !connus.has(d.id)).slice(0, 600));
   if (!ajoutes.length && !retires.length) return;
   retires.forEach((s) => $(`.tableau [data-id="${s.id}"]`)?.remove());
   ajoutes.forEach(ajouterCase);
@@ -316,7 +315,7 @@ async function probleme() {
 }
 
 /* ---------------------------------------------------------------- at once, what this device knows */
-const connus = new Set(C.sujets.map((s) => s.id)), copie = lireListe();
+const copie = lireListe();
 if (copie.length) mettreAJour(copie, true);
 else page.classList.add("attend"); // « Aucun sujet » is not said before the list has been read
 colorier(prendreNouveau());

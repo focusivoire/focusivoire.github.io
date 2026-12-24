@@ -18,6 +18,13 @@ test("index.html shows every paper of scripts/sujets.js, under the right year", 
   assert.equal(cases.length, C.sujets.length);
 });
 
+test("the home page opens on a shelf that has papers", () => {
+  const ecrits = new RegExp(page("index.html").match(/ecrits = \/(.+?)\/;/)[1]);
+  for (const n of Object.keys(LEVELS)) {
+    assert.equal(ecrits.test(n), C.sujets.some((s) => C.serie(s.serie).pour.split(" ").includes(n)), n);
+  }
+});
+
 test("the ENSEA page lists the same ENSEA papers", () => {
   const liens = [...page("anciens-sujets-ensea.html").matchAll(/lire\.html\?doc=([\w-]+)/g)].map((m) => m[1]).sort();
   assert.deepEqual(liens, C.sujets.filter((s) => C.serie(s.serie).ecole === "ENSEA").map((s) => s.id).sort());
@@ -61,8 +68,6 @@ test("a published paper goes to its row", () => {
   assert.equal(cle("Concours ISE option Mathématiques 2024"), "ise-maths");
   assert.equal(cle("ISE maths 2021"), "ise-maths");
   assert.equal(cle("ISE économie 2021"), "ise-eco");
-  assert.equal(cle("Concours Miss Mathématique 2024 – 3e", "olympiade", { classe: "troisieme" }), "miss-3e");
-  assert.equal(cle("Miss Mathématique, Terminale 2024", "olympiade", { classe: "terminale" }), "miss-tle");
   assert.equal(cle("Présélection AS 2020", "ensea", { kind: "corrige" }), "preselection-corrige");
 });
 
@@ -101,10 +106,11 @@ test("next paper: older years first, then the other rows, then nothing", () => {
   assert.notEqual(C.suivant(a.id, C.sujets.filter((s) => s.serie === a.serie).map((s) => s.id)).serie, a.serie);
   assert.equal(C.suivant(a.id, C.sujets.map((s) => s.id)), undefined);
   // From the lycée shelf, a contest open to lycée never leads to the ENSEA papers.
-  const miss = C.sujets.filter((s) => C.ecole(s) === "Miss Mathématique"), faits = miss.map((s) => s.id);
-  assert.equal(C.suivant(miss[0].id, faits, "lycee"), undefined);
-  assert.equal(C.ecole(C.suivant(miss[0].id, faits, "concours")), "ENSEA");
-  assert.equal(C.nom(miss[0]), "Miss Mathématique, Terminale C 2022");
+  const avant = C.sujets, deux = { id: "y", serie: "z", an: 2024, ecole: "École Z", nomSerie: "Terminale C", pour: "concours lycee" };
+  C.sujets = [...avant, deux];
+  assert.equal(C.suivant("y", ["y"], "lycee"), undefined);
+  assert.equal(C.ecole(C.suivant("y", ["y"], "concours")), "ENSEA");
+  C.sujets = avant;
 });
 
 test("countdowns", () => {

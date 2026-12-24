@@ -28,7 +28,7 @@ Bibliothèque gratuite de sujets scolaires et universitaires. Pages statiques se
 
 ## Comment les sujets se rangent sur l'accueil
 
-L'accueil a un rayon par niveau, et dans chaque rayon un groupe par classe ou par école. Les examens et les concours ont une case par année ; les devoirs, les cours et les corrigés ont une ligne chacun, avec leur établissement. Un rayon vide le dit, et propose de déposer le premier sujet. L'accueil s'ouvre sur le niveau choisi à l'inscription ou sur le dernier rayon lu ; à la première visite, sur Concours, le plus rempli aujourd'hui (`n = "concours"` dans `index.html`).
+L'accueil a un rayon par niveau, et dans chaque rayon un groupe par classe ou par école. Les examens et les concours ont une case par année ; les devoirs, les cours et les corrigés ont une ligne chacun, avec leur établissement. Un rayon vide le dit, et propose de déposer le premier sujet. L'accueil s'ouvre sur le niveau choisi à l'inscription ou sur le dernier rayon lu ; à la première visite, ou si ce rayon est vide, sur Concours, le plus rempli aujourd'hui (`n = "concours"` et `ecrits` dans `index.html`).
 
 Un sujet publié depuis « Modération » apparaît tout seul à sa place (`scripts/series.js` la choisit d'après le niveau, la classe, la matière et le titre). Un niveau, une classe ou une matière de plus : `scripts/catalog.js`, puis la liste de `deposer.html`.
 

@@ -25,7 +25,7 @@ const EXEMPLES = {
   lycee: ["Bac D, devoir n° 2", "Bac A", "Bac C", "Bac D", "Bac blanc", "Devoir de niveau", "BEPC", "BEPC blanc"],
   prepa: ["DS n° 3, concours blanc", "DS n° 1", "DS n° 2", "DS n° 3", "Concours blanc"],
   universite: ["Partiel d’algèbre", "Partiel", "Examen de fin de semestre", "Session de rattrapage", "BTS blanc"],
-  concours: ["Présélection AS, concours d’entrée", "Présélection AS", "Concours AS", "ISE maths", "ISE économie", "Concours d’entrée", "Miss Mathématique, Terminale", "Miss Mathématique, 3e"],
+  concours: ["Présélection AS, concours d’entrée", "Présélection AS", "Concours AS", "ISE maths", "ISE économie", "Concours d’entrée"],
 };
 let choisie = false; // by hand
 let gardee = ""; // the class of the address, then the one of the paper just sent
@@ -46,7 +46,7 @@ f.lequel.addEventListener("input", () => { if (!choisie) rayon(deviner(f.lequel.
 function remplir() {
   const serie = C.serie(q.get("epreuve") || ""), classe = q.get("classe") || "", matiere = q.get("matiere") || "";
   if (serie) {
-    f.lequel.value = serie.seul || serie.nom;
+    f.lequel.value = serie.nom;
     f.matiere.value = serie.cle === "ise-eco" ? "Économie" : "Maths";
   }
   f.annee.value = q.get("annee") || "";

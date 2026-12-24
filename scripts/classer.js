@@ -39,7 +39,6 @@ export function deviner(mots) {
   if (est(/preselection|\bensea\b|\bise\b|\bas\b|statisticien/)) return "concours/ensea";
   if (est(/inphb|\binp\b/)) return "concours/inphb";
   if (est(/esatic/)) return "concours/esatic";
-  if (est(/miss|olympiade/)) return "concours/olympiade";
 
   const premiere = est(/\b1 ?(re|ere)\b|premiere/), deuxieme = est(/\b2 ?e(me)?\b|deuxieme/);
   const chiffre = t.match(/(?:prepa|bcpst|ecg?|cpge) ?([12])\b/)?.[1];
@@ -62,8 +61,7 @@ export function classer({ lequel, matiere = "", rayon = "" }) {
   const [level, cle] = (LEVELS[rayon.split("/")[0]] && rayon.split("/")[1] ? rayon : deviner(lequel) || "concours/autre").split("/");
 
   if (level === "concours") {
-    const classe = cle !== "olympiade" ? "entree" : /troisieme|\b3 ?e(me)?\b/.test(t) ? "troisieme" : "terminale";
-    return { level, classe, subject: LEVELS.concours.subjects[cle] ? cle : propre(lequel).slice(0, 40) || INCONNU, kind: type("examen") };
+    return { level, classe: "entree", subject: LEVELS.concours.subjects[cle] ? cle : propre(lequel).slice(0, 40) || INCONNU, kind: type("examen") };
   }
   const { subjects } = LEVELS[level], trouve = MATIERES.find(([re]) => re.test(fold(matiere || lequel)))?.[1];
   const subject = subjects[trouve] ? trouve : /^(physique|chimie)$/.test(trouve) && subjects["physique-chimie"] ? "physique-chimie" // one subject at lycée

@@ -2,6 +2,7 @@
 // The numbers come from public.statistiques(), which refuses anyone but an admin.
 import { sb, requireProfile, esc, formatDate, errorText } from "./app.js";
 import { levelLabel, subjectLabel } from "./catalog.js";
+import { publies } from "./series.js";
 
 const status = document.getElementById("status");
 const { role } = await requireProfile();
@@ -29,7 +30,7 @@ function chart(days) {
     <p class="tip petit" aria-live="polite"></p>`;
 }
 
-function render(s) {
+function render(s, enLigne) {
   const lv = s.par_niveau || {};
   document.getElementById("tiles-members").innerHTML = [
     tile(s.inscrits, "comptes inscrits"),
@@ -59,8 +60,9 @@ function render(s) {
   fig.addEventListener("focusin", show);
   fig.addEventListener("click", show);
 
-  document.getElementById("top").innerHTML = s.top_sujets.length
-    ? `<thead><tr><th>Sujet</th><th>Ouvertures</th><th>Lecteurs</th></tr></thead><tbody>${s.top_sujets.map((t) => `<tr>
+  const top = s.top_sujets.filter((t) => !enLigne || enLigne.some((d) => d.id === t.id)); // not the ones taken down since
+  document.getElementById("top").innerHTML = top.length
+    ? `<thead><tr><th>Sujet</th><th>Ouvertures</th><th>Lecteurs</th></tr></thead><tbody>${top.map((t) => `<tr>
         <td><a href="lire.html?doc=${encodeURIComponent(t.id)}">${esc(t.titre)}</a><small>${esc(levelLabel(t.niveau))}, ${esc(subjectLabel(t.niveau, t.matiere))}</small></td>
         <td data-label="Ouvertures">${nf.format(t.ouvertures)}</td><td data-label="Lecteurs">${nf.format(t.lecteurs)}</td></tr>`).join("")}</tbody>`
     : `<tbody><tr><td>Aucun sujet ouvert pour l’instant.</td></tr></tbody>`;
@@ -75,12 +77,12 @@ function render(s) {
 if (role !== "admin") {
   status.textContent = "Cette page est réservée à l’administrateur.";
 } else {
-  const { data, error } = await sb.rpc("statistiques");
+  const [{ data, error }, enLigne] = await Promise.all([sb.rpc("statistiques"), publies()]);
   if (error) {
     status.textContent = errorText(error);
   } else {
     status.textContent = "";
-    render(data);
+    render(data, enLigne);
     document.getElementById("stats").hidden = false;
   }
 }

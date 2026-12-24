@@ -35,12 +35,11 @@ export const LEVELS = {
   },
   concours: {
     label: "Concours",
-    classes: { entree: "Concours d’entrée", terminale: "Terminale", troisieme: "Troisième" },
+    classes: { entree: "Concours d’entrée" },
     subjects: {
       ensea: "ENSEA",
       inphb: "INP-HB",
       esatic: "ESATIC",
-      olympiade: "Olympiade",
     },
   },
 };
@@ -66,7 +65,7 @@ export function classeLabel(level, classe) {
 
 /** The class or the school as written alone on the page: « Terminale », « Prépa 1re année », « ENSEA ». */
 export function groupeLabel({ level, classe, subject }) {
-  if (level === "concours") return subject === "olympiade" ? "Olympiades" : subjectLabel(level, subject);
+  if (level === "concours") return subjectLabel(level, subject);
   if (classe === INCONNU || !classe) return { lycee: "Autres classes", prepa: "Prépa", universite: "Autres années" }[level] || "Autres sujets";
   return `${level === "prepa" && LEVELS.prepa.classes[classe] ? "Prépa " : ""}${classeLabel(level, classe)}`;
 }

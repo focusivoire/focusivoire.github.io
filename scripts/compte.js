@@ -101,7 +101,7 @@ async function membre() {
   const [docs, marques, depots, demandes] = await Promise.all([
     publies(),
     sb.from("suivi").select("document_id, favori, a_faire, travaille_le, updated_at, documents(id, title, status)").order("updated_at", { ascending: false }),
-    sb.from("documents").select("id, title, status, reject_reason, created_at").eq("author_id", user.id).order("created_at", { ascending: false }),
+    sb.from("documents").select("id, title, status, reject_reason, reviewed_by, created_at").eq("author_id", user.id).order("created_at", { ascending: false }),
     sb.rpc("demandes_liste"),
   ]);
   if (docs?.length) completer(docs);
@@ -117,7 +117,8 @@ async function membre() {
   const { titreDemande } = await import("./demandes.js");
   const ETATS = { pending: "En attente de vérification", published: "En ligne", rejected: "Refusé", removed: "Retiré" };
   const lignes = [
-    ...(depots.data || []).map((x) => ({
+    // What somebody of the team took down themself is not news to them.
+    ...(depots.data || []).filter((x) => x.status !== "removed" || x.reviewed_by !== user.id).map((x) => ({
       quand: x.created_at,
       html: `<strong>${x.status === "published" ? `<a href="lire.html?doc=${x.id}">${esc(x.title)}</a>` : esc(x.title)}</strong>
         <p>Déposé le ${formatDate(x.created_at)}. ${ETATS[x.status] || x.status}${x.status === "rejected" && x.reject_reason ? ` : ${esc(x.reject_reason)}` : "."}</p>`,
@@ -131,7 +132,18 @@ async function membre() {
   ].sort((a, b) => b.quand.localeCompare(a.quand));
   $("depots-vide").hidden = lignes.length > 0;
   $("depots-liste").hidden = !lignes.length;
-  $("depots-liste").innerHTML = lignes.map((l) => `<li>${l.html}</li>`).join("");
+  // The latest five, then the others on request: whoever shares a lot still reaches the settings below.
+  const liste = $("depots-liste"), html = lignes.map((l) => `<li>${l.html}</li>`), reste = html.length - 5;
+  liste.innerHTML = (reste > 1 ? html.slice(0, 5) : html).join("");
+  if (reste > 1) {
+    const plus = Object.assign(document.createElement("button"), { type: "button", className: "lien", textContent: `Voir les ${reste} autres` });
+    plus.addEventListener("click", () => {
+      liste.innerHTML = html.join("");
+      plus.remove();
+      liste.querySelector("li:nth-child(n+6) a")?.focus();
+    });
+    liste.after(plus);
+  }
   const erreur = marques.error || depots.error || demandes.error;
   if (erreur) dire("etat", errorText(erreur));
 }

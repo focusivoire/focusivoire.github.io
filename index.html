@@ -8,7 +8,7 @@
 <link rel="preload" href="fonts/chiffres.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <title>FocusIvoire : anciens sujets de lycée, prépa, université et concours</title>
-<meta name="description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 31 sujets à lire gratuitement, et chacun peut ajouter les siens.">
+<meta name="description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 21 sujets à lire gratuitement, et chacun peut ajouter les siens.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="FocusIvoire">
 <meta property="og:locale" content="fr_CI">
 <meta property="og:title" content="FocusIvoire : anciens sujets de lycée, prépa, université et concours">
-<meta property="og:description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 31 sujets à lire gratuitement, et chacun peut ajouter les siens.">
+<meta property="og:description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 21 sujets à lire gratuitement, et chacun peut ajouter les siens.">
 <meta property="og:url" content="https://focusivoire.com/">
 <meta property="og:image" content="https://focusivoire.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -58,11 +58,17 @@
 <p class="resultat petit" role="status"></p>
 <nav class="niveaux" aria-label="Niveau"><a href="#lycee">Lycée</a><a href="#prepa">Prépa</a><a href="#universite">Université</a><a href="#concours" aria-current="true">Concours</a></nav>
 <script>
-// The shelf to show, before the board is painted: the one in the address, else the last one read on this device.
+// The shelf to show, before the board is painted: the one in the address, else the last one read on this device if it has papers.
+// `ecrits`: the levels whose papers are written in this page. Those of the others are in the list this device keeps.
 // Without JavaScript every shelf is shown.
 (function () {
-  var n = location.hash.slice(1), re = /^(lycee|prepa|universite|concours)$/;
-  try { if (!re.test(n)) n = JSON.parse(localStorage.getItem("focusivoire-niveau")); } catch (e) { /* private browsing */ }
+  var n = location.hash.slice(1), re = /^(lycee|prepa|universite|concours)$/, ecrits = /^(concours)$/;
+  try {
+    if (!re.test(n)) {
+      n = JSON.parse(localStorage.getItem("focusivoire-niveau"));
+      if (!ecrits.test(n) && (localStorage.getItem("focusivoire-liste") || "").indexOf('"level":"' + n + '"') < 0) n = "";
+    }
+  } catch (e) { /* private browsing */ }
   if (!re.test(n)) n = "concours";
   document.querySelector(".accueil").setAttribute("data-niveau", n);
   document.querySelectorAll(".niveaux a").forEach(function (a) {
@@ -108,24 +114,6 @@
 <li data-id="86732b03-c031-4914-a900-b625da7f7163"><a href="lire.html?doc=86732b03-c031-4914-a900-b625da7f7163"><i class="cache">ISE économie</i> <b>2022</b></a></li>
 </ol></div>
 </section>
-<section class="ecole" data-pour="concours lycee" aria-labelledby="miss"><header><h2 id="miss">Miss Mathématique</h2></header>
-<div class="epreuve" id="miss-tle" data-serie="miss-tle"><h3>Terminale C</h3>
-<ol class="annees" style="--n:5">
-<li data-id="792d9885-b987-442c-a5a4-d1c2453b186a"><a href="lire.html?doc=792d9885-b987-442c-a5a4-d1c2453b186a"><i class="cache">Terminale C</i> <b>2022</b></a></li>
-<li data-id="97d83993-8425-4c99-a693-816e3959b576"><a href="lire.html?doc=97d83993-8425-4c99-a693-816e3959b576"><i class="cache">Terminale C</i> <b>2018</b></a></li>
-<li data-id="28654f88-c3fb-4c60-82ac-a6cf848971ba"><a href="lire.html?doc=28654f88-c3fb-4c60-82ac-a6cf848971ba"><i class="cache">Terminale C</i> <b>2017</b></a></li>
-<li data-id="92a91298-757f-48f0-b1bd-6b53aac1a7d6"><a href="lire.html?doc=92a91298-757f-48f0-b1bd-6b53aac1a7d6"><i class="cache">Terminale C</i> <b>2016</b></a></li>
-<li data-id="9e373a3d-ef7f-4eda-9b35-2eeda3d932d3"><a href="lire.html?doc=9e373a3d-ef7f-4eda-9b35-2eeda3d932d3"><i class="cache">Terminale C</i> <b>2015</b></a></li>
-</ol></div>
-<div class="epreuve" id="miss-3e" data-serie="miss-3e"><h3>Troisième</h3>
-<ol class="annees" style="--n:5">
-<li data-id="81088d6c-2b41-4ab1-a4fd-7bc38793e755"><a href="lire.html?doc=81088d6c-2b41-4ab1-a4fd-7bc38793e755"><i class="cache">Troisième</i> <b>2022</b></a></li>
-<li data-id="08d31e11-918c-4a31-9dc2-ff2d8f194d28"><a href="lire.html?doc=08d31e11-918c-4a31-9dc2-ff2d8f194d28"><i class="cache">Troisième</i> <b>2018</b></a></li>
-<li data-id="3d633493-af8b-44ac-84d1-19e335c49e30"><a href="lire.html?doc=3d633493-af8b-44ac-84d1-19e335c49e30"><i class="cache">Troisième</i> <b>2017</b></a></li>
-<li data-id="48a9b6f6-387a-4ac7-99b8-bdacd0d8fae3"><a href="lire.html?doc=48a9b6f6-387a-4ac7-99b8-bdacd0d8fae3"><i class="cache">Troisième</i> <b>2016</b></a></li>
-<li data-id="e91e093a-5f03-4ec4-b79f-d9afcfa50c0e"><a href="lire.html?doc=e91e093a-5f03-4ec4-b79f-d9afcfa50c0e"><i class="cache">Troisième</i> <b>2015</b></a></li>
-</ol></div>
-</section>
 </div>
 <aside class="apercu" aria-label="Aperçu du sujet choisi">
 <a class="pile" href="lire.html?doc=77a3deb9-5e38-434e-a561-5ec19a12ce0f" tabindex="-1" aria-hidden="true"></a>
@@ -133,7 +121,7 @@
 <a class="bouton" href="lire.html?doc=77a3deb9-5e38-434e-a561-5ec19a12ce0f">Lire ce sujet</a>
 </aside>
 <div class="bas">
-<section class="manque-un" data-pour="lycee">
+<section class="manque-un vide" data-pour="lycee">
 <div class="sans"><h2>Aucun sujet de lycée pour l’instant</h2><p>Bac, BEPC, devoirs de classe : envoyez le premier, une photo nette suffit.</p></div>
 <div class="avec"><h2>Il manque un sujet ?</h2><p>Bac, BEPC, devoirs de classe : envoyez ce que vous avez gardé, une photo nette suffit. Sinon, dites-nous ce que vous cherchez.</p></div>
 <ul class="annees rayons" style="--n:4">
@@ -142,7 +130,8 @@
 <li class="manque" data-groupe="Seconde"><a href="deposer.html?niveau=lycee&amp;classe=seconde">Seconde</a></li>
 <li class="manque" data-groupe="Troisième"><a href="deposer.html?niveau=lycee&amp;classe=troisieme">Troisième</a></li>
 </ul>
-<p class="ligne"><a href="deposer.html?niveau=lycee">J’ai un sujet</a> <a href="deposer.html?je=cherche&amp;niveau=lycee">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+<p class="ligne"><a class="bouton" href="deposer.html?niveau=lycee">J’ai un sujet</a> <a class="bouton second" href="deposer.html?je=cherche&amp;niveau=lycee">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+<div class="attendant"><h3>En attendant</h3><ul class="liens"><li><a href="#preselection">Présélection AS <small>Concours ouvert aux élèves de terminale C, D ou E</small></a></li></ul></div>
 </section>
 <section class="manque-un vide" data-pour="prepa">
 <div class="sans"><h2>Aucun sujet de prépa pour l’instant</h2><p>Envoyez le premier. Vos DS et vos concours blancs serviront à la promotion suivante, et une photo nette suffit.</p></div>

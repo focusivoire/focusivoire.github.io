@@ -2,7 +2,6 @@
 // To add one: a line here and a year in index.html (tests/sujets.test.js checks that both agree).
 // Papers published since then, at every level, are added to the board by scripts/accueil.js.
 // `pour`: the levels whose shelf shows the row (lycee, prepa, universite, concours).
-// `seul`: the name of the row when it is read away from the board.
 // "image: true" means images/<serie>-<an>-600.webp and -900.webp exist: page 1 only, never the others,
 // because everything in this folder is public.
 //
@@ -13,8 +12,6 @@ globalThis.CATALOGUE = {
     { cle: "as", pour: "concours", ecole: "ENSEA", nom: "Concours AS", quand: "et ISE cycle long, avril" },
     { cle: "ise-maths", pour: "concours", ecole: "ENSEA", nom: "ISE maths", quand: "avril" },
     { cle: "ise-eco", pour: "concours", ecole: "ENSEA", nom: "ISE économie", quand: "avril" },
-    { cle: "miss-tle", pour: "concours lycee", ecole: "Miss Mathématique", nom: "Terminale C", seul: "Miss Mathématique, Terminale C" },
-    { cle: "miss-3e", pour: "concours lycee", ecole: "Miss Mathématique", nom: "Troisième", seul: "Miss Mathématique, Troisième" },
   ],
   sujets: [
     // ENSEA, Présélection AS
@@ -42,18 +39,6 @@ globalThis.CATALOGUE = {
     { id: "097303f6-49de-4d2c-a39f-dfb2e6e6c2fb", serie: "ise-eco", an: 2024, pages: 8 },
     { id: "7be644dc-4b64-4271-bd3b-abce69912a79", serie: "ise-eco", an: 2023, pages: 8 },
     { id: "86732b03-c031-4914-a900-b625da7f7163", serie: "ise-eco", an: 2022, pages: 8 },
-    // Miss Mathématique, Terminale C
-    { id: "792d9885-b987-442c-a5a4-d1c2453b186a", serie: "miss-tle", an: 2022, pages: 2 },
-    { id: "97d83993-8425-4c99-a693-816e3959b576", serie: "miss-tle", an: 2018, pages: 1 },
-    { id: "28654f88-c3fb-4c60-82ac-a6cf848971ba", serie: "miss-tle", an: 2017, pages: 3 },
-    { id: "92a91298-757f-48f0-b1bd-6b53aac1a7d6", serie: "miss-tle", an: 2016, pages: 3 },
-    { id: "9e373a3d-ef7f-4eda-9b35-2eeda3d932d3", serie: "miss-tle", an: 2015, pages: 2 },
-    // Miss Mathématique, Troisième
-    { id: "81088d6c-2b41-4ab1-a4fd-7bc38793e755", serie: "miss-3e", an: 2022, pages: 2 },
-    { id: "08d31e11-918c-4a31-9dc2-ff2d8f194d28", serie: "miss-3e", an: 2018, pages: 1 },
-    { id: "3d633493-af8b-44ac-84d1-19e335c49e30", serie: "miss-3e", an: 2017, pages: 2 },
-    { id: "48a9b6f6-387a-4ac7-99b8-bdacd0d8fae3", serie: "miss-3e", an: 2016, pages: 2 },
-    { id: "e91e093a-5f03-4ec4-b79f-d9afcfa50c0e", serie: "miss-3e", an: 2015, pages: 2 },
   ],
 };
 
@@ -62,7 +47,7 @@ globalThis.CATALOGUE = {
   C.serie = (cle) => C.series.find((s) => s.cle === cle);
   C.sujet = (id) => C.sujets.find((s) => s.id === id);
   /** « Présélection AS 2026 » */
-  C.nom = (s) => s.nom || `${C.serie(s.serie).seul || C.serie(s.serie).nom} ${s.an}`;
+  C.nom = (s) => s.nom || `${C.serie(s.serie).nom} ${s.an}`;
   C.ecole = (s) => s.ecole || C.serie(s.serie).ecole;
   C.pour = (s) => (s.pour || C.serie(s.serie).pour).split(" ");
   /** The order inside a row: the latest year first, then « DS n° 1 » before « DS n° 2 ». */
