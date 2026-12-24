@@ -30,7 +30,7 @@ function presenter(s) {
   if (!niveaux.includes(lireNiveau())) garderNiveau(niveaux[0]);
   $("retour").href = `index.html#${niveaux.includes(lireNiveau()) ? lireNiveau() : niveaux[0]}`;
   entete(C.nom(s), C.detail(s));
-  if (!$("pages").querySelector(".feuille")) $("pages").replaceChildren(C.feuille(s));
+  if (!$("pages").querySelector(".feuille")) $("pages").replaceChildren(C.feuille(s, "750px"));
 }
 
 const connu = Boolean(C.sujet(docId)); // written in scripts/sujets.js: lire.html has already drawn it

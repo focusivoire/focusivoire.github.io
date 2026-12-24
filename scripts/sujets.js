@@ -84,14 +84,14 @@ globalThis.CATALOGUE = {
     ol.append(li);
   };
 
-  /** The sheet of a paper: its real first page, or a title sheet when we do not have the picture. */
-  C.feuille = (s) => {
+  /** The sheet of a paper: its real first page, or a title sheet when we do not have the picture. `large`: its width on a computer. */
+  C.feuille = (s, large = "380px") => {
     const f = document.createElement("div");
     f.className = "feuille";
     if (s.image) {
       const img = new Image(900, 1273), src = (l) => `images/${s.serie}-${s.an}-${l}.webp`;
       img.srcset = `${src(600)} 600w, ${src(900)} 900w`;
-      img.sizes = "(min-width: 900px) 40vw, 100vw";
+      img.sizes = `(min-width: 900px) ${large}, 100vw`;
       img.src = src(900);
       img.alt = `${C.nom(s)}, page 1 sur ${s.pages}`;
       f.append(img);
