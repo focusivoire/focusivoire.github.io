@@ -62,10 +62,13 @@ remplir();
 choix();
 document.querySelectorAll("[name=choix]").forEach((i) => i.addEventListener("change", choix));
 
+const vers = $("vers-recherches"); // members only: the requests carry names
+if (vers) vers.hidden = !connecte();
 if (connecte()) await membre();
 else visiteur();
 
 function visiteur() {
+  if (vers) vers.hidden = true;
   $("membre").hidden = true;
   $("visiteur").hidden = false;
   import("./entrer.js").then(({ entrer }) => entrer($("entrer")).commencer())
@@ -216,5 +219,5 @@ async function membre() {
   });
 
   await charger();
-  if (/^#d-[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView({ block: "center" });
+  if (/^#(recherches|d-[\w-]+)$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView({ block: location.hash === "#recherches" ? "start" : "center" });
 }

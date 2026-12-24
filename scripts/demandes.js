@@ -80,6 +80,11 @@ export function montrerDemandes(app, { isMod }) {
     lignes = data;
     const ouvertes = data.filter((r) => r.statut === "ouverte"), finies = data.filter((r) => r.statut === "trouvee");
     $("recherches").hidden = !ouvertes.length;
+    const vers = $("vers-recherches");
+    if (vers) {
+      vers.hidden = !ouvertes.length;
+      vers.firstElementChild.textContent = ouvertes.length > 1 ? `Voir les ${ouvertes.length} sujets demandés` : "Voir le sujet demandé";
+    }
     liste.innerHTML = ouvertes.map(ligne).join("");
     $("trouves").hidden = !finies.length;
     trouves.innerHTML = finies.map((r) => `<li id="d-${r.id}"><strong>${esc(titreDemande(r))}</strong>${r.document_id

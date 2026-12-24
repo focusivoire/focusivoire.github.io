@@ -105,6 +105,8 @@ async function membre() {
     sb.rpc("demandes_liste"),
   ]);
   if (docs?.length) completer(docs);
+  const attente = (demandes.data || []).filter((r) => r.statut === "ouverte").length, nombre = $("demandes-nombre");
+  if (nombre && !demandes.error) nombre.textContent = attente ? `${attente} en attente` : "Aucun en attente";
   let suivi = lireSuivi(), titres = {};
   if (!marques.error) {
     const vus = marques.data.filter((r) => r.documents?.status === "published");
