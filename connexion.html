@@ -25,18 +25,28 @@
 <h1>Connexion</h1>
 <p class="lead">Connectez-vous pour lire les sujets et déposer les vôtres. Aucun mot de passe à retenir.</p>
 <div class="panel in-app" id="in-app" hidden>
-  <h2>Ouvrez d'abord cette page dans votre navigateur</h2>
-  <p>Vous êtes dans le navigateur de <span id="in-app-name">l'application</span>, et Google y bloque la connexion.</p>
-  <p id="in-app-how">Touchez le menu <b>···</b> ou <b>⋮</b> en haut de l'écran, puis <b>Ouvrir dans le navigateur</b>.</p>
+  <h2>Google ne marche pas ici</h2>
+  <p>Google bloque la connexion depuis <span id="in-app-name">l'application</span>. Le code par e-mail, plus bas, fonctionne.</p>
+  <p id="in-app-how">Vous préférez Google ? Touchez le menu <b>···</b> ou <b>⋮</b> en haut de l'écran, puis <b>Ouvrir dans le navigateur</b>.</p>
   <p><a class="cta" id="in-app-open" hidden>Ouvrir dans Chrome</a></p>
 </div>
 <div class="panel" id="signin">
   <button class="cta" id="google" type="button">Continuer avec Google</button>
-  <h2>Ou recevoir un lien par e-mail</h2>
+  <h2>Ou recevoir un code par e-mail</h2>
   <form id="email-form" class="form">
     <label>Adresse e-mail<input type="email" name="email" required autocomplete="email"></label>
-    <button class="cta" type="submit">Recevoir le lien de connexion</button>
+    <button class="cta" type="submit">Recevoir le code</button>
   </form>
+</div>
+<div class="panel" id="code-step" hidden>
+  <h2>Tapez le code reçu</h2>
+  <p>Envoyé à <b id="code-email"></b>. S'il n'arrive pas, regardez dans les courriers indésirables.</p>
+  <form id="code-form" class="form">
+    <label>Code<input type="text" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="14"></label>
+    <button class="cta" type="submit">Se connecter</button>
+  </form>
+  <p><button class="link" id="resend" type="button">Renvoyer un code</button></p>
+  <p><button class="link" id="other-email" type="button">Changer d'adresse</button></p>
 </div>
 <p class="status" id="status" role="status"></p>
 <p class="small">Votre nom, votre adresse e-mail, votre établissement et votre niveau servent à créer votre compte et à signer vos dépôts. Les pages que vous lisez sont filigranées à votre nom.</p>

@@ -15,7 +15,7 @@ Bibliothèque gratuite de sujets scolaires et universitaires. Pages statiques se
 
 ## Fonctionnement
 
-1. **Connexion** : Google ou lien par e-mail. Le premier passage demande nom, établissement et niveau.
+1. **Connexion** : Google ou code reçu par e-mail. Le premier passage demande nom, établissement et niveau.
 2. **Dépôt** : le document est créé « en attente », le PDF va dans le dossier `incoming`, puis la fonction vérifie que c'est un PDF lisible (10 Mo maximum).
 3. **Modération** : un modérateur corrige les informations, puis publie ou refuse avec une raison visible par l'auteur.
 4. **Lecture** : le PDF publié n'est jamais envoyé tel quel. La fonction ajoute sur chaque page « Lu par {nom} · {date} » et un identifiant de lecteur, enregistre la lecture, puis la page l'affiche. Limite : 30 ouvertures par heure et par lecteur.
@@ -39,11 +39,11 @@ Tests : `cd tests && npm install && npm test`.
 2. **SQL Editor** : collez et exécutez `supabase/migrations/20261214150000_bibliotheque.sql`.
 3. **Edge Functions** : créez une fonction `bibliotheque` avec les fichiers `index.ts` et `stamp.ts` (ou `npx supabase functions deploy bibliotheque`).
 4. **Authentication > URL Configuration** : Site URL `https://focusivoire.com`, et ajoutez `https://focusivoire.com/**` aux Redirect URLs.
-5. **Authentication > Providers** : activez Google (identifiants OAuth créés dans Google Cloud Console, gratuit) ; le lien par e-mail est actif par défaut.
+5. **Authentication > Providers** : activez Google (identifiants OAuth créés dans Google Cloud Console, gratuit) ; la connexion par e-mail est active par défaut. Pour qu'elle envoie un code : **SMTP Settings** avec un service d'envoi (Resend), puis `supabase/modeles/code-connexion.html` dans les deux modèles **Magic link or OTP** et **Confirm sign up**.
 6. Copiez l'URL du projet et la clé publique (publishable / anon) dans `js/supabase-config.js`.
 7. Dans le SQL Editor : `insert into public.admin_emails values ('votre@adresse');`. Ce compte devient administrateur à sa première connexion (pour un compte déjà créé : `update public.profiles set role = 'admin' where email = 'votre@adresse';`).
 
-Limites de l'offre gratuite : 1 Go de fichiers, 5 Go téléchargés par mois, mise en pause après 1 semaine sans activité (évitée par `keep-alive.yml`). L'envoi d'e-mails de connexion intégré est limité à quelques messages par heure : la connexion Google est la voie principale.
+Limites de l'offre gratuite : 1 Go de fichiers, 5 Go téléchargés par mois, mise en pause après 1 semaine sans activité (évitée par `keep-alive.yml`). L'envoi d'e-mails intégré à Supabase est limité à 2 messages par heure pour tout le site : il faut un service d'envoi (SMTP).
 
 ## Adresse du site
 
