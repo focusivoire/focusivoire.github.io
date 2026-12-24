@@ -3,105 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <title>Problème du jour – FocusIvoire</title>
-<meta name="description" content="Chaque jour, un problème de logique à résoudre. Rédigez votre solution, envoyez-la en PDF ou en photo : le nom de l'auteur de la meilleure solution est affiché sur FocusIvoire.">
+<meta name="description" content="Chaque jour à 7 h, un problème de logique à résoudre. Envoyez votre solution en photo ou en PDF : la mieux expliquée est affichée avec le nom de son auteur.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 <link rel="canonical" href="https://focusivoire.com/probleme.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FocusIvoire">
 <meta property="og:locale" content="fr_CI">
 <meta property="og:title" content="Problème du jour – FocusIvoire">
-<meta property="og:description" content="Un problème de logique chaque jour. Envoyez votre solution : la meilleure est affichée sur le site avec le nom de son auteur.">
+<meta property="og:description" content="Chaque jour à 7 h, un problème de logique à résoudre. Envoyez votre solution en photo ou en PDF : la mieux expliquée est affichée avec le nom de son auteur.">
 <meta property="og:url" content="https://focusivoire.com/probleme.html">
 <meta property="og:image" content="https://focusivoire.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html" aria-current="page">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
-</div></header>
-<main>
-<p class="status" id="status" role="status"></p>
-
-<article class="enigme" id="current" hidden>
-  <div class="enigme-head">
-    <span class="pill"><span class="dot"></span><span id="countdown"></span></span>
-    <span class="kicker">🧩 Problème du jour</span>
-    <h1 id="title"></h1>
-  </div>
-  <div class="enigme-body" id="statement"></div>
-  <div class="enigme-question"><strong>La question</strong><p id="question"></p></div>
-</article>
-<p class="share"><a id="share" hidden></a></p>
-
-<div class="install alertes" id="alertes" hidden>
-  <span class="alertes-ico" aria-hidden="true">🔔</span>
-  <div><strong>Alertes des nouveautés</strong>
-    <span class="small alertes-txt"></span>
-    <span class="small alertes-tip" hidden>Sur iPhone, ajoutez d'abord FocusIvoire à l'écran d'accueil (<b>Partager</b> puis <b>Sur l'écran d'accueil</b>), puis ouvrez-le depuis l'icône.</span></div>
-  <button class="cta sun" type="button" hidden>Activer les alertes</button>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
 </div>
+<div class="drapeau"></div>
+</header>
 
-<section id="participate" hidden>
-  <h2>Envoyez votre solution</h2>
-  <div class="grid steps steps-3">
-    <div class="card"><span class="num">1</span><h3>Rédigez sur une feuille</h3><p>Écrivez votre réponse à la main, sur une feuille propre. Expliquez chaque étape de votre raisonnement, pas seulement la réponse.</p></div>
-    <div class="card"><span class="num">2</span><h3>Scannez ou photographiez</h3><p>Un PDF avec <strong>Google Drive</strong> (bouton « + » puis « Scanner ») ou <strong>CamScanner</strong>, ou une photo par page. Feuille entière, à plat, nette et bien éclairée.</p></div>
-    <div class="card"><span class="num">3</span><h3>Envoyez</h3><p>Avant la fin du compte à rebours. Vous pouvez remplacer votre envoi tant que le problème est ouvert.</p></div>
-  </div>
-  <div id="mine"></div>
-  <form id="send-form" class="form panel" hidden>
-    <label>Votre solution : un PDF ou des photos (10 Mo maximum)<input name="file" type="file" accept="application/pdf,.pdf,image/*" multiple required></label>
-    <label class="check"><input type="checkbox" name="name" required> <span>J'accepte que mon nom (<strong id="my-name"></strong>) soit affiché sur le site si ma solution est choisie comme la meilleure.</span></label>
-    <button class="cta sun" type="submit">Envoyer ma solution</button>
-    <progress id="progress" hidden></progress>
-  </form>
-  <p id="signin" hidden><a class="cta sun big" id="signin-link" href="connexion.html?next=probleme.html">Se connecter pour participer</a></p>
-  <p class="status" id="send-status" role="status"></p>
-  <div class="note"><strong>Comment le gagnant est choisi.</strong> Après la clôture, l'équipe FocusIvoire lit toutes les solutions. La meilleure est celle qui est juste, complète et la plus clairement expliquée. Le nom de son auteur est affiché sur cette page, avec la solution du problème.</div>
-</section>
-
-<section id="closed-now" hidden></section>
-
-<section id="past" hidden>
-  <h2>🏆 Tableau d'honneur</h2>
-  <div id="past-list" class="past-list"></div>
-</section>
-
-<section id="mod" hidden>
-  <h2>Espace modérateurs</h2>
-  <p class="status" id="mod-status" role="status"></p>
-  <div id="mod-solutions"></div>
-  <h3>Publier un nouveau problème</h3>
-  <form id="new-form" class="form panel">
-    <label>Titre<input name="titre" required minlength="3" maxlength="120"></label>
-    <label>Énoncé (une ligne vide entre les paragraphes)<textarea name="enonce" required minlength="10" maxlength="4000" rows="8"></textarea></label>
-    <label>Question<textarea name="question" required minlength="3" maxlength="500" rows="2"></textarea></label>
-    <label>Solution (affichée après la clôture)<textarea name="solution" maxlength="4000" rows="6"></textarea></label>
-    <div class="review"><div class="row">
-      <label>Début<input name="debut" type="datetime-local" required></label>
-      <label>Fin<input name="fin" type="datetime-local" required></label>
-    </div></div>
-    <button class="cta" type="submit">Publier le problème</button>
-    <p class="status" id="new-status" role="status"></p>
-  </form>
-</section>
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1>Le problème du jour</h1>
+<p class="lead" id="intro">Un nouveau problème chaque matin à 7 h.</p>
+<div id="participer" hidden>
+<div class="agir">
+<button class="bouton" type="button" id="repondre">Envoyer ma solution</button>
+<p class="petit" id="consigne">Rédigez sur une feuille, puis prenez-la en photo. La solution juste la mieux expliquée est affichée ici, avec le nom de son auteur.</p>
+</div>
+<div class="etroit" id="entrer" hidden></div>
+<form class="formulaire" id="envoi" hidden>
+<label class="fichier"><input class="cache" type="file" name="file" accept="image/*,application/pdf,.pdf" multiple><strong id="choisi">Choisir mes photos ou un PDF</strong><span class="petit doux">10 Mo au maximum</span></label>
+<label class="case"><input type="checkbox" name="nom"><span>J’accepte que mon nom soit affiché si ma solution est choisie.</span></label>
+<button class="bouton" type="submit">Envoyer</button>
+<progress id="progres" hidden></progress>
+</form>
+<p class="etat" id="envoi-etat" role="status"></p>
+</div>
+</div>
+<div>
+<article class="feuille enigme" id="enigme"><h2 class="titre" id="titre">Un instant…</h2><div id="enonce"><p>Le problème arrive.</p></div></article>
+<noscript><p>Pour lire le problème, activez JavaScript dans les réglages de votre navigateur.</p></noscript>
+<p class="petit apres-feuille" id="partage" hidden><a id="partager" href="https://wa.me/" target="_blank" rel="noopener">Partager ce problème sur WhatsApp</a></p>
+<div id="alertes" hidden></div>
+<section class="bloc apres-feuille" id="passes" hidden><h2>Les problèmes d’avant</h2><div class="liens" id="passes-liste"></div>
+<button class="bouton second" type="button" id="passes-plus" hidden>Voir les plus anciens</button></section>
+<section class="bloc apres-feuille" id="equipe" hidden></section>
+</div>
+</div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/probleme.js"></script>
-<script type="module" src="js/alertes.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script type="module" src="scripts/probleme.js"></script>
 </body>
 </html>

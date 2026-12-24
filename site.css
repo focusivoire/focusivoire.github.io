@@ -1,0 +1,496 @@
+/* FocusIvoire. The same four rules on every page:
+   dark green = the board, white = a paper to read, orange = an action, bright green = done.
+   One layout for all pages: on the left where I am and what to do, on the right the content.
+   moderation, statistiques and codes-cv add admin.css, the CV page adds page-cv.css. */
+
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/titres.woff2) format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Bricolage Chiffres"; src: url(fonts/chiffres.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/texte.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --fond: #04261A;
+  --fond-2: #08331F;
+  --fond-3: #0C4A2D;
+  --trait: #18553A;
+  --trait-fort: #4C8A6C;
+  --texte: #F5F7F2;
+  --doux: #A3C2B2;
+  --vert: #00C67E;
+  --orange: #F77F00;
+  --lien: #FF9F2E;
+  --papier: #FDFDF8;
+  --encre: #1B2B22;
+  --encre-douce: #4B5C52;
+  --marge: 20px;
+  --menu: 62px;
+  --sortie: cubic-bezier(.16, 1, .3, 1);
+  --titres: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --chiffres: "Bricolage Chiffres", "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-bottom: calc(var(--menu) + 24px); background: var(--fond); color: var(--texte); color-scheme: dark; -webkit-text-size-adjust: 100%; accent-color: var(--orange); }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif; padding-bottom: calc(var(--menu) + env(safe-area-inset-bottom, 0px)); }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+p, h1, h2, h3, ol, ul, table, fieldset { margin: 0; padding: 0; }
+p { text-wrap: pretty; }
+ol, ul { list-style: none; }
+fieldset { border: 0; }
+legend { padding: 0; }
+h1, h2, h3, .titre { font-family: var(--titres); line-height: 1.12; text-wrap: balance; }
+h1 { font-weight: 800; font-size: clamp(2.125rem, 9.9vw, 2.625rem); letter-spacing: -.028em; line-height: 1.03; }
+h2 { font-weight: 700; font-size: 1.5rem; letter-spacing: -.018em; }
+h3, h2.moyen { font-weight: 700; font-size: 1.0625rem; letter-spacing: 0; }
+h1:focus, main:focus { outline: none; }
+a { color: var(--lien); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, summary, label { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lien); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--orange); color: var(--fond); }
+[hidden] { display: none !important; }
+.doux { color: var(--doux); }
+.petit { font-size: .9375rem; line-height: 1.5; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evite { position: absolute; left: 12px; top: -60px; z-index: 9; padding: 12px 18px; background: var(--fond); }
+.evite:focus { top: 8px; }
+.chiffres, .annees b { font-family: var(--chiffres); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------------------------------------------------------------- header and menu: four entries, always visible */
+.tete { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; padding-inline: var(--marge); }
+.marque { display: flex; align-items: center; gap: 9px; min-height: 44px; }
+.marque img { flex: none; }
+.marque img:first-child { width: 34px; height: 34px; }
+.marque img:last-child { width: 138px; height: auto; }
+.drapeau { height: 3px; background: linear-gradient(90deg, #F77F00 33.33%, #FFF 33.33% 66.66%, #009E60 66.66%); }
+.menu { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--fond); border-top: 1px solid var(--trait); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.menu a { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: var(--menu); font-size: .8125rem; line-height: 1; font-weight: 500; color: var(--doux); text-decoration: none; }
+.menu a:focus-visible { outline-offset: -3px; }
+.menu svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.menu a[aria-current] { color: var(--texte); font-weight: 600; }
+.menu a[aria-current] .plein { fill: currentColor; fill-opacity: .25; }
+.menu .large { display: none; }
+
+/* ---------------------------------------------------------------- buttons: one shape, one orange at a time */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--orange); color: var(--fond); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; text-align: center; text-decoration: none; transition: background-color .15s; text-wrap: balance; }
+.bouton.second { background: transparent; color: var(--texte); box-shadow: inset 0 0 0 1px var(--trait-fort); }
+.bouton.fait { background: var(--vert); }
+.bouton svg { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bouton.fait svg { display: block; }
+.bouton:active { transform: translateY(1px); }
+.bouton:disabled { opacity: .6; cursor: default; }
+.bouton.petit { min-height: 44px; padding: 8px 16px; font-size: .9375rem; }
+button.lien { min-height: 44px; padding: 10px 0; border: 0; background: none; color: var(--lien); text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+button.lien:disabled { color: var(--doux); text-decoration: none; cursor: default; }
+
+main { flex: 1; display: flex; flex-direction: column; }
+.vue { width: 100%; max-width: 1240px; margin-inline: auto; padding: 32px var(--marge) 72px; }
+
+/* ---------------------------------------------------------------- home: one shelf per level, and its board of years */
+.accueil h1 { font-size: clamp(1.6rem, (100vw - 2 * var(--marge)) / 10.4, 2.625rem); } /* « du lycée aux concours. » on one line */
+.intro h1 span { display: block; }
+.intro > p { margin-top: 14px; color: var(--doux); max-width: 64ch; }
+.cherche { position: relative; margin-top: 22px; }
+.cherche svg { position: absolute; left: 15px; top: 16px; width: 20px; height: 20px; fill: none; stroke: var(--doux); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.champ { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--trait-fort); border-radius: 8px; background: var(--fond); color: var(--texte); font-size: 1.0625rem; }
+.champ::placeholder { color: var(--doux); opacity: 1; }
+textarea.champ { display: block; min-height: 120px; line-height: 1.5; resize: vertical; }
+select.champ { appearance: none; -webkit-appearance: none; padding-right: 44px; text-overflow: ellipsis; background: var(--fond) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23A3C2B2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
+select.champ option { background: var(--fond); }
+.champ:focus { outline: 2px solid var(--lien); outline-offset: 0; border-color: transparent; }
+.cherche .champ { padding-left: 46px; }
+.intro > .resultat { margin-top: 12px; color: var(--texte); }
+.resultat:empty { display: none; }
+
+/* The four levels. .tous = a search is running, the papers of every level are shown */
+.niveaux { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; border-bottom: 1px solid var(--trait); }
+.niveaux a { display: grid; align-items: center; min-height: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; font: 700 clamp(1rem, 5.1vw, 1.25rem)/1 var(--titres); letter-spacing: -.012em; color: var(--doux); text-decoration: none; white-space: nowrap; }
+.niveaux a[aria-current] { color: var(--texte); border-color: var(--texte); }
+.niveaux a:focus-visible { outline-offset: -2px; }
+.accueil:not([data-niveau]) .niveaux,
+.accueil:not(.tous)[data-niveau="lycee"] [data-pour]:not([data-pour~="lycee"]),
+.accueil:not(.tous)[data-niveau="prepa"] [data-pour]:not([data-pour~="prepa"]),
+.accueil:not(.tous)[data-niveau="universite"] [data-pour]:not([data-pour~="universite"]),
+.accueil:not(.tous)[data-niveau="concours"] [data-pour]:not([data-pour~="concours"]),
+.accueil.tous .manque-un { display: none; }
+
+.ecole { margin-top: 34px; }
+.ecole > header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.ecole > header a { font-size: .9375rem; white-space: nowrap; padding-block: 11px; }
+.epreuve { margin-top: 20px; }
+.epreuve h3 { margin-bottom: 10px; }
+.epreuve h3 small { font: 400 .9375rem/1.3 Inter, system-ui, sans-serif; letter-spacing: 0; color: var(--doux); margin-left: .3em; }
+
+/* The year cell: ici = next paper, fait = done, vient = just done, manque = we do not have it, eteint = filtered out */
+.annees { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+.annees li { display: grid; }
+.annees a { position: relative; display: grid; place-items: center; min-height: 54px; background: var(--fond); color: var(--texte); text-decoration: none; }
+.annees b { font-size: 1.5rem; line-height: 1; }
+.annees em { display: none; font-style: normal; }
+.annees a:focus-visible { outline-offset: -4px; border-radius: 7px; }
+.annees .ici a { background: var(--papier); color: var(--encre); }
+.annees .fait a { background: var(--vert); color: var(--fond); }
+.annees .fait a::after { content: ""; position: absolute; bottom: 8px; left: 50%; width: 9px; height: 5px; margin-left: -4px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.annees .fait.ici a { box-shadow: inset 0 0 0 3px var(--papier); }
+.annees .vient a { background: linear-gradient(var(--vert), var(--vert)) no-repeat 0 0 / 100% 100% var(--fond); animation: remplir .5s .12s var(--sortie) backwards; }
+.annees .manque a { color: #8DB0A0; background: var(--fond) repeating-linear-gradient(135deg, var(--fond) 0 6px, #0E3B28 6px 7px); }
+.annees .eteint a { color: #4C7A66; }
+.annees .libre { background: var(--fond); }
+
+/* On a phone the présélection, by far the most read, gets one line per year with its chapters. */
+.detail { grid-template-columns: 1fr; }
+.detail a { grid-template-columns: 56px 1fr; justify-items: start; gap: 4px 16px; padding: 11px 14px 11px 15px; min-height: 66px; }
+.detail b { font-size: 1.75rem; }
+.detail span { font-size: .9375rem; line-height: 1.4; color: var(--doux); text-wrap: pretty; }
+.detail .fait span { color: var(--fond); }
+.detail .fait a::after { left: 41px; }
+.detail .manque span { color: inherit; }
+.detail .ici:not(.fait) a { padding-block: 17px 18px; align-items: start; }
+.detail .ici:not(.fait) a { row-gap: 13px; }
+.detail .ici:not(.fait) b { margin-top: 1px; }
+.detail .ici:not(.fait) span { color: var(--encre-douce); }
+.detail .ici:not(.fait) em { grid-column: 2; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 8px; background: var(--orange); color: var(--fond); font-weight: 600; line-height: 1.2; }
+
+/* Class tests come several in a year: one line each. After five, a button shows the others. */
+.lignes { grid-template-columns: 1fr; }
+.lignes a { grid-template-columns: 46px 1fr; justify-items: start; gap: 16px; padding: 12px 40px 12px 15px; }
+.lignes b { font-size: 1.1875rem; }
+.lignes span { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.lignes .fait a::after { left: auto; right: 17px; bottom: 50%; }
+.plus { margin-top: 4px; }
+
+.epreuve.vide, .ecole.vide, .detail .eteint, .detail .libre, .lignes .eteint, .accueil:not(.tous) .plie li:nth-child(n + 6), .tous .plus { display: none; }
+
+.apercu { display: none; }
+
+/* The sheet: the only white on the site */
+.feuille { display: block; background: var(--papier); color: var(--encre); border-radius: 2px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / .75); }
+.vierge, .absente { aspect-ratio: 900 / 1273; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 32px; text-align: center; }
+#pages .vierge { aspect-ratio: auto; min-height: 380px; }
+.vierge .titre { font-weight: 800; font-size: 1.75rem; }
+.vierge .petit { margin-top: 22px; color: var(--encre-douce); max-width: 34ch; }
+.vierge .chiffres, .absente .chiffres { font-size: 4.5rem; line-height: 1; margin-block: 6px 12px; }
+.absente .titre { font-weight: 800; font-size: 1.75rem; color: var(--texte); }
+.absente { background: repeating-linear-gradient(135deg, var(--fond) 0 9px, #0E3B28 9px 10px); color: var(--doux); box-shadow: inset 0 0 0 1px var(--trait); }
+
+/* What is missing: the classes and the schools without a paper. .vide = nothing at all at this level yet */
+.manque-un { margin-top: 46px; }
+.manque-un.vide { margin-top: 34px; }
+.manque-un .sans, .manque-un.vide .avec { display: none; }
+.manque-un.vide .sans { display: block; }
+.attend .sans { visibility: hidden; }
+.manque-un p { margin-top: 10px; color: var(--doux); max-width: 50ch; }
+.manque-un .rayons { margin-top: 18px; }
+.rayons a { padding: 8px 4px; font-size: .9375rem; font-weight: 500; line-height: 1.2; text-align: center; }
+.manque-un .ligne { margin-top: 8px; }
+.manque-un.vide .ligne { gap: 12px 26px; margin-top: 20px; }
+.manque-un.vide .ligne .bouton { flex: 1 1 200px; }
+.attendant { margin-top: 34px; }
+.manque-un:not(.vide) .attendant { display: none; }
+.attendant .liens { margin-top: 10px; }
+.attendant .liens a { display: block; padding-block: 13px; }
+.attendant .liens small { display: block; text-align: left; line-height: 1.45; }
+
+/* The problem of the day sticks out of the bottom of the page */
+.dujour { margin-top: 46px; }
+.dujour > .feuille { margin: 18px 0 -72px; padding: 24px 22px 0; border-radius: 2px 2px 0 0; text-decoration: none; }
+.dujour .titre { font-weight: 700; font-size: 1.5rem; letter-spacing: -.018em; }
+.dujour p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-top: 10px; }
+.dujour .feuille > span { display: block; margin: 20px -22px 0; padding: 15px 22px 18px; border-top: 1px solid #DDE4DC; font-weight: 600; color: #A34F00; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+/* ---------------------------------------------------------------- the other pages */
+.page > div + div { margin-top: 34px; }
+.page .lead { margin-top: 14px; color: var(--doux); max-width: 44ch; }
+.page .lead strong { color: var(--texte); font-weight: 600; }
+.agir { display: grid; gap: 12px; margin-top: 22px; }
+.agir .petit { color: var(--doux); max-width: 48ch; }
+.retour { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -14px 0 6px; font-size: .9375rem; }
+.retour svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bloc + .bloc, .formulaire ~ .bloc, .liste + .bloc { margin-top: 46px; }
+.bloc > p { margin-top: 10px; color: var(--doux); max-width: 60ch; }
+.bloc > .bouton, .bloc > .ligne:not(:last-child) { margin-top: 18px; }
+.liste + .liens { margin-top: 0; border-top: 0; }
+
+/* ---------------------------------------------------------------- reading a paper */
+.astuce { margin-top: 8px; }
+.astuce-photo { margin-top: 14px; max-width: 44ch; }
+.lire > .lecture { margin: 22px calc(var(--marge) * -1) 0; }
+#pages { display: grid; gap: 12px; }
+#pages .feuille { border-radius: 0; box-shadow: none; overflow: hidden; }
+#pages [role="img"] { cursor: zoom-in; }
+#pages img, #pages canvas { display: block; width: 100%; height: auto; }
+#pages .grand { aspect-ratio: auto !important; overflow-x: auto; cursor: zoom-out; }
+#pages .grand canvas { width: 210%; max-width: none; }
+.entrer { padding: 30px var(--marge) 0; }
+.lecture > .etat { padding: 0 var(--marge) 16px; }
+.questions { margin-top: 46px; scroll-margin-top: 24px; }
+.questions > .petit { margin-top: 10px; }
+.questions > .bouton { margin-top: 16px; }
+.questions .fil { margin-top: 20px; }
+.apres > .petit { margin-top: 16px; }
+.suite { margin-top: 38px; }
+.suite .annees { margin-top: 12px; }
+.suite .annees b { font-size: 1.1875rem; }
+.suite p { margin-top: 12px; }
+.liens { display: grid; margin-top: 24px; border-top: 1px solid var(--trait); }
+.liens a, .liens button, .liens summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 54px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--trait); background: none; color: var(--texte); text-align: left; text-decoration: none; }
+.liens summary::-webkit-details-marker { display: none; }
+.liens details[open] summary { border-bottom-color: transparent; }
+.liens details[open] { border-bottom: 1px solid var(--trait); }
+.liens details > div { max-width: 62ch; padding: 2px 0 26px; color: var(--doux); }
+.liens details > div > * + * { margin-top: 12px; }
+.liens details > div > h3 { margin-top: 26px; color: var(--texte); }
+.liens details > div p + p { margin-top: 12px; }
+.liens details a { display: inline; padding: 0; border: 0; color: var(--lien); text-decoration: underline; text-underline-offset: .22em; }
+.liens details .bouton { display: inline-flex; width: auto; min-height: 44px; justify-content: center; border: 0; }
+.liens summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -5px 5px 0 0; border: solid var(--doux); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.liens details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.liens small { flex: none; margin-left: auto; font-size: .9375rem; color: var(--doux); text-align: right; }
+.liens [aria-pressed="true"]::after { content: ""; flex: none; width: 13px; height: 7px; margin: -5px 4px 0 0; border: solid var(--vert); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+
+/* ---------------------------------------------------------------- contest */
+.dates { margin-top: 16px; }
+.dates li { display: grid; grid-template-columns: 104px 1fr; column-gap: 16px; padding: 17px 0; border-top: 1px solid var(--trait); align-items: baseline; }
+.dates li:last-child { border-bottom: 1px solid var(--trait); }
+.dates time { font-size: 1.5rem; line-height: 1; white-space: nowrap; }
+.dates strong { font-weight: 600; display: block; }
+.dates small { font-size: .9375rem; color: var(--doux); display: block; }
+.dates .reste { grid-column: 2; }
+.dates .passe { opacity: .55; }
+.epreuves { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.epreuves th, .epreuves td { text-align: left; font-weight: 400; padding: 14px 0; border-top: 1px solid var(--trait); vertical-align: baseline; }
+.epreuves tbody tr:last-child > * { border-bottom: 1px solid var(--trait); }
+.epreuves thead tr > * { border: 0; padding: 0 0 10px; color: var(--doux); font-size: .9375rem; }
+.epreuves td, .epreuves thead th + th { white-space: nowrap; padding-left: 18px; text-align: right; }
+.epreuves small { display: block; color: var(--doux); font-size: .9375rem; line-height: 1.4; }
+
+/* ---------------------------------------------------------------- problem of the day */
+.enigme { padding: 28px var(--marge) 34px; margin-inline: calc(var(--marge) * -1); border-radius: 0; box-shadow: none; }
+.enigme .titre { font-weight: 800; font-size: 1.75rem; letter-spacing: -.02em; }
+.enigme p { margin-top: 14px; line-height: 1.62; max-width: 62ch; }
+.enigme p:last-child { font-weight: 600; margin-top: 20px; }
+.apres-feuille { margin-top: 40px; }
+
+/* ---------------------------------------------------------------- forms */
+.choix { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--trait-fort); border-radius: 8px; }
+.choix label { display: grid; place-items: center; min-height: 50px; padding: 8px; font-weight: 500; text-align: center; border-radius: 7px; }
+.choix input:checked + label { background: var(--texte); color: var(--fond); font-weight: 600; }
+.choix input:focus-visible + label { outline: 2px solid var(--lien); outline-offset: 3px; }
+.choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.formulaire { display: grid; gap: 24px; margin-top: 28px; }
+.formulaire fieldset { min-width: 0; }
+.formulaire .nom { display: block; font-weight: 600; margin-bottom: 8px; }
+.formulaire .champ + .petit, .formulaire .case + .petit { margin-top: 8px; }
+.formulaire .deux { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+@media (min-width: 480px) { .quatre { grid-template-columns: repeat(4, 1fr); } }
+.fichier { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 124px; padding: 18px; border: 1px dashed var(--trait-fort); border-radius: 8px; text-align: center; }
+.fichier strong { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; color: var(--lien); overflow-wrap: anywhere; }
+.fichier:focus-within { outline: 2px solid var(--lien); outline-offset: 3px; }
+.case { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; min-height: 44px; line-height: 1.45; }
+.case input { appearance: none; -webkit-appearance: none; position: relative; width: 24px; height: 24px; margin: 0; border: 1px solid var(--trait-fort); border-radius: 6px; cursor: pointer; }
+.case input:checked { background: var(--vert); border-color: var(--vert); }
+.case input:checked::after { content: ""; position: absolute; top: 5px; left: 5px; width: 12px; height: 7px; border: solid var(--fond); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.classement a { display: inline-block; padding-block: 11px; }
+.note { margin-bottom: 26px; padding-block: 16px; border-block: 1px solid var(--trait); }
+.merci { margin-top: 28px; padding: 22px 0; border-block: 1px solid var(--trait); }
+.merci:focus { outline: none; }
+.merci .ligne { margin-top: 6px; }
+.liens + .petit { margin-top: 14px; }
+
+/* ---------------------------------------------------------------- account */
+.bloc .liens { margin-top: 14px; }
+.reglage { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 60px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+h2 + .reglage { margin-top: 14px; border-top: 1px solid var(--trait); }
+.apres-feuille + #alertes { margin-top: 14px; border-top: 1px solid var(--trait); }
+.reglage small { display: block; color: var(--doux); font-size: .9375rem; line-height: 1.4; }
+.reglage input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0; border-radius: 15px; background: var(--fond-3); box-shadow: inset 0 0 0 1px var(--trait-fort); cursor: pointer; transition: background-color .15s; }
+.reglage input::before { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--texte); transition: transform .18s var(--sortie); }
+.reglage input:checked { background: var(--vert); box-shadow: none; }
+.reglage input:checked::before { transform: translateX(20px); background: var(--fond); }
+
+.avis { position: fixed; z-index: 8; left: 50%; bottom: calc(var(--menu) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); padding: 13px 18px; border-radius: 8px; background: var(--texte); color: var(--fond); font-size: .9375rem; line-height: 1.4; }
+
+/* ---------------------------------------------------------------- footer */
+.pied { position: relative; background: var(--fond); border-top: 1px solid var(--trait); }
+.pied > div { max-width: 1240px; margin-inline: auto; padding: 18px var(--marge) 22px; display: grid; gap: 2px; }
+.pied ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.pied a { display: inline-block; padding-block: 11px; color: var(--doux); }
+.pied p { color: var(--doux); font-size: .9375rem; }
+.pied li { font-size: .9375rem; }
+
+/* ---------------------------------------------------------------- what just happened, or what went wrong */
+.etat { color: var(--lien); }
+.etat.bien { color: var(--texte); }
+.etat:empty { display: none; }
+.formulaire ~ .etat, .agir ~ .etat { margin-top: 14px; }
+progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 3px; background: var(--fond-3); overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--fond-3); }
+progress::-webkit-progress-value { background: var(--vert); }
+progress::-moz-progress-bar { background: var(--vert); }
+
+/* ---------------------------------------------------------------- signing in (scripts/entrer.js) */
+.code { font-size: 1.5rem; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.ligne { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 26px; }
+.ligne > a:not(.bouton), .ligne > span { padding-block: 11px; }
+
+/* ---------------------------------------------------------------- questions and answers under a paper */
+.fil li { padding: 18px 0; border-top: 1px solid var(--trait); }
+.fil > li:last-child { border-bottom: 1px solid var(--trait); }
+.fil .qui { color: var(--doux); font-size: .9375rem; }
+.fil .qui strong { color: var(--texte); font-weight: 600; }
+.fil .dit { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fil .reponses { margin: 14px 0 0; padding-left: 18px; border-left: 1px solid var(--trait-fort); }
+.fil .reponses li { padding: 12px 0; }
+.fil .reponses li:first-child { border-top: 0; padding-top: 0; }
+.fil :target { box-shadow: -4px 0 0 var(--orange); }
+
+/* ---------------------------------------------------------------- lists: uploads, requests, ranking */
+.liste { margin-top: 14px; }
+.liste > li { padding: 16px 0; border-top: 1px solid var(--trait); }
+.liste > li:last-child { border-bottom: 1px solid var(--trait); }
+.liste strong { font-weight: 600; overflow-wrap: anywhere; }
+.liste p { color: var(--doux); font-size: .9375rem; line-height: 1.45; }
+.liste .ligne { margin-top: 2px; }
+.liste .ligne > * { padding-block: 11px; font-size: .9375rem; }
+.rangs > li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: baseline; }
+.rangs b { font-size: 1.5rem; line-height: 1; }
+.rangs .moi { color: var(--lien); }
+
+/* ---------------------------------------------------------------- the list of past papers, one line per year */
+.annales a { justify-content: flex-start; align-items: baseline; gap: 18px; padding-block: 14px; }
+.annales b { flex: none; width: 52px; font-size: 1.5rem; line-height: 1; }
+.annales strong { display: block; font-weight: 600; }
+.annales small { display: block; text-align: left; line-height: 1.45; }
+.annales + p { margin-top: 16px; }
+.paire > div { margin-top: 28px; }
+.sommaire { margin-top: 26px; }
+.bloc { scroll-margin-top: 24px; }
+.sous { margin-top: 16px; }
+
+/* ---------------------------------------------------------------- long texts: the legal pages */
+.prose { max-width: 680px; }
+.prose > * + * { margin-top: 14px; }
+.prose h2 { margin-top: 46px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 30px; }
+.prose ul { list-style: disc; padding-left: 1.2em; }
+.prose li + li { margin-top: 8px; }
+.prose li::marker { color: var(--doux); }
+.prose h2 { scroll-margin-top: 24px; }
+
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+  .bouton:hover { background: var(--lien); }
+  .bouton.second:hover { background: var(--fond-3); }
+  .bouton.fait:hover { background: #22D994; }
+  .annees li:not(.ici, .fait) a:hover { background: var(--fond-3); color: var(--texte); }
+  .fichier:hover { background: var(--fond-2); }
+  .liens a:hover, .liens button:hover, .liens summary:hover, .pied a:hover { color: var(--lien); }
+}
+
+/* ---------------------------------------------------------------- computer: the board on the left, the sheet on the right */
+@media (min-width: 900px) {
+  :root { --marge: 40px; }
+  body { padding-bottom: 0; }
+  .tete { height: 76px; max-width: 1240px; width: 100%; margin-inline: auto; justify-content: flex-start; gap: 34px; }
+  .marque { gap: 11px; }
+  .marque img:first-child { width: 42px; height: 42px; }
+  .marque img:last-child { width: 166px; }
+  .menu { position: static; display: flex; gap: 4px; margin-left: auto; padding: 0; border: 0; background: none; }
+  .menu a { min-height: 44px; padding-inline: 14px; font-size: 1.0625rem; line-height: 1.3; }
+  .menu svg { display: none; }
+  .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; font-weight: 500; }
+  .avis { bottom: 28px; }
+
+  .accueil { display: grid; grid-template-columns: minmax(0, 1fr) 312px; column-gap: 56px; align-items: start; padding-top: 48px; }
+  .accueil > :not(.apercu) { grid-column: 1; }
+  .accueil h1 { font-size: clamp(2.5rem, 3.75vw, 3rem); }
+  .cherche { max-width: 440px; }
+  .niveaux { justify-content: flex-start; gap: 36px; margin-top: 30px; }
+  .niveaux a { min-height: 52px; font-size: 1.5rem; }
+  .ecole { margin-top: 32px; }
+  .ecole > header { justify-content: flex-start; gap: 22px; }
+  .epreuve { margin-top: 12px; }
+  .annees { width: max-content; max-width: 100%; grid-template-columns: repeat(var(--n, 5), 62px); }
+  .annees a, .detail a, .detail .ici:not(.fait) a { min-height: 48px; padding: 0; gap: 0; grid-template-columns: none; place-items: center; }
+  .annees b, .detail b, .detail .ici:not(.fait) b { font-size: 1.5rem; margin: 0; }
+  .annees .fait a::after { bottom: 6px; width: 8px; height: 4px; }
+  .detail .fait a::after { left: 50%; }
+  .detail span, .detail .ici:not(.fait) em { display: none; }
+  .detail .eteint, .detail .libre { display: grid; }
+  .annees.lignes { width: 100%; grid-template-columns: 1fr; }
+  .lignes a { grid-template-columns: 46px 1fr; gap: 16px; padding: 10px 40px 10px 15px; place-items: center start; }
+  .lignes b { font-size: 1.1875rem; }
+  .lignes .fait a::after { bottom: 50%; }
+  .annees.rayons { grid-template-columns: repeat(var(--n), 116px); }
+  .rayons a { padding: 8px; }
+  .manque-un.vide .ligne .bouton { flex: none; }
+  .attendant .liens { max-width: 580px; }
+
+  .apercu { display: block; grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 32px; }
+  .pile { position: relative; display: block; height: clamp(280px, calc(100vh - 306px), 532px); overflow: hidden; border-radius: 2px; }
+  .pile .feuille { position: absolute; inset: 0 0 auto; aspect-ratio: 900 / 1273; overflow: hidden; }
+  .pile .absente { height: 100%; aspect-ratio: auto; }
+  .pile .arrive { animation: poser .42s var(--sortie); }
+  .apercu .petit { margin-top: 16px; min-height: 4.5em; color: var(--doux); }
+  .apercu .bouton { margin-top: 12px; width: 100%; }
+  .dujour > .feuille { padding: 28px 32px 0; }
+  .dujour .feuille > span { margin-inline: -32px; padding-inline: 32px; }
+  .dujour p { max-width: 62ch; }
+
+  .page { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 80px; align-items: start; padding-top: 52px; padding-bottom: 96px; }
+  .page > div:first-child { position: sticky; top: 40px; }
+  .page > div + div { margin-top: 0; }
+  .page h1 { font-size: 3rem; }
+  .agir .bouton { justify-self: start; }
+
+  .lire { grid-template-rows: auto 1fr; }
+  .lire > div:first-child { position: static; }
+  .lire > .lecture { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: 780px; }
+  .lire > .apres { grid-column: 1; grid-row: 2; position: sticky; top: 28px; }
+  .astuce { display: none; }
+  #pages { gap: 22px; }
+  #pages .feuille { border-radius: 2px; cursor: auto; }
+  .lire > .questions { grid-column: 2; grid-row: 3; max-width: 780px; }
+  .entrer, .lecture > .etat { padding-inline: 0; }
+  .suite .annees { width: 100%; grid-template-columns: repeat(var(--n), 1fr); }
+  .suite .annees.lignes { grid-template-columns: 1fr; }
+  .suite .annees a { min-height: 44px; }
+
+  .dates li { grid-template-columns: 148px 1fr auto; column-gap: 24px; padding: 20px 0; }
+  .dates time { font-size: 1.75rem; }
+  .dates .reste { grid-column: 3; text-align: right; }
+  .enigme { margin: 0; padding: 48px 56px 56px; border-radius: 2px; }
+  .choix, .formulaire, .etroit { max-width: 580px; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .pied > div { grid-template-columns: 1fr auto; align-items: center; column-gap: 40px; }
+}
+@media (min-width: 1000px) { .menu .large { display: inline; } }
+@media (max-width: 899px) { .serre:not(.detail) b { font-size: 1.1875rem; } }
+@media (max-width: 345px) { .rayons { --n: 2 !important; } .tete { gap: 10px; } .marque { gap: 6px; } .marque img:last-child { width: 108px; } }
+@media (min-width: 1180px) {
+  .accueil { grid-template-columns: minmax(0, 1fr) 376px; column-gap: 64px; }
+  .epreuve { display: grid; grid-template-columns: 208px 1fr; align-items: center; margin-top: 10px; }
+  .ecole > header { margin-bottom: 14px; }
+  .epreuve h3 { margin: 0; }
+  .epreuve h3 small { display: block; margin: 1px 0 0; }
+  .annees { grid-template-columns: repeat(var(--n, 5), 66px); }
+  .epreuve.longue { align-items: start; }
+  .longue h3 { padding-top: 15px; }
+  .longue .plus { grid-column: 2; }
+}
+
+@keyframes poser { from { transform: translateY(9%); opacity: 0; } }
+@keyframes remplir { from { background-size: 0 100%; } }
+
+/* From the home page to the paper, the chosen sheet slides into place. Browsers without view transitions just change page. */
+@view-transition { navigation: auto; }
+.pile .feuille:last-child, #pages .feuille:first-child { view-transition-name: feuille; }
+::view-transition-group(feuille) { animation-duration: .4s; animation-timing-function: var(--sortie); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+::view-transition-new(feuille):only-child { animation: poser .42s var(--sortie); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+}

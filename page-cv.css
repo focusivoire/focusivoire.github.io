@@ -1,0 +1,52 @@
+/* The CV page: questions on the left, the real sheet on the right. Everything else comes from site.css. */
+.page-cv .intro { max-width: 680px; }
+.page-cv .intro .note { margin: 26px 0 0; }
+.page-cv .note p + p { margin-top: 8px; }
+.atelier { margin-top: 36px; }
+.page-cv fieldset { padding: 26px 0 34px; border-top: 1px solid var(--trait); }
+.page-cv legend { float: left; width: 100%; padding: 0; margin: 0 0 14px; font-family: var(--titres); font-weight: 700; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.015em; }
+.page-cv legend + * { clear: both; }
+.page-cv form label { display: block; margin-bottom: 16px; font-weight: 500; font-size: 1rem; }
+.page-cv form .champ { margin-top: 7px; font-weight: 400; }
+.page-cv .choix { margin: 6px 0 22px; max-width: none; }
+.page-cv .choix label { display: grid; margin: 0; }
+.aide { margin: 0 0 18px; max-width: 60ch; color: var(--doux); }
+.deux + .aide { margin-top: -4px; }
+.entree { margin-bottom: 20px; padding-bottom: 6px; border-bottom: 1px solid var(--trait); }
+.retirer { margin-top: -8px; }
+.page-cv button.lien { font-size: .9375rem; }
+.brouillon { padding-top: 18px; border-top: 1px solid var(--trait); color: var(--doux); }
+
+.cote { margin-top: 26px; scroll-margin-top: 24px; }
+.cadre { background: #FFF; border-radius: 2px; overflow: auto; }
+.cadre canvas { display: block; width: 100%; height: auto; }
+#legende { margin-top: 10px; }
+.alerte { color: var(--lien); }
+#achat { margin-top: 34px; }
+#prix { margin-top: 8px; font-weight: 600; }
+.etapes { margin: 14px 0 22px; padding-left: 1.3em; list-style: decimal; color: var(--doux); }
+.etapes li + li { margin-top: 10px; }
+.numero { color: var(--texte); white-space: nowrap; }
+.page-cv #deblocage label { margin: 0; font-weight: 600; }
+.ligne-code { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+#code { letter-spacing: .06em; text-transform: uppercase; }
+.message { min-height: 1.5em; margin: 10px 0 8px; color: var(--lien); overflow-wrap: break-word; }
+.message.bien { color: var(--vert); }
+#apres { margin-top: 18px; }
+.barre { position: fixed; z-index: 4; inset: auto 0 calc(var(--menu) + env(safe-area-inset-bottom, 0px)); padding: 10px var(--marge); background: var(--fond); border-top: 1px solid var(--trait); }
+.barre .bouton { width: 100%; }
+.barre.cachee { display: none; }
+
+@media (min-width: 560px) {
+  .page-cv .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .entree { display: grid; grid-template-columns: 170px 1fr; gap: 0 16px; }
+  .entree .c-lieu, .entree .c-detail, .retirer { grid-column: 2; justify-self: stretch; }
+}
+@media (min-width: 900px) {
+  .page-cv .vue { padding-top: 52px; }
+  .page-cv .intro h1 { font-size: 3rem; }
+  .atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: start; }
+  .cote { position: sticky; top: 28px; margin-top: 0; }
+  .cadre { max-height: 52vh; }
+  .barre { display: none; }
+}

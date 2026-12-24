@@ -4,57 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <title>Connexion – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account" aria-current="page">Connexion</a></nav>
-</div></header>
-<main>
-<h1>Connexion</h1>
-<p class="lead">Connectez-vous pour lire les sujets et déposer les vôtres. Aucun mot de passe à retenir.</p>
-<div class="panel in-app" id="in-app" hidden>
-  <h2>Google ne marche pas ici</h2>
-  <p>Google bloque la connexion depuis <span id="in-app-name">l'application</span>. Le code par e-mail, plus bas, fonctionne.</p>
-  <p id="in-app-how">Vous préférez Google ? Touchez le menu <b>···</b> ou <b>⋮</b> en haut de l'écran, puis <b>Ouvrir dans le navigateur</b>.</p>
-  <p><a class="cta" id="in-app-open" hidden>Ouvrir dans Chrome</a></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
 </div>
-<div class="panel" id="signin">
-  <button class="cta" id="google" type="button">Continuer avec Google</button>
-  <h2>Ou recevoir un code par e-mail</h2>
-  <form id="email-form" class="form">
-    <label>Adresse e-mail<input type="email" name="email" required autocomplete="email"></label>
-    <button class="cta" type="submit">Recevoir le code</button>
-  </form>
+<div class="drapeau"></div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1 id="titre" tabindex="-1">Se connecter</h1>
+<p class="lead" id="intro">Un compte gratuit sert à lire les sujets en entier et à retrouver ceux que vous avez faits.</p>
 </div>
-<div class="panel" id="code-step" hidden>
-  <h2>Tapez le code reçu</h2>
-  <p>Envoyé à <b id="code-email"></b>. S'il n'arrive pas, regardez dans les courriers indésirables.</p>
-  <form id="code-form" class="form">
-    <label>Code<input type="text" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="14"></label>
-    <button class="cta" type="submit">Se connecter</button>
-  </form>
-  <p><button class="link" id="resend" type="button">Renvoyer un code</button></p>
-  <p><button class="link" id="other-email" type="button">Changer d'adresse</button></p>
+<div class="etroit" id="entrer"><p class="doux">Un instant…</p><noscript><p>Pour vous connecter, activez JavaScript dans les réglages de votre navigateur.</p></noscript></div>
 </div>
-<p class="status" id="status" role="status"></p>
-<p class="small">Votre nom, votre adresse e-mail, votre établissement et votre niveau servent à créer votre compte et à signer vos dépôts. Les pages que vous lisez sont filigranées à votre nom.</p>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/connexion.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script type="module" src="scripts/connexion.js"></script>
 </body>
 </html>

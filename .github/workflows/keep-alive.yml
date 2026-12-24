@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Query the database once
         run: |
-          URL=$(sed -n 's/^export const SUPABASE_URL = "\(.*\)";/\1/p' js/supabase-config.js)
-          KEY=$(sed -n 's/^export const SUPABASE_KEY = "\(.*\)";/\1/p' js/supabase-config.js)
+          URL=$(sed -n 's/^export const SUPABASE_URL = "\(.*\)";/\1/p' scripts/supabase-config.js)
+          KEY=$(sed -n 's/^export const SUPABASE_KEY = "\(.*\)";/\1/p' scripts/supabase-config.js)
           case "$URL" in *REMPLACER*) echo "Supabase not configured yet"; exit 0;; esac
           curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' -w " %{http_code}\n"

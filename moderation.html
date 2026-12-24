@@ -4,47 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<title>Modération – FocusIvoire</title>
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+<title>Sujets à vérifier – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden aria-current="page">Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
-</div></header>
-<main>
-<h1>Modération</h1>
-<p id="stats-link" hidden><a class="cta ghost" href="statistiques.html">Voir les statistiques du site</a><a class="cta ghost" href="codes-cv.html">Codes CV</a></p>
-<p class="status" id="status" role="status"></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
+</div>
+<div class="drapeau"></div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1>Sujets à vérifier</h1>
+<p class="lead" id="attente"></p>
+<p class="etat" id="status" role="status"></p>
+<ul class="liens" id="admin" hidden><li><a href="statistiques.html">Statistiques</a></li><li><a href="codes-cv.html">Codes des CV</a></li></ul>
+</div>
 <div id="mod" hidden>
-  <h2>En attente <span id="pending-count" class="tag"></span></h2>
-  <div id="pending"></div>
-  <h2>Publiés récemment</h2>
-  <div id="published"></div>
-  <section id="roles" hidden>
-    <h2>Rôles</h2>
-    <form id="role-form" class="form panel">
-      <label>Adresse e-mail du compte<input type="email" name="email" required></label>
-      <label>Rôle<select name="role"><option value="moderator">Modérateur</option><option value="reader">Lecteur</option><option value="admin">Administrateur</option></select></label>
-      <button class="cta" type="submit">Appliquer</button>
-      <p class="small">La personne doit s'être connectée au moins une fois.</p>
-    </form>
-  </section>
+<ul class="liste" id="pending"></ul>
+<section class="bloc"><h2>En ligne, les plus récents</h2><ul class="liste" id="published"></ul><button class="bouton second" type="button" id="published-plus" hidden>Voir les autres</button></section>
+<section class="bloc" id="roles" hidden><h2>Rôles</h2>
+<p>La personne doit s’être connectée au moins une fois.</p>
+<form class="formulaire" id="role-form">
+<div><label class="nom" for="role-email">Adresse e-mail du compte</label><input class="champ" id="role-email" type="email" name="email" required></div>
+<div><label class="nom" for="role-choix">Rôle</label><select class="champ" id="role-choix" name="role"><option value="moderator">Modérateur</option><option value="reader">Lecteur</option><option value="admin">Administrateur</option></select></div>
+<button class="bouton second" type="submit">Appliquer</button>
+</form></section>
+</div>
 </div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/moderation.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script type="module" src="scripts/moderation.js"></script>
 </body>
 </html>

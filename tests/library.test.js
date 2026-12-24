@@ -4,7 +4,7 @@ import { test, before } from "node:test";
 import assert from "node:assert";
 import { createClient } from "@supabase/supabase-js";
 import { PDFDocument, StandardFonts } from "pdf-lib";
-import { wordFilters } from "../js/search.js";
+import { wordFilters } from "../scripts/search.js";
 
 // Defaults are the fixed demo keys every local Supabase uses; never a real project's.
 const URL = process.env.SUPABASE_URL || "http://127.0.0.1:54321";

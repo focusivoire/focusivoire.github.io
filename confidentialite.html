@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <title>Politique de confidentialité – FocusIvoire</title>
 <meta name="description" content="Quelles données FocusIvoire collecte, pourquoi, combien de temps et comment les supprimer.">
 <link rel="icon" type="image/png" href="logo.png">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 <link rel="canonical" href="https://focusivoire.com/confidentialite.html">
 <meta property="og:type" content="website">
@@ -28,58 +28,76 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a></nav>
-</div></header>
-<main class="legal">
-<h1>Politique de confidentialité</h1>
-<p class="lead">Dernière mise à jour : 24 décembre 2026. Cette page explique quelles données la bibliothèque FocusIvoire utilise, conformément à la loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel.</p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
+</div>
+<div class="drapeau"></div>
+</header>
 
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1>Confidentialité</h1>
+<p class="lead">Les données que FocusIvoire utilise, et ce que nous en faisons, selon la loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel. Dernière mise à jour : 24 décembre 2026.</p>
+</div>
+<div class="prose">
 <h2>Qui est responsable</h2>
-<p>L'éditeur de FocusIvoire (voir les <a href="mentions-legales.html">mentions légales</a>). Contact : <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a>.</p>
+<p>L’éditeur de FocusIvoire (voir les <a href="mentions-legales.html">mentions légales</a>). Contact : <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a>.</p>
 
 <h2>Les données utilisées</h2>
-<p>Les pages publiques (accueil, niveaux, CV ENSEA) se consultent sans compte. Pour lire ou déposer un document de la bibliothèque, il faut un compte. Nous utilisons alors :</p>
+<p>La liste des sujets, la première page de chaque sujet quand elle est affichée, la page du concours ENSEA, le problème du jour et le CV se lisent sans compte. Pour lire un sujet en entier, en déposer ou en demander un, il faut un compte. Nous utilisons alors :</p>
 <ul>
-  <li>votre adresse e-mail (connexion par Google ou par code reçu par e-mail) ;</li>
-  <li>le nom que vous choisissez, votre établissement et votre niveau ;</li>
-  <li>les documents que vous déposez et le nom affiché comme déposant ;</li>
-  <li>la liste des documents que vous ouvrez, le nombre d'ouvertures et la date de la dernière lecture ;</li>
-  <li>les solutions que vous envoyez au <a href="probleme.html">problème du jour</a> (fichier PDF et date d'envoi) ;</li>
-  <li>si vous activez les alertes, l'adresse technique de notification fournie par votre navigateur. Elle sert uniquement à vous prévenir des nouveaux sujets et des nouveaux problèmes du jour, et elle est effacée dès que vous les désactivez.</li>
+  <li>votre adresse e-mail (connexion par Google ou par code reçu par e-mail) ;</li>
+  <li>le nom que vous choisissez, votre niveau et, si vous l’indiquez, votre établissement ;</li>
+  <li>les documents que vous déposez et le nom affiché comme déposant ;</li>
+  <li>la liste des documents que vous ouvrez, le nombre d’ouvertures et la date de la dernière lecture ;</li>
+  <li>les sujets que vous marquez comme finis ou que vous gardez ;</li>
+  <li>les questions, les réponses et les demandes de sujets que vous publiez. Les membres connectés les voient avec votre nom ;</li>
+  <li>les solutions que vous envoyez au <a href="probleme.html">problème du jour</a> (fichier PDF et date d’envoi) ;</li>
+  <li>si vous activez les alertes, l’adresse technique de notification fournie par votre navigateur. Elle sert uniquement à vous prévenir des nouveaux sujets et des nouveaux problèmes du jour, et elle est effacée dès que vous les désactivez.</li>
 </ul>
-<p>Nous n'utilisons ni publicité, ni outil de mesure d'audience, ni revente de données.</p>
+<p>Nous n’utilisons ni publicité, ni outil de mesure d’audience, ni revente de données.</p>
 
 <h2>Le CV pour le dossier ENSEA</h2>
-<p>Ce que vous écrivez dans le <a href="cv.html">CV</a> reste dans votre navigateur. Nous ne le recevons pas. Sur un téléphone partagé, touchez « Tout effacer » quand vous avez fini.</p>
-<p>Au moment du téléchargement, votre nom et votre code sont envoyés à notre serveur pour vérifier le code. Le nom n'est pas gardé en clair : seule une empreinte est enregistrée, avec le nombre de téléchargements et la date du dernier.</p>
-<p>Pour retrouver votre paiement, nous notons aussi à côté du code votre nom ou votre numéro. La capture envoyée sur WhatsApp passe par WhatsApp. Vous pouvez demander l'effacement de ces informations à l'adresse ci-dessus.</p>
+<p>Ce que vous écrivez dans le <a href="cv.html">CV</a> reste dans votre navigateur. Nous ne le recevons pas. Sur un téléphone partagé, touchez « Tout effacer » quand vous avez fini.</p>
+<p>Au moment du téléchargement, votre nom et votre code sont envoyés à notre serveur pour vérifier le code. Le nom n’est pas gardé en clair : seule une empreinte est enregistrée, avec le nombre de téléchargements et la date du dernier.</p>
+<p>Pour retrouver votre paiement, nous notons aussi à côté du code votre nom ou votre numéro. La capture envoyée sur WhatsApp passe par WhatsApp. Vous pouvez demander l’effacement de ces informations à l’adresse ci-dessus.</p>
 
 <h2>Pourquoi</h2>
 <ul>
   <li>Vous connecter et gérer votre compte.</li>
   <li>Vérifier les dépôts avant publication et vous informer de leur statut.</li>
-  <li>Protéger les documents : chaque page affichée porte votre nom, la date et un identifiant de lecteur (filigrane), afin qu'une copie diffusée ailleurs puisse être retrouvée. Le nombre d'ouvertures est limité pour éviter les aspirations massives.</li>
+  <li>Protéger les documents : chaque page affichée porte votre nom, la date et un identifiant de lecteur (filigrane), afin qu’une copie diffusée ailleurs puisse être retrouvée. Le nombre d’ouvertures est limité pour éviter les aspirations massives.</li>
   <li>Traiter une demande de retrait ou un abus.</li>
 </ul>
 
 <h2>Qui y a accès</h2>
-<p>Seuls l'éditeur et les modérateurs, pour les besoins ci-dessus. Le nom du déposant est visible sur les documents publiés, et dans le classement des contributeurs avec son nombre de documents publiés (visible par les membres connectés). Les solutions du problème du jour ne sont lues que par l'équipe ; seul le nom de l'auteur de la meilleure solution est affiché publiquement, avec son accord donné à l'envoi. Les données sont stockées chez Supabase (serveurs en Europe) la connexion Google passe par Google et les codes de connexion par e-mail sont envoyés par Resend ; ces prestataires ne les utilisent que pour fournir leur service.</p>
+<p>Seuls l’éditeur et les modérateurs, pour les besoins ci-dessus. Le nom du déposant est visible sur les documents publiés, et dans le classement des contributeurs avec son nombre de documents publiés (visible par les membres connectés). Les solutions du problème du jour ne sont lues que par l’équipe ; seul le nom de l’auteur de la meilleure solution est affiché publiquement, avec son accord donné à l’envoi. Les données sont stockées chez Supabase (serveurs en Europe), la connexion Google passe par Google et les codes de connexion par e-mail sont envoyés par Resend ; ces prestataires ne les utilisent que pour fournir leur service.</p>
 
 <h2>Combien de temps</h2>
-<p>Tant que votre compte existe. Quand vous supprimez votre compte depuis <a href="compte.html">Mon compte</a>, votre profil, votre historique de lecture, vos dépôts en attente et vos solutions au problème du jour sont effacés. Les documents déjà publiés restent dans la bibliothèque sous le nom affiché, sauf si vous demandez aussi leur retrait par e-mail.</p>
-<p>Les sujets que vous ouvrez sont aussi gardés sur votre téléphone (dans le navigateur), pour rester lisibles sans connexion. Cette copie ne quitte pas votre appareil. Elle est effacée quand vous vous déconnectez, et vous pouvez la retirer à tout moment dans <a href="hors-ligne.html">Sujets hors connexion</a>.</p>
+<p>Tant que votre compte existe. Quand vous supprimez votre compte depuis la page <a href="compte.html">Compte</a>, votre profil, votre historique de lecture, vos dépôts en attente et vos solutions au problème du jour sont effacés. Les documents déjà publiés restent dans la bibliothèque sous le nom affiché, sauf si vous demandez aussi leur retrait par e-mail.</p>
+<p>Les sujets que vous ouvrez sont aussi gardés sur votre téléphone (dans le navigateur), pour rester lisibles sans connexion. Cette copie ne quitte pas votre appareil. Elle est effacée quand vous vous déconnectez, et vous pouvez la retirer à tout moment dans la page <a href="hors-ligne.html">Hors connexion</a>.</p>
 
 <h2>Vos droits</h2>
-<p>Vous pouvez demander à accéder à vos données, à les corriger ou à les faire supprimer, et vous opposer à leur utilisation, en écrivant à <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a>. Si la réponse ne vous satisfait pas, vous pouvez saisir l'ARTCI (Autorité de Régulation des Télécommunications/TIC de Côte d'Ivoire), autorité de protection des données personnelles.</p>
+<p>Vous pouvez demander à accéder à vos données, à les corriger ou à les faire supprimer, et vous opposer à leur utilisation, en écrivant à <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a>. Si la réponse ne vous satisfait pas, vous pouvez saisir l’ARTCI (Autorité de Régulation des Télécommunications/TIC de Côte d’Ivoire), autorité de protection des données personnelles.</p>
 
 <h2>Mineurs</h2>
-<p>La bibliothèque s'adresse aussi à des lycéens. Si vous avez moins de 18 ans, parlez-en à un parent avant de créer un compte. Un parent peut demander la suppression du compte de son enfant à l'adresse ci-dessus.</p>
+<p>La bibliothèque s’adresse aussi à des lycéens. Si vous avez moins de 18 ans, parlez-en à un parent avant de créer un compte. Un parent peut demander la suppression du compte de son enfant à l’adresse ci-dessus.</p>
+</div>
+</div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
 </body>
 </html>

@@ -3,8 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
-import { MoteurCV } from "../js/cv-moteur.js";
-import { EXEMPLE_CV } from "../js/cv-exemple.js";
+import { MoteurCV } from "../scripts/cv-moteur.js";
+import { EXEMPLE_CV } from "../scripts/cv-exemple.js";
 
 const police = (f) => new Uint8Array(readFileSync(new URL(`../fonts/cv/${f}.bin`, import.meta.url)));
 const polices = { n: police("n"), g: police("g"), t: police("t") };

@@ -1,20 +1,23 @@
 // FocusIvoire service worker: lets the site install as an app and open without data.
 // Pages and scripts: network first (always the latest when online), saved copy when offline.
 // Versioned libraries from the CDN and Google Fonts: saved copy first.
-// Supabase calls are never touched. Saved subjects live in their own store (js/offline.js).
-const SHELL = "focusivoire-site-v1";
+// Supabase calls are never touched. Saved subjects live in their own store (scripts/offline.js).
+const SHELL = "focusivoire-site-v2"; // v2: the December 2026 design; bump it when files are renamed or removed
 const LIBS = "focusivoire-libs-v3"; // v3: PDF reader 3.11, the one that works on older phones
 const KEEP = [SHELL, LIBS, "focusivoire-sujets"];
 
 const PAGES = [
-  "./", "index.html", "niveaux.html", "bibliotheque.html", "lire.html", "hors-ligne.html",
-  "classement.html", "deposer.html", "compte.html", "connexion.html", "moderation.html", "statistiques.html", "probleme.html", "demandes.html",
-  "anciens-sujets-ensea.html", "mentions-legales.html", "confidentialite.html", "cv.html",
-  "styles.css", "logo.png", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
-  "js/app.js", "js/catalog.js", "js/search.js", "js/rangs.js", "js/supabase-config.js",
-  "js/offline.js", "js/pwa.js", "js/lire.js", "js/hors-ligne.js", "js/bibliotheque.js", "js/notes.js", "js/discussions.js",
-  "js/classement.js", "js/compte.js", "js/connexion.js", "js/deposer.js", "js/moderation.js", "js/statistiques.js", "js/probleme.js", "js/enigme.js", "js/accueil.js", "js/examens.js", "js/alertes.js", "js/demandes.js", "js/share.js", "js/photos.js", "js/suivi.js", "js/cv.js", "js/cv-moteur.js", "js/cv-exemple.js", "cv.css",
-  "js/vendor/supabase.js", "fonts/inter.woff2", "fonts/bricolage.woff2", "fonts/syne.woff2",
+  "./", "index.html", "lire.html", "concours.html", "probleme.html", "compte.html", "deposer.html", "connexion.html",
+  "hors-ligne.html", "anciens-sujets-ensea.html", "classement.html", "cv.html", "liens.html",
+  "mentions-legales.html", "confidentialite.html", "moderation.html", "statistiques.html", "codes-cv.html",
+  "site.css", "page-cv.css", "admin.css", "fonts/texte.woff2", "fonts/titres.woff2", "fonts/chiffres.woff2",
+  "logo.png", "images/logo.webp", "images/mot.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
+  "scripts/supabase-config.js", "scripts/vendor/supabase.js", "scripts/app.js", "scripts/adresses.js", "scripts/memoire.js", "scripts/offline.js", "scripts/pwa.js",
+  "scripts/sujets.js", "scripts/series.js", "scripts/search.js", "scripts/catalog.js", "scripts/dates.js", "scripts/rangs.js", "scripts/share.js", "scripts/photos.js",
+  "scripts/accueil.js", "scripts/lire.js", "scripts/pages.js", "scripts/discussions.js", "scripts/entrer.js", "scripts/connexion.js", "scripts/compte.js", "scripts/alertes.js",
+  "scripts/probleme.js", "scripts/probleme-equipe.js", "scripts/enigme.js", "scripts/deposer.js", "scripts/demandes.js", "scripts/classer.js",
+  "scripts/classement.js", "scripts/hors-ligne.js", "scripts/moderation.js", "scripts/statistiques.js", "scripts/codes-cv.js",
+  "scripts/cv.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
 ];
 // The PDF reader is needed to show a saved subject offline.
 const READER = [
@@ -72,7 +75,7 @@ self.addEventListener("fetch", (event) => {
 
 async function networkFirst(event, req, url) {
   const shell = await caches.open(SHELL);
-  // lire.html?doc=… and bibliotheque.html?… share one saved page each.
+  // lire.html?doc=… and deposer.html?… share one saved page each.
   const key = req.mode === "navigate" ? url.origin + url.pathname : req;
   const fromNetwork = fetch(req).then((res) => {
     if (res.ok && res.type === "basic") event.waitUntil(shell.put(key, res.clone()));
@@ -101,7 +104,7 @@ async function savedFirst(req) {
   return res;
 }
 
-// Phone alerts (js/alertes.js, supabase/functions/alertes): new subjects, new problem of the week.
+// Phone alerts (scripts/alertes.js, supabase/functions/alertes): new subjects, new problem of the day.
 self.addEventListener("push", (event) => {
   let m = {};
   try { m = event.data?.json() || {}; } catch { m = { body: event.data?.text() }; }

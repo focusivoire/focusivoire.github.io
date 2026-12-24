@@ -1,0 +1,47 @@
+/* The pages of the team only: moderation, statistiques, codes-cv. Everything else comes from site.css. */
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+#pending { margin-top: 0; }
+#pending > li { padding-block: 26px 32px; }
+#pending .formulaire { margin-top: 0; gap: 18px; max-width: none; }
+#pending .formulaire > p:first-child { font-size: 1rem; color: var(--texte); }
+#pending .bouton { justify-self: start; }
+#pending details .formulaire { margin-top: 10px; }
+#pending summary { padding-block: 10px; color: var(--lien); }
+
+/* Key figures */
+.cles { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 14px; }
+.cle { display: grid; align-content: start; gap: 6px; padding: 16px 0 20px; border-top: 1px solid var(--trait); }
+.cle b { font-size: 2.25rem; line-height: 1; }
+.cle span { color: var(--doux); font-size: .9375rem; line-height: 1.35; }
+
+/* One bar a day; the sentence under the bars says which day is pointed at */
+.barres { margin: 14px 0 0; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 150px; margin-top: 18px; border-bottom: 1px solid var(--trait-fort); }
+.bar { flex: 1; display: flex; align-items: flex-end; height: 100%; }
+.bar i { display: block; width: 100%; max-width: 18px; margin-inline: auto; background: var(--vert); border-radius: 4px 4px 0 0; }
+.bar:hover i, .bar:focus i { background: var(--texte); }
+.bar:focus-visible { outline-offset: 1px; }
+.axe { display: flex; justify-content: space-between; margin-top: 8px; }
+.tip { min-height: 1.5em; margin-top: 6px; }
+
+.tableau-equipe { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tableau-equipe th { padding: 0 16px 10px 0; text-align: left; font-weight: 400; font-size: .9375rem; color: var(--doux); }
+.tableau-equipe td { padding: 14px 16px 14px 0; border-top: 1px solid var(--trait); vertical-align: baseline; }
+.tableau-equipe [data-label="E-mail"] { overflow-wrap: anywhere; }
+.tableau-equipe strong { font-weight: 600; }
+.tableau-equipe small { display: block; color: var(--doux); font-size: .9375rem; }
+
+.gros-code { font-family: var(--titres); font-weight: 800; font-size: 2.25rem; line-height: 1.1; letter-spacing: .02em; }
+
+@media (max-width: 899px) {
+  .tableau-equipe, .tableau-equipe tbody, .tableau-equipe tr, .tableau-equipe td { display: block; }
+  .tableau-equipe thead { display: none; }
+  .tableau-equipe tr { padding: 14px 0; border-top: 1px solid var(--trait); }
+  .tableau-equipe td { padding: 0; border: 0; }
+  .tableau-equipe td[data-label] { display: flex; justify-content: space-between; gap: 16px; margin-top: 4px; font-size: .9375rem; }
+  .tableau-equipe td[data-label]::before { content: attr(data-label); flex: none; color: var(--doux); }
+}
+@media (min-width: 900px) {
+  .cles { grid-template-columns: repeat(3, 1fr); }
+  .grille { grid-template-columns: repeat(3, 1fr); }
+}

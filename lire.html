@@ -4,72 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<title>Lecture – FocusIvoire</title>
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chiffres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<title>Lire un sujet – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
+<link rel="expect" href="#pret" blocking="render">
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html" aria-current="page">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
-</div></header>
-<main>
-<p><a href="bibliotheque.html" id="back">← Retour à la liste</a></p>
-<h1 id="title">Chargement…</h1>
-<p class="lead" id="meta"></p>
-<div class="note small">Ce document est filigrané à votre nom. Il est réservé à votre usage personnel de révision.</div>
-<p class="status" id="status" role="status"></p>
-<p class="small" id="offline-note" hidden>Ce sujet est gardé sur ce téléphone : vous pourrez le relire sans données, dans <a href="hors-ligne.html">Mes sujets hors connexion</a>.</p>
-<div id="pages" class="pages"></div>
-<section class="suivi panel" id="suivi" hidden aria-label="Mon suivi">
-  <div class="suivi-marks"></div>
-  <p class="small" id="suivi-status" role="status"></p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
+</div>
+<div class="drapeau"></div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="vue page lire">
+<div>
+<a class="retour" id="retour" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Tous les sujets</a>
+<h1 id="titre" tabindex="-1">Ouverture…</h1>
+<p class="lead" id="chapitres"></p>
+<p class="petit doux astuce" id="astuce" hidden>Touchez une page pour l’agrandir.</p>
+</div>
+<div class="lecture">
+<p class="etat" id="etat" role="status"></p>
+<div id="pages"></div>
+<script src="scripts/sujets.js"></script>
+<script>
+// The title and the first page at once, before anything that needs the network.
+(function () {
+  var C = globalThis.CATALOGUE, s = C.sujet(new URLSearchParams(location.search).get("doc"));
+  if (!s) return;
+  document.title = C.nom(s) + " – FocusIvoire";
+  document.getElementById("titre").textContent = C.nom(s);
+  document.getElementById("chapitres").textContent = C.detail(s);
+  document.getElementById("pages").append(C.feuille(s));
+})();
+</script>
+<span id="pret"></span>
+<div class="entrer" id="entrer" hidden>
+<h2 id="titre-entrer">La suite est gratuite, avec un compte.</h2>
+<div id="entrer-bloc"></div>
+</div>
+<noscript><p class="entrer">Pour lire un sujet, activez JavaScript dans les réglages de votre navigateur.</p></noscript>
+</div>
+<div class="apres" id="apres" hidden>
+<div class="agir">
+<button class="bouton" type="button" id="fini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>J’ai fini ce sujet</span></button>
+<p class="petit" id="fini-note" role="status">Il passera en vert dans la liste des sujets.</p>
+<a class="bouton" id="suivant" href="index.html" hidden>Sujet suivant</a>
+</div>
+<div class="suite" id="autres"><h2 class="moyen" id="titre-autres">Les autres années</h2><ol class="annees" id="suite"></ol><p id="toutes" hidden><a href="index.html">Voir toute la liste</a></p></div>
+<div class="liens">
+<button type="button" id="garder" aria-pressed="false">Garder ce sujet <small></small></button>
+<a id="partager" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+<a id="lien-questions" href="#questions" hidden>Questions et corrigés <small></small></a>
+</div>
+<p class="petit doux" id="partage-par"></p>
+</div>
+<section class="questions" id="questions" hidden>
+<h2>Questions et corrigés</h2>
+<p class="petit doux" id="questions-compte"></p>
+<button class="bouton second" type="button" id="ouvrir-ecrire">Écrire</button>
+<form class="formulaire" id="ecrire" hidden>
+<fieldset class="choix"><legend class="cache">Que voulez-vous écrire ?</legend>
+<input type="radio" name="type" id="type-question" value="question" checked><label for="type-question">Une question</label>
+<input type="radio" name="type" id="type-corrige" value="corrige"><label for="type-corrige">Un corrigé</label>
+</fieldset>
+<div><label class="nom" for="exercice">Quel exercice ? (facultatif)</label><input class="champ" id="exercice" name="exercice" maxlength="40" placeholder="Exercice 2" autocomplete="off"></div>
+<div><label class="nom" for="texte">Votre message</label><textarea class="champ" id="texte" name="texte" maxlength="4000" required></textarea>
+<p class="petit doux">Votre nom s’affiche à côté.</p></div>
+<button class="bouton" type="submit">Poser la question</button>
+<p class="etat petit" id="ecrire-etat" role="status"></p>
+</form>
+<ol class="fil" id="fil" hidden></ol>
 </section>
-<p class="share"><a id="share" hidden></a></p>
-<section class="rating panel" id="rating" hidden>
-  <p class="score-line" id="score"></p>
-  <div id="rate" hidden>
-    <p><strong>Ce sujet vous a été utile ?</strong> Donnez-lui une note : elle aide les autres élèves à trouver les meilleurs sujets.</p>
-    <div class="stars-input" role="radiogroup" aria-label="Votre note sur 5" id="stars"></div>
-    <p class="small" id="rate-status" role="status"></p>
-  </div>
-</section>
-<section class="discussions" id="discussions" hidden>
-  <h2>Questions et corrigés</h2>
-  <p class="small" id="disc-count"></p>
-  <form class="panel form disc-form" id="disc-form">
-    <div class="tabs disc-type" role="radiogroup" aria-label="Type de message">
-      <label><input type="radio" name="type" value="question" checked> Poser une question</label>
-      <label><input type="radio" name="type" value="corrige"> Proposer un corrigé</label>
-    </div>
-    <label>Exercice concerné <span class="small">(facultatif)</span>
-      <input name="exercice" maxlength="40" placeholder="Ex. : Exercice 2, Problème partie B"></label>
-    <label>Votre message
-      <textarea name="texte" rows="5" maxlength="4000" required></textarea></label>
-    <p class="small">Restez respectueux. Votre nom s'affiche à côté de votre message.</p>
-    <div><button class="cta" type="submit">Poser la question</button></div>
-    <p class="small" id="disc-status" role="status"></p>
-  </form>
-  <div class="tabs" id="disc-filters" role="tablist" aria-label="Afficher">
-    <button type="button" data-f="tout" aria-selected="true">Tout</button>
-    <button type="button" data-f="question" aria-selected="false">Questions</button>
-    <button type="button" data-f="corrige" aria-selected="false">Corrigés</button>
-  </div>
-  <div id="disc-list" class="disc-list"></div>
-</section>
+</div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/lire.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script type="module" src="scripts/lire.js"></script>
 </body>
 </html>

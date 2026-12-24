@@ -1,7 +1,7 @@
 // WhatsApp share link: message and page address, safely encoded. No Supabase needed.
 import { test } from "node:test";
 import assert from "node:assert";
-import { whatsappLink } from "../js/share.js";
+import { whatsappLink } from "../scripts/share.js";
 
 test("the link opens WhatsApp with the message and the full page address", () => {
   const link = whatsappLink("🧩 « Les chapeaux » & co ?", "probleme.html");

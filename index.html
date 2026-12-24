@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<title>FocusIvoire – Sujets de devoirs, examens et cours en Côte d'Ivoire</title>
-<meta name="description" content="Bibliothèque gratuite d'anciens sujets en Côte d'Ivoire : devoirs, sujets du BAC, concours, prépa et université, classés par niveau et par matière.">
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chiffres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<title>FocusIvoire : anciens sujets de lycée, prépa, université et concours</title>
+<meta name="description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 31 sujets à lire gratuitement, et chacun peut ajouter les siens.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 <link rel="canonical" href="https://focusivoire.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FocusIvoire">
 <meta property="og:locale" content="fr_CI">
-<meta property="og:title" content="FocusIvoire – Sujets de devoirs, examens et cours en Côte d'Ivoire">
-<meta property="og:description" content="Bibliothèque gratuite d'anciens sujets en Côte d'Ivoire : devoirs, sujets du BAC, concours, prépa et université, classés par niveau et par matière.">
+<meta property="og:title" content="FocusIvoire : anciens sujets de lycée, prépa, université et concours">
+<meta property="og:description" content="Anciens sujets de lycée, de prépa, d’université et de concours en Côte d’Ivoire, classés par année. 31 sujets à lire gratuitement, et chacun peut ajouter les siens.">
 <meta property="og:url" content="https://focusivoire.com/">
 <meta property="og:image" content="https://focusivoire.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -29,155 +30,164 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://focusivoire.com/#website","name":"FocusIvoire","alternateName":["Focus Ivoire","focusivoire"],"url":"https://focusivoire.com/","inLanguage":"fr-CI","publisher":{"@id":"https://focusivoire.com/#organization"}},
- {"@type":"EducationalOrganization","@id":"https://focusivoire.com/#organization","name":"FocusIvoire","alternateName":["Focus Ivoire","focusivoire"],"description":"Bibliothèque gratuite d'anciens sujets et de cours pour préparer les examens et concours en Côte d'Ivoire (BAC, ENSEA, INPHB).","url":"https://focusivoire.com/","logo":"https://focusivoire.com/logo.png","image":"https://focusivoire.com/og-image.png","areaServed":{"@type":"Country","name":"Côte d'Ivoire"},"sameAs":["https://www.tiktok.com/@focus_ivoire","https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ"]}
+ {"@type":"EducationalOrganization","@id":"https://focusivoire.com/#organization","name":"FocusIvoire","alternateName":["Focus Ivoire","focusivoire"],"description":"Bibliothèque gratuite d'anciens sujets de lycée, de prépa, d'université et de concours en Côte d'Ivoire (Bac, BEPC, ENSEA, INPHB).","url":"https://focusivoire.com/","logo":"https://focusivoire.com/logo.png","image":"https://focusivoire.com/og-image.png","areaServed":{"@type":"Country","name":"Côte d'Ivoire"},"sameAs":["https://www.tiktok.com/@focus_ivoire","https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ"]}
 ]}
 </script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html" aria-current="page">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
-</div></header>
-<main>
-<a class="wa-top" href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-  <span class="wa-txt"><strong>Communauté WhatsApp</strong><span>Annonces, groupes de prépa et entraide</span></span>
-  <span class="wa-go">Rejoindre</span>
-</a>
-
-<a class="defi-top" href="probleme.html">
-  <span class="defi-ico" aria-hidden="true">🧩</span>
-  <span class="defi-txt">
-    <span class="kicker">Problème du jour<span id="defi-time"></span></span>
-    <strong id="defi-title">Une énigme de logique à résoudre</strong>
-    <span class="defi-sub">Envoyez votre solution : le nom de l'auteur de la meilleure est affiché sur le site.</span>
-  </span>
-  <span class="cta sun">Relever le défi</span>
-</a>
-
-<section class="hero">
-  <div>
-    <span class="pill"><span class="dot"></span>Sujets 100 % gratuits · Fait en Côte d'Ivoire</span>
-    <h1>Des sujets réels pour <span class="hl">réviser mieux</span> et réussir.</h1>
-    <p class="lead">FocusIvoire, ce sont des devoirs, examens et cours partagés par les élèves et étudiants ivoiriens, classés par niveau et par matière.</p>
-    <form class="search" role="search" action="bibliotheque.html">
-      <input type="search" name="q" placeholder="Rechercher un sujet : maths, bac 2023, INPHB…" aria-label="Rechercher un sujet" autocomplete="off" enterkeyhint="search" maxlength="80">
-      <button class="cta" type="submit">Rechercher</button>
-    </form>
-    <p><a class="cta big" href="#matieres">Choisir une matière</a><a class="cta ghost big" href="deposer.html">Déposer un sujet</a></p>
-    <ul class="checks"><li>Lycée, concours, prépa et université</li><li>Sujets vérifiés</li><li>Sans publicité intrusive</li></ul>
-    <div class="install" id="install" hidden>
-      <img src="icons/icon-192.png" alt="" width="44" height="44">
-      <div><strong>FocusIvoire sur votre téléphone</strong>
-        <span class="small">Une icône sur l'écran d'accueil, et vos sujets lisibles même sans données.</span>
-        <span class="small ios-tip" hidden>Sur iPhone : touchez <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</span></div>
-      <button class="cta" type="button" hidden>Installer l'application</button>
-    </div>
-    <div class="install alertes" id="alertes" hidden>
-      <span class="alertes-ico" aria-hidden="true">🔔</span>
-      <div><strong>Alertes des nouveautés</strong>
-        <span class="small alertes-txt"></span>
-        <span class="small alertes-tip" hidden>Sur iPhone, ajoutez d'abord FocusIvoire à l'écran d'accueil (<b>Partager</b> puis <b>Sur l'écran d'accueil</b>), puis ouvrez-le depuis l'icône.</span></div>
-      <button class="cta sun" type="button" hidden>Activer les alertes</button>
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="paper p1 float"><span class="k">Devoir</span><b>Mathématiques</b>Terminale D<i></i><i></i><i></i><i></i></div>
-    <div class="paper p2 float"><span class="k o">Examen</span><b>Physique-Chimie</b>Première C<i></i><i></i><i></i><i></i></div>
-    <div class="paper p3 float"><span class="k">Corrigé</span><b>Concours INPHB</b>Concours d'entrée<i></i><i></i><i></i></div>
-  </div>
-</section>
-
-<section class="exams" id="examens" aria-labelledby="exams-title">
-  <div class="section-head">
-    <div><span class="kicker">Session 2027</span><h2 id="exams-title">Compte à rebours du concours ENSEA</h2><p>Les sujets conseillés pour réviser, triés du mieux noté au moins bien noté.</p></div>
-  </div>
-  <div class="exam-grid">
-    <article class="exam" id="exam-preselection">
-      <div class="exam-count"><span class="exam-label">ENSEA · Présélection AS</span><strong class="exam-days">J-…</strong><span class="exam-rest">avant le test de présélection</span></div>
-      <p class="exam-dates">Test de présélection AS à Abidjan prévu le <b>samedi 27 février 2027</b> à 7 h (date à confirmer sur la convocation envoyée par e-mail). En 2026, il a eu lieu le 28 février.</p>
-      <div class="exam-links">
-        <a class="tag" href="bibliotheque.html?niveau=concours&amp;matiere=ensea&amp;tri=mieux-notes">📊 Sujets ENSEA</a>
-      </div>
-    </article>
-    <article class="exam" id="exam-ensea">
-      <div class="exam-count"><span class="exam-label">ENSEA · Concours</span><strong class="exam-days">J-…</strong><span class="exam-rest">avant les épreuves écrites</span></div>
-      <p class="exam-dates">Écrits AS et ISE cycle long les <b>lundi 5 et mardi 6 avril 2027</b> · ISE les 7 et 8 avril. Inscriptions jusqu'au 5 février 2027 pour l'AS et jusqu'au 29 janvier 2027 pour l'ISE. Un CV est demandé dans le dossier : <a href="cv.html">préparez le vôtre ici</a>.</p>
-      <div class="exam-links">
-        <a class="tag" href="bibliotheque.html?niveau=concours&amp;matiere=ensea&amp;tri=mieux-notes">📊 Sujets ENSEA</a>
-        <a class="tag" href="bibliotheque.html?niveau=lycee&amp;matiere=maths&amp;classe=terminale&amp;tri=mieux-notes">📐 Maths Terminale</a>
-        <a class="tag" href="bibliotheque.html?q=ensea">🔎 Rechercher « ENSEA »</a>
-      </div>
-    </article>
-  </div>
-  <p class="exam-more"><a href="anciens-sujets-ensea.html">Tous les anciens sujets ENSEA, année par année</a></p>
-  <p class="small exam-more">Vous avez un ancien sujet du concours ENSEA ? <a href="deposer.html">Déposez-le</a> pour aider les candidats 2027.</p>
-</section>
-
-<div class="section-head" id="matieres">
-  <div><span class="kicker">Matières</span><h2>Choisissez votre matière</h2><p>Un clic pour voir tous les sujets disponibles.</p></div>
-  <a class="cta ghost" href="niveaux.html">Tous les niveaux</a>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
 </div>
-<section class="level">
-  <h3>Lycée <small>Seconde, Première, Terminale</small></h3>
-  <div class="subjects">
-    <a class="subject" href="bibliotheque.html?niveau=lycee&amp;matiere=maths"><span class="ico" aria-hidden="true">📐</span>Mathématiques</a>
-    <a class="subject" href="bibliotheque.html?niveau=lycee&amp;matiere=physique-chimie"><span class="ico" aria-hidden="true">⚗️</span>Physique-Chimie</a>
-    <a class="subject" href="bibliotheque.html?niveau=lycee&amp;matiere=svt"><span class="ico" aria-hidden="true">🌿</span>SVT</a>
-    <a class="subject" href="bibliotheque.html?niveau=lycee&amp;matiere=francais"><span class="ico" aria-hidden="true">📖</span>Français</a>
-  </div>
-</section>
-<section class="level">
-  <h3>Concours <small>Grandes écoles</small></h3>
-  <div class="subjects">
-    <a class="subject" href="bibliotheque.html?niveau=concours&amp;matiere=inphb"><span class="ico" aria-hidden="true">🏛️</span>INPHB</a>
-    <a class="subject" href="bibliotheque.html?niveau=concours&amp;matiere=ensea"><span class="ico" aria-hidden="true">📊</span>ENSEA</a>
-    <a class="subject" href="bibliotheque.html?niveau=concours&amp;matiere=esatic"><span class="ico" aria-hidden="true">📡</span>ESATIC</a>
-    <a class="subject" href="bibliotheque.html?niveau=concours&amp;matiere=olympiade"><span class="ico" aria-hidden="true">🏅</span>Olympiade</a>
-  </div>
-</section>
-<section class="level">
-  <h3>Classes préparatoires <small>1re et 2e année</small></h3>
-  <div class="subjects">
-    <a class="subject" href="bibliotheque.html?niveau=prepa&amp;matiere=maths"><span class="ico" aria-hidden="true">📐</span>Mathématiques</a>
-    <a class="subject" href="bibliotheque.html?niveau=prepa&amp;matiere=physique-chimie"><span class="ico" aria-hidden="true">⚗️</span>Physique-Chimie</a>
-    <a class="subject" href="bibliotheque.html?niveau=prepa&amp;matiere=informatique"><span class="ico" aria-hidden="true">💻</span>Informatique</a>
-    <a class="subject" href="bibliotheque.html?niveau=prepa&amp;matiere=francais"><span class="ico" aria-hidden="true">📖</span>Français</a>
-  </div>
-</section>
-<section class="level">
-  <h3>Université <small>Licence 1 à Master 2</small></h3>
-  <div class="subjects">
-    <a class="subject" href="bibliotheque.html?niveau=universite&amp;matiere=economie"><span class="ico" aria-hidden="true">📈</span>Économie</a>
-    <a class="subject" href="bibliotheque.html?niveau=universite&amp;matiere=informatique"><span class="ico" aria-hidden="true">💻</span>Informatique</a>
-    <a class="subject" href="bibliotheque.html?niveau=universite&amp;matiere=maths"><span class="ico" aria-hidden="true">📐</span>Mathématiques</a>
-    <a class="subject" href="bibliotheque.html?niveau=universite&amp;matiere=autre"><span class="ico" aria-hidden="true">📚</span>Autre</a>
-  </div>
-</section>
+<div class="drapeau"></div>
+</header>
 
-
-<div class="section-head">
-  <div><span class="kicker">Simple</span><h2>Comment ça marche</h2></div>
+<main id="contenu" tabindex="-1">
+<div class="vue accueil">
+<div class="intro">
+<h1 tabindex="-1">Les anciens sujets, <span>du lycée aux concours.</span></h1>
+<p id="etat-accueil">Lisez-les gratuitement, et déposez ceux que vous avez gardés.</p>
+<form class="cherche" role="search" action="index.html"><label class="cache" for="q">Chercher un sujet</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="champ" id="q" name="q" type="search" placeholder="Matière, année, chapitre" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
+<p class="resultat petit" role="status"></p>
+<nav class="niveaux" aria-label="Niveau"><a href="#lycee">Lycée</a><a href="#prepa">Prépa</a><a href="#universite">Université</a><a href="#concours" aria-current="true">Concours</a></nav>
+<script>
+// The shelf to show, before the board is painted: the one in the address, else the last one read on this device.
+// Without JavaScript every shelf is shown.
+(function () {
+  var n = location.hash.slice(1), re = /^(lycee|prepa|universite|concours)$/;
+  try { if (!re.test(n)) n = JSON.parse(localStorage.getItem("focusivoire-niveau")); } catch (e) { /* private browsing */ }
+  if (!re.test(n)) n = "concours";
+  document.querySelector(".accueil").setAttribute("data-niveau", n);
+  document.querySelectorAll(".niveaux a").forEach(function (a) {
+    if (a.getAttribute("href") === "#" + n) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+})();
+</script>
 </div>
-<div class="grid steps">
-  <div class="card"><span class="num">1</span><h3>Choisissez votre niveau</h3><p>Lycée, concours, classes préparatoires ou université, puis la matière qui vous intéresse.</p></div>
-  <div class="card"><span class="num">2</span><h3>Lisez les sujets</h3><p>Consultez les documents en ligne. Chaque sujet est vérifié avant publication.</p></div>
-  <div class="card"><span class="num">3</span><h3>Partagez les vôtres</h3><p>Déposez un devoir ou un corrigé pour aider les autres élèves et étudiants.</p></div>
-</div>
-
-<section class="band">
-  <div><h2>Vous avez d'anciens sujets ?</h2><p>Partagez-les gratuitement et aidez toute une promotion à réussir. La consultation reste gratuite pour tous.</p></div>
-  <div class="band-actions"><a class="cta sun big" href="deposer.html">Déposer un sujet</a><a class="cta ghost big" href="demandes.html">Voir les sujets demandés</a></div>
+<div class="tableau">
+<section class="ecole" data-pour="concours" aria-labelledby="ensea"><header><h2 id="ensea">ENSEA</h2><a href="concours.html" data-jours="2027-02-27" data-texte="Présélection {}">Présélection dans 65 jours</a></header>
+<div class="epreuve" id="preselection" data-serie="preselection"><h3>Présélection AS <small>Abidjan, février</small></h3>
+<ol class="annees detail" style="--n:7">
+<li data-id="77a3deb9-5e38-434e-a561-5ec19a12ce0f" class="ici"><a href="lire.html?doc=77a3deb9-5e38-434e-a561-5ec19a12ce0f"><i class="cache">Présélection AS</i> <b>2026</b> <span>Probabilités, plans dans l’espace, suites, exponentielle</span> <em>Lire ce sujet</em></a></li>
+<li data-id="fd0cc14b-0614-460f-b039-49aa1836c71f"><a href="lire.html?doc=fd0cc14b-0614-460f-b039-49aa1836c71f"><i class="cache">Présélection AS</i> <b>2025</b> <span>Probabilités, suites, complexes, équation différentielle</span> <em>Lire ce sujet</em></a></li>
+<li data-id="117d7eb8-a9bf-49c9-887b-81f8ad7150a6"><a href="lire.html?doc=117d7eb8-a9bf-49c9-887b-81f8ad7150a6"><i class="cache">Présélection AS</i> <b>2024</b> <span>Probabilités, barycentre, suite, équation différentielle</span> <em>Lire ce sujet</em></a></li>
+<li data-id="af678ccc-20cb-45a6-8d63-fb1013e4b79e"><a href="lire.html?doc=af678ccc-20cb-45a6-8d63-fb1013e4b79e"><i class="cache">Présélection AS</i> <b>2023</b> <span>Suites, probabilités, exponentielle, intégrales</span> <em>Lire ce sujet</em></a></li>
+<li class="manque" data-manque="preselection-2022"><a href="deposer.html?epreuve=preselection&amp;annee=2022"><i class="cache">Présélection AS</i> <b>2022</b> <span>Il nous manque. Vous l’avez ?</span></a></li>
+<li data-id="68386f10-702f-408e-8478-819d804cbed8"><a href="lire.html?doc=68386f10-702f-408e-8478-819d804cbed8"><i class="cache">Présélection AS</i> <b>2021</b> <span>Divisibilité, probabilités, complexes, exponentielle</span> <em>Lire ce sujet</em></a></li>
+<li data-id="dfa4f0cc-87be-4515-893a-35dd703a4876"><a href="lire.html?doc=dfa4f0cc-87be-4515-893a-35dd703a4876"><i class="cache">Présélection AS</i> <b>2020</b> <span>Suites, probabilités, logarithme</span> <em>Lire ce sujet</em></a></li>
+</ol></div>
+<div class="epreuve" id="as" data-serie="as"><h3>Concours AS <small>et ISE cycle long, avril</small></h3>
+<ol class="annees" style="--n:5">
+<li data-id="dd1fc5b5-3101-4107-8ebe-ebdd21865427"><a href="lire.html?doc=dd1fc5b5-3101-4107-8ebe-ebdd21865427"><i class="cache">Concours AS</i> <b>2026</b></a></li>
+<li data-id="7a092d25-c2dc-4dbb-9dac-ad25fe14e7bb"><a href="lire.html?doc=7a092d25-c2dc-4dbb-9dac-ad25fe14e7bb"><i class="cache">Concours AS</i> <b>2025</b></a></li>
+<li data-id="56972eb5-5ee4-48a0-992c-831531bd259b"><a href="lire.html?doc=56972eb5-5ee4-48a0-992c-831531bd259b"><i class="cache">Concours AS</i> <b>2024</b></a></li>
+<li data-id="2ea4b547-6b73-450c-99e3-e75c000729a4"><a href="lire.html?doc=2ea4b547-6b73-450c-99e3-e75c000729a4"><i class="cache">Concours AS</i> <b>2023</b></a></li>
+<li data-id="76d95478-af64-4ac6-bfe3-9d5f3e1ff8eb"><a href="lire.html?doc=76d95478-af64-4ac6-bfe3-9d5f3e1ff8eb"><i class="cache">Concours AS</i> <b>2022</b></a></li>
+</ol></div>
+<div class="epreuve" id="ise-maths" data-serie="ise-maths"><h3>ISE maths <small>avril</small></h3>
+<ol class="annees" style="--n:5">
+<li data-id="10a34cec-a6db-42e6-a27b-cd1c7d6f2a7d"><a href="lire.html?doc=10a34cec-a6db-42e6-a27b-cd1c7d6f2a7d"><i class="cache">ISE maths</i> <b>2026</b></a></li>
+<li data-id="43f9c304-353b-44b1-bf07-6ddf61278877"><a href="lire.html?doc=43f9c304-353b-44b1-bf07-6ddf61278877"><i class="cache">ISE maths</i> <b>2025</b></a></li>
+<li data-id="70f8e637-77ea-476e-91ff-94f033849196"><a href="lire.html?doc=70f8e637-77ea-476e-91ff-94f033849196"><i class="cache">ISE maths</i> <b>2024</b></a></li>
+<li data-id="bca2aa9c-42b0-4f43-9cba-0bde1715bc0f"><a href="lire.html?doc=bca2aa9c-42b0-4f43-9cba-0bde1715bc0f"><i class="cache">ISE maths</i> <b>2023</b></a></li>
+<li data-id="46e5349a-6ef3-4ef3-ba3c-d51bc426c9a8"><a href="lire.html?doc=46e5349a-6ef3-4ef3-ba3c-d51bc426c9a8"><i class="cache">ISE maths</i> <b>2022</b></a></li>
+</ol></div>
+<div class="epreuve" id="ise-eco" data-serie="ise-eco"><h3>ISE économie <small>avril</small></h3>
+<ol class="annees" style="--n:5">
+<li data-id="d899bcd3-bf20-4195-888f-68c186cc8021"><a href="lire.html?doc=d899bcd3-bf20-4195-888f-68c186cc8021"><i class="cache">ISE économie</i> <b>2026</b></a></li>
+<li data-id="aeb3d1be-9553-4995-b2d8-f1afe8dd335f"><a href="lire.html?doc=aeb3d1be-9553-4995-b2d8-f1afe8dd335f"><i class="cache">ISE économie</i> <b>2025</b></a></li>
+<li data-id="097303f6-49de-4d2c-a39f-dfb2e6e6c2fb"><a href="lire.html?doc=097303f6-49de-4d2c-a39f-dfb2e6e6c2fb"><i class="cache">ISE économie</i> <b>2024</b></a></li>
+<li data-id="7be644dc-4b64-4271-bd3b-abce69912a79"><a href="lire.html?doc=7be644dc-4b64-4271-bd3b-abce69912a79"><i class="cache">ISE économie</i> <b>2023</b></a></li>
+<li data-id="86732b03-c031-4914-a900-b625da7f7163"><a href="lire.html?doc=86732b03-c031-4914-a900-b625da7f7163"><i class="cache">ISE économie</i> <b>2022</b></a></li>
+</ol></div>
 </section>
-
+<section class="ecole" data-pour="concours lycee" aria-labelledby="miss"><header><h2 id="miss">Miss Mathématique</h2></header>
+<div class="epreuve" id="miss-tle" data-serie="miss-tle"><h3>Terminale C</h3>
+<ol class="annees" style="--n:5">
+<li data-id="792d9885-b987-442c-a5a4-d1c2453b186a"><a href="lire.html?doc=792d9885-b987-442c-a5a4-d1c2453b186a"><i class="cache">Terminale C</i> <b>2022</b></a></li>
+<li data-id="97d83993-8425-4c99-a693-816e3959b576"><a href="lire.html?doc=97d83993-8425-4c99-a693-816e3959b576"><i class="cache">Terminale C</i> <b>2018</b></a></li>
+<li data-id="28654f88-c3fb-4c60-82ac-a6cf848971ba"><a href="lire.html?doc=28654f88-c3fb-4c60-82ac-a6cf848971ba"><i class="cache">Terminale C</i> <b>2017</b></a></li>
+<li data-id="92a91298-757f-48f0-b1bd-6b53aac1a7d6"><a href="lire.html?doc=92a91298-757f-48f0-b1bd-6b53aac1a7d6"><i class="cache">Terminale C</i> <b>2016</b></a></li>
+<li data-id="9e373a3d-ef7f-4eda-9b35-2eeda3d932d3"><a href="lire.html?doc=9e373a3d-ef7f-4eda-9b35-2eeda3d932d3"><i class="cache">Terminale C</i> <b>2015</b></a></li>
+</ol></div>
+<div class="epreuve" id="miss-3e" data-serie="miss-3e"><h3>Troisième</h3>
+<ol class="annees" style="--n:5">
+<li data-id="81088d6c-2b41-4ab1-a4fd-7bc38793e755"><a href="lire.html?doc=81088d6c-2b41-4ab1-a4fd-7bc38793e755"><i class="cache">Troisième</i> <b>2022</b></a></li>
+<li data-id="08d31e11-918c-4a31-9dc2-ff2d8f194d28"><a href="lire.html?doc=08d31e11-918c-4a31-9dc2-ff2d8f194d28"><i class="cache">Troisième</i> <b>2018</b></a></li>
+<li data-id="3d633493-af8b-44ac-84d1-19e335c49e30"><a href="lire.html?doc=3d633493-af8b-44ac-84d1-19e335c49e30"><i class="cache">Troisième</i> <b>2017</b></a></li>
+<li data-id="48a9b6f6-387a-4ac7-99b8-bdacd0d8fae3"><a href="lire.html?doc=48a9b6f6-387a-4ac7-99b8-bdacd0d8fae3"><i class="cache">Troisième</i> <b>2016</b></a></li>
+<li data-id="e91e093a-5f03-4ec4-b79f-d9afcfa50c0e"><a href="lire.html?doc=e91e093a-5f03-4ec4-b79f-d9afcfa50c0e"><i class="cache">Troisième</i> <b>2015</b></a></li>
+</ol></div>
+</section>
+</div>
+<aside class="apercu" aria-label="Aperçu du sujet choisi">
+<a class="pile" href="lire.html?doc=77a3deb9-5e38-434e-a561-5ec19a12ce0f" tabindex="-1" aria-hidden="true"></a>
+<p class="petit"></p>
+<a class="bouton" href="lire.html?doc=77a3deb9-5e38-434e-a561-5ec19a12ce0f">Lire ce sujet</a>
+</aside>
+<div class="bas">
+<section class="manque-un" data-pour="lycee">
+<div class="sans"><h2>Aucun sujet de lycée pour l’instant</h2><p>Bac, BEPC, devoirs de classe : envoyez le premier, une photo nette suffit.</p></div>
+<div class="avec"><h2>Il manque un sujet ?</h2><p>Bac, BEPC, devoirs de classe : envoyez ce que vous avez gardé, une photo nette suffit. Sinon, dites-nous ce que vous cherchez.</p></div>
+<ul class="annees rayons" style="--n:4">
+<li class="manque" data-groupe="Terminale"><a href="deposer.html?niveau=lycee&amp;classe=terminale">Terminale</a></li>
+<li class="manque" data-groupe="Première"><a href="deposer.html?niveau=lycee&amp;classe=premiere">Première</a></li>
+<li class="manque" data-groupe="Seconde"><a href="deposer.html?niveau=lycee&amp;classe=seconde">Seconde</a></li>
+<li class="manque" data-groupe="Troisième"><a href="deposer.html?niveau=lycee&amp;classe=troisieme">Troisième</a></li>
+</ul>
+<p class="ligne"><a href="deposer.html?niveau=lycee">J’ai un sujet</a> <a href="deposer.html?je=cherche&amp;niveau=lycee">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+</section>
+<section class="manque-un vide" data-pour="prepa">
+<div class="sans"><h2>Aucun sujet de prépa pour l’instant</h2><p>Envoyez le premier. Vos DS et vos concours blancs serviront à la promotion suivante, et une photo nette suffit.</p></div>
+<div class="avec"><h2>Il manque un sujet ?</h2><p>Envoyez vos DS et vos concours blancs, une photo nette suffit. Sinon, dites-nous ce que vous cherchez.</p></div>
+<ul class="annees rayons" style="--n:2">
+<li class="manque" data-groupe="Prépa 1re année"><a href="deposer.html?niveau=prepa&amp;classe=prepa1">1re année</a></li>
+<li class="manque" data-groupe="Prépa 2e année"><a href="deposer.html?niveau=prepa&amp;classe=prepa2">2e année</a></li>
+</ul>
+<p class="ligne"><a class="bouton" href="deposer.html?niveau=prepa">J’ai un sujet</a> <a class="bouton second" href="deposer.html?je=cherche&amp;niveau=prepa">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+<div class="attendant"><h3>En attendant</h3><ul class="liens"><li><a href="#ise-maths">ISE maths <small>Concours ouvert aux élèves de maths spé</small></a></li></ul></div>
+</section>
+<section class="manque-un vide" data-pour="universite">
+<div class="sans"><h2>Aucun sujet d’université pour l’instant</h2><p>Envoyez le premier. Vos partiels et vos BTS blancs serviront à ceux qui arrivent l’an prochain, et une photo nette suffit.</p></div>
+<div class="avec"><h2>Il manque un sujet ?</h2><p>Envoyez vos partiels et vos BTS blancs, une photo nette suffit. Sinon, dites-nous ce que vous cherchez.</p></div>
+<ul class="annees rayons" style="--n:4">
+<li class="manque" data-groupe="Licence 1"><a href="deposer.html?niveau=universite&amp;classe=l1">Licence 1</a></li>
+<li class="manque" data-groupe="Licence 2"><a href="deposer.html?niveau=universite&amp;classe=l2">Licence 2</a></li>
+<li class="manque" data-groupe="Licence 3"><a href="deposer.html?niveau=universite&amp;classe=l3">Licence 3</a></li>
+<li class="manque" data-groupe="Master 1|Master 2"><a href="deposer.html?niveau=universite&amp;classe=m1">Master</a></li>
+</ul>
+<p class="ligne"><a class="bouton" href="deposer.html?niveau=universite">J’ai un sujet</a> <a class="bouton second" href="deposer.html?je=cherche&amp;niveau=universite">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+<div class="attendant"><h3>En attendant</h3><ul class="liens"><li><a href="#ise-eco">ISE économie <small>Ouvert en licence 3 d’économie</small></a></li><li><a href="#ise-maths">ISE maths <small>Ouvert en licence 3 de maths ou d’informatique</small></a></li></ul></div>
+</section>
+<section class="manque-un" data-pour="concours">
+<div class="sans"><h2>Aucun sujet de concours pour l’instant</h2><p>Envoyez le premier, une photo nette suffit.</p></div>
+<div class="avec"><h2>Il manque un sujet ?</h2><p>Envoyez-le si vous l’avez gardé, une photo nette suffit. Sinon, dites-nous lequel vous cherchez.</p></div>
+<ul class="annees rayons" style="--n:2">
+<li class="manque" data-groupe="INP-HB"><a href="deposer.html?niveau=concours&amp;matiere=inphb">INP-HB</a></li>
+<li class="manque" data-groupe="ESATIC"><a href="deposer.html?niveau=concours&amp;matiere=esatic">ESATIC</a></li>
+</ul>
+<p class="ligne"><a href="deposer.html?niveau=concours">J’ai un sujet</a> <a href="deposer.html?je=cherche&amp;niveau=concours">Je cherche un sujet</a> <a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Le groupe WhatsApp</a></p>
+</section>
+<section class="dujour" aria-labelledby="dujour">
+<h2 id="dujour">Le problème du jour</h2>
+<a class="feuille" href="probleme.html" id="probleme"><h3 class="titre">Un problème de logique chaque matin</h3><p>Il arrive à 7 h et vous avez jusqu’au lendemain pour envoyer votre solution.</p><span>Lire l’énoncé et répondre</span></a>
+</section>
+</div>
+</div>
 </main>
-<footer>
-  <span class="flag"></span><br>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/accueil.js"></script>
-<script type="module" src="js/examens.js"></script>
-<script type="module" src="js/alertes.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script src="scripts/sujets.js"></script>
+<script type="module" src="scripts/accueil.js"></script>
 </body>
 </html>

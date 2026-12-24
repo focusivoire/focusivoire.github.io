@@ -4,58 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<title>Déposer un document – FocusIvoire</title>
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<title>Déposer un sujet – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html" aria-current="page">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account">Connexion</a></nav>
-</div></header>
-<main>
-<h1>Déposer un document</h1>
-<p class="lead">Partagez un devoir, un examen, un cours ou un corrigé. Il sera vérifié avant d'être publié, et chaque document publié vous fait monter dans le <a href="classement.html">classement</a>.</p>
-<div class="note guide">
-  <h2>Avant d'envoyer votre fichier</h2>
-  <ul>
-    <li><strong>Un PDF scanné ou des photos</strong> : scannez avec <strong>Google Drive</strong> (bouton « + » puis « Scanner ») ou <strong>CamScanner</strong>, ou prenez <strong>une photo par page</strong>. Les photos sont réunies en un seul PDF, dans l'ordre où vous les choisissez.</li>
-    <li><strong>Pour une photo</strong> : feuille à plat, vue de dessus, sans ombre ni doigts, et rien d'autre autour de la page.</li>
-    <li><strong>Les écritures doivent être lisibles</strong> : page entière, bien droite, nette et bien éclairée.</li>
-    <li><strong>Gommez les traces de crayon</strong>, les annotations et les brouillons avant de scanner.</li>
-  </ul>
-  <p class="small">Un fichier qui ne respecte pas ces règles sera refusé.</p>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
 </div>
-<div class="me-note" id="demande-note" hidden></div>
-<form id="upload-form" class="form panel">
-  <label>Titre<input name="title" required minlength="3" maxlength="140" placeholder="Ex. Devoir de maths n°2, Terminale C"></label>
-  <label>Niveau<select name="level" required></select></label>
-  <label>Classe<select name="classe" required></select></label>
-  <label>Matière<select name="subject" required></select></label>
-  <label>Type<select name="kind" required></select></label>
-  <label>Année<input name="year" type="number" required min="1990" max="2100"></label>
-  <label>Établissement<input name="school" maxlength="120"></label>
-  <label>Fichier PDF ou photos (10 Mo maximum)<input name="file" type="file" accept="application/pdf,.pdf,image/*" multiple required></label>
-  <p class="small" id="file-info">Un PDF, ou jusqu'à 20 photos (une par page).</p>
-  <label class="check"><input type="checkbox" name="quality" required> <span>Mon document est bien cadré, les écritures sont lisibles et les traces de crayon sont gommées.</span></label>
-  <label class="check"><input type="checkbox" name="rights" required> <span>J'ai le droit de partager ce document, il ne contient pas de données personnelles d'autres élèves (nom sur une copie notée, téléphone…), et j'accepte les <a href="mentions-legales.html#depot" target="_blank">conditions de dépôt</a>. Je suis seul responsable de ce que j'envoie.</span></label>
-  <button class="cta" type="submit">Envoyer pour vérification</button>
-  <progress id="progress" max="100" value="0" hidden></progress>
+<div class="drapeau"></div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1><span data-choix="ai">Déposer un sujet</span><span data-choix="cherche" hidden>Demander un sujet</span></h1>
+<p class="lead">Lycée, prépa, université ou concours : tous les sujets ont leur place ici. <span data-choix="ai">Nous relisons chacun d’eux avant de le mettre en ligne.</span><span data-choix="cherche" hidden>Les autres élèves voient votre demande et peuvent envoyer le sujet.</span></p>
+<p class="petit doux astuce-photo" data-choix="ai">Pour une photo : la feuille à plat, vue de dessus, sans ombre. Gommez d’abord les notes au crayon.</p>
+<p class="petit classement"><a href="classement.html">Voir qui a partagé le plus de sujets</a></p>
+</div>
+<div>
+<div class="etroit" id="visiteur" hidden>
+<h2>Il faut un compte, il est gratuit.</h2>
+<p class="doux">Il nous permet de vous dire quand votre sujet est en ligne.</p>
+<div id="entrer"></div>
+</div>
+<div id="membre">
+<p class="note" id="demande-note" hidden></p>
+<fieldset class="choix" id="choix"><legend class="cache">Que voulez-vous faire ?</legend>
+<input type="radio" name="choix" id="choix-ai" value="ai" checked><label for="choix-ai">Je l’ai</label>
+<input type="radio" name="choix" id="choix-cherche" value="cherche"><label for="choix-cherche">Je le cherche</label>
+</fieldset>
+<form class="formulaire" id="depot" novalidate>
+<div data-choix="ai"><label class="fichier"><input class="cache" type="file" name="file" accept="image/*,application/pdf,.pdf" multiple><strong id="choisi">Choisir les photos ou le PDF</strong><span class="petit doux" id="choisi-note">20 photos ou 10 Mo au maximum</span></label></div>
+<div id="rayon"><label class="nom" for="classe">Classe ou concours</label><select class="champ" id="classe" name="rayon"><option value="">Choisir</option><optgroup data-niveau="lycee" label="Lycée et collège"><option value="lycee/terminale">Terminale</option><option value="lycee/premiere">Première</option><option value="lycee/seconde">Seconde</option><option value="lycee/troisieme">Troisième</option></optgroup><optgroup data-niveau="prepa" label="Prépa"><option value="prepa/prepa1">Prépa 1re année</option><option value="prepa/prepa2">Prépa 2e année</option></optgroup><optgroup data-niveau="universite" label="Université et BTS"><option value="universite/bts">BTS</option><option value="universite/l1">Licence 1</option><option value="universite/l2">Licence 2</option><option value="universite/l3">Licence 3</option><option value="universite/m1">Master 1</option><option value="universite/m2">Master 2</option></optgroup><optgroup data-niveau="concours" label="Concours"><option value="concours/ensea">ENSEA</option><option value="concours/inphb">INP-HB</option><option value="concours/esatic">ESATIC</option><option value="concours/olympiade">Olympiades, Miss Mathématique</option><option value="concours/autre">Autre concours</option></optgroup></select></div>
+<div><label class="nom" for="lequel">Nom du sujet</label><input class="champ" id="lequel" name="lequel" list="connus" placeholder="Bac D, DS n° 3, présélection AS" maxlength="80" autocomplete="off"><datalist id="connus"></datalist></div>
+<div class="deux"><div><label class="nom" for="matiere">Matière</label><input class="champ" id="matiere" name="matiere" placeholder="Maths" maxlength="40" autocomplete="off"></div><div><label class="nom" for="annee">Année</label><input class="champ" id="annee" name="annee" inputmode="numeric" maxlength="4" placeholder="2025" autocomplete="off"></div></div>
+<div id="zone-ecole" hidden><label class="nom" for="ecole">Établissement (facultatif)</label><input class="champ" id="ecole" name="ecole" placeholder="Lycée classique d’Abidjan" maxlength="120" autocomplete="organization"></div>
+<div data-choix="ai"><label class="case"><input type="checkbox" name="droit"><span>Tout est lisible, sans nom d’élève, et j’ai le droit de partager ce sujet.</span></label>
+<p class="petit doux">Vous acceptez les <a href="mentions-legales.html#depot" target="_blank" rel="noopener">conditions de dépôt</a>.</p></div>
+<div id="deja-la" hidden><h2 class="moyen">Il est peut-être déjà sur le site</h2><ul class="liens" id="deja-la-liste"></ul><p class="petit doux">Si ce n’est pas celui-là, envoyez votre demande.</p></div>
+<button class="bouton" type="submit"><span data-choix="ai">Envoyer le sujet</span><span data-choix="cherche" hidden>Demander ce sujet</span></button>
+<progress id="progres" hidden></progress>
 </form>
-<p class="status" id="status" role="status"></p>
+<p class="etat" id="depot-etat" role="status"></p>
+<div class="merci" id="merci" tabindex="-1" hidden><p id="merci-texte"></p><p class="ligne"><a id="merci-lien" href="compte.html#depots">Suivre mon dépôt</a><button class="lien" type="button" id="merci-encore">Envoyer un autre sujet</button></p></div>
+<section class="bloc" id="recherches" hidden><h2>Les sujets recherchés</h2><p class="etat" id="recherches-etat" role="status"></p><ul class="liste" id="recherches-liste"></ul></section>
+<section class="bloc" id="trouves" hidden><h2>Trouvés récemment</h2><ul class="liste" id="trouves-liste"></ul></section>
+</div>
+</div>
+</div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/deposer.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script src="scripts/sujets.js"></script>
+<script type="module" src="scripts/deposer.js"></script>
 </body>
 </html>

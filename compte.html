@@ -4,75 +4,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<title>Mon compte – FocusIvoire</title>
+<link rel="preload" href="fonts/titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<title>Votre compte – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FocusIvoire">
-<script src="js/pwa.js" defer></script>
+<script src="scripts/pwa.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Logo FocusIvoire"><span>Focus<span class="sub">Ivoire</span></span></a>
-  <nav><a href="index.html">Accueil</a><a href="niveaux.html">Niveaux</a><a href="bibliotheque.html">Bibliothèque</a><a href="deposer.html">Déposer</a><a href="demandes.html">Sujets demandés</a><a href="classement.html">Classement</a><a href="probleme.html">Problème du jour</a><a href="cv.html">CV ENSEA</a><a href="moderation.html" id="nav-moderation" hidden>Modération</a><a href="connexion.html" id="nav-account" aria-current="page">Connexion</a></nav>
-</div></header>
-<main>
-<h1>Mon compte</h1>
-<p class="lead" id="intro">Ces informations servent à créer votre compte et à signer vos dépôts.</p>
-<section id="suivi-section" hidden>
-  <h2 id="suivi">Mon suivi</h2>
-  <div class="suivi-top">
-    <div class="panel serie" id="serie">
-      <p class="serie-num"><span class="serie-feu" aria-hidden="true">🔥</span><strong id="serie-n">0</strong> <span id="serie-unit">jour d'affilée</span></p>
-      <p class="serie-text" id="serie-text"></p>
-      <div class="calendrier" id="calendrier" role="img"></div>
-      <p class="small"><span id="serie-record"></span> Un jour compte quand vous ouvrez un sujet ou le marquez comme travaillé.</p>
-    </div>
-    <div class="suivi-chiffres">
-      <div class="panel chiffre"><strong id="nb-a_faire">0</strong><span>À faire</span></div>
-      <div class="panel chiffre"><strong id="nb-favoris">0</strong><span>Favoris</span></div>
-      <div class="panel chiffre"><strong id="nb-travailles">0</strong><span>Travaillés</span></div>
-    </div>
-  </div>
-  <div class="tabs suivi-tabs" id="suivi-tabs" role="tablist" aria-label="Mes listes">
-    <button type="button" role="tab" data-t="a_faire" aria-selected="true">À faire</button>
-    <button type="button" role="tab" data-t="favoris" aria-selected="false">Favoris</button>
-    <button type="button" role="tab" data-t="travailles" aria-selected="false">Travaillés</button>
-    <button type="button" role="tab" data-t="recents" aria-selected="false">Ouverts récemment</button>
-  </div>
-  <div id="suivi-list" class="suivi-list" role="tabpanel"></div>
-  <h2>Mon profil</h2>
-</section>
-<form id="profile-form" class="form panel" hidden>
-  <label>Adresse e-mail<input type="email" name="email" readonly></label>
-  <label>Nom affiché<input name="displayName" required minlength="2" maxlength="60" autocomplete="name"></label>
-  <p class="small">Ce nom apparaît sur vos dépôts et en filigrane sur les pages que vous lisez.</p>
-  <label>Établissement<input name="school" maxlength="120" autocomplete="organization"></label>
-  <label>Niveau<select name="level" required></select></label>
-  <button class="cta" type="submit">Enregistrer</button>
-</form>
-<p class="status" id="status" role="status"></p>
-<section id="uploads-section" hidden>
-  <h2>Mes dépôts</h2>
-  <div id="uploads"></div>
-  <p><a class="cta ghost" href="deposer.html">Déposer un document</a></p>
-</section>
-<section id="danger" hidden>
-  <h2>Compte</h2>
-  <p><button class="cta ghost" id="logout" type="button">Se déconnecter</button>
-  <button class="cta danger" id="delete" type="button">Supprimer mon compte</button></p>
-  <p class="small">La suppression efface votre profil et vos dépôts en attente. Les documents déjà publiés restent signés de votre nom ; pour les retirer, contactez l'équipe FocusIvoire.</p>
-</section>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header>
+<div class="tete">
+<a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
+<a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
+<a href="compte.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Compte</span></a>
+</nav>
+</div>
+<div class="drapeau"></div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="vue page">
+<div>
+<h1>Votre compte</h1>
+<p class="lead" id="intro">Il sert à lire les sujets en entier et à retrouver ceux que vous avez faits.</p>
+<div class="etroit" id="entrer"></div>
+<div class="agir" id="suite" hidden><a class="bouton" id="reprendre" href="index.html">Voir les sujets</a></div>
+<p class="etat" id="etat" role="status"></p>
+<noscript><p>Pour vous connecter, activez JavaScript dans les réglages de votre navigateur.</p></noscript>
+</div>
+<div>
+<section class="bloc membre" id="gardes" hidden><h2>Sujets gardés</h2>
+<p id="gardes-vide">Aucun pour le moment. Touchez « Garder ce sujet » sous un sujet pour le retrouver ici.</p>
+<ul class="liens" id="gardes-liste" hidden></ul>
+<p class="petit"><a href="hors-ligne.html">Relire un sujet sans connexion</a></p></section>
+<section class="bloc" id="alertes" data-titre="Rappels" hidden></section>
+<section class="bloc" id="install" hidden><h2>Sur l’écran d’accueil</h2>
+<p>FocusIvoire s’ouvre alors comme une application, et les sujets déjà lus restent lisibles sans connexion.</p>
+<button class="bouton second" type="button" hidden>Installer FocusIvoire</button>
+<p class="ios-tip" hidden>Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</p></section>
+<section class="bloc membre" id="depots" hidden><h2>Vos dépôts et vos demandes</h2>
+<p id="depots-vide">Rien pour le moment. <a href="deposer.html">Déposer ou demander un sujet</a></p>
+<ul class="liste" id="depots-liste" hidden></ul></section>
+<section class="bloc" id="equipe" hidden><h2>Pour l’équipe</h2><ul class="liens"><li><a href="moderation.html">Sujets à vérifier</a></li><li class="admin" hidden><a href="statistiques.html">Statistiques</a></li><li class="admin" hidden><a href="codes-cv.html">Codes des CV</a></li></ul></section>
+<section class="bloc membre" id="reglages" hidden><h2>Réglages</h2>
+<div class="liens"><details id="profil"><summary>Mon profil <small id="profil-nom"></small></summary><div>
+<form class="formulaire etroit" id="profil-form">
+<div><label class="nom" for="p-nom">Nom</label><input class="champ" id="p-nom" name="nom" required minlength="2" maxlength="60" autocomplete="name"><p class="petit doux">Il est écrit en filigrane sur les pages que vous lisez, et à côté des sujets que vous partagez.</p></div>
+<div><label class="nom" for="p-niveau">Sujets que vous cherchez</label><select class="champ" id="p-niveau" name="niveau"></select></div>
+<div><label class="nom" for="p-ecole">Établissement (facultatif)</label><input class="champ" id="p-ecole" name="ecole" maxlength="120" autocomplete="organization"></div>
+<button class="bouton second" type="submit">Enregistrer</button>
+<p class="etat" id="profil-etat" role="status"></p>
+</form></div></details>
+<button type="button" id="sortir">Me déconnecter</button>
+<details><summary>Supprimer mon compte</summary><div><p>Votre profil et vos dépôts en attente sont effacés. Les sujets déjà en ligne gardent votre nom ; pour les retirer, <a href="mailto:focusivoire225@gmail.com">écrivez-nous</a>.</p>
+<p><button class="bouton second petit" type="button" id="supprimer">Supprimer définitivement</button></p><p class="etat petit" id="supprimer-etat" role="status"></p></div></details></div></section>
+</div>
+</div>
 </main>
-<footer>
-  FocusIvoire · Bibliothèque gratuite de sujets scolaires et universitaires
-  <br><a href="mentions-legales.html">Mentions légales et conditions</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hors-ligne.html">Sujets hors connexion</a>
-</footer>
-<script type="module" src="js/compte.js"></script>
+
+<footer class="pied"><div>
+<ul><li><a href="https://chat.whatsapp.com/BK13EUdge76Hnq9vlEUUDZ" target="_blank" rel="noopener">Groupe WhatsApp</a></li><li><a href="https://www.tiktok.com/@focus_ivoire" target="_blank" rel="noopener">TikTok</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
+<p>Une question ? <a href="mailto:focusivoire225@gmail.com">focusivoire225@gmail.com</a></p>
+</div></footer>
+<script src="scripts/sujets.js"></script>
+<script type="module" src="scripts/compte.js"></script>
 </body>
 </html>
