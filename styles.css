@@ -257,6 +257,15 @@ textarea:focus{outline:2px solid var(--sun);outline-offset:1px}
 .demande .wanted{font-weight:600;color:var(--sun)}
 .demande .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .demande .actions .cta{margin:0;padding:8px 14px;font-size:.9rem}
+#ask-status{margin:0}
+#ask-status:empty{min-height:0}
+.deja{border-top:1px solid var(--border);padding-top:16px;scroll-margin:120px 0 20px}
+.deja h3{margin:0}
+.deja ul{list-style:none;margin:8px 0;padding:0}
+.deja li a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--brand);text-decoration:none}
+.deja li strong{font-weight:600;overflow-wrap:anywhere}
+.deja li span{flex:none;color:var(--sun-2);font-weight:600;text-decoration:underline}
+.deja .cta{margin:8px 0 0}
 .choix{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
 .choix label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .choix p{margin:8px 0 0}

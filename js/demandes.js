@@ -41,8 +41,34 @@ if (KINDS[params.get("type")]) f.kind.value = params.get("type");
 f.details.value = (params.get("details") || "").slice(0, 200);
 f.level.addEventListener("change", fillDependent);
 
+// Before sending: subjects already on the site that look like the request.
+const askFound = document.getElementById("ask-found");
+const hideFound = () => { askFound.hidden = true; askFound.innerHTML = ""; };
+form.addEventListener("input", hideFound);
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const button = form.querySelector("button[type=submit]");
+  button.disabled = true;
+  hideFound();
+  askStatus.textContent = "On regarde si le sujet est déjà sur le site…";
+  const asked = { level: f.level.value, classe: f.classe.value, subject: f.subject.value, kind: f.kind.value,
+    year: f.year.value ? Number(f.year.value) : null, details: f.details.value };
+  const found = await alreadyThere(asked).catch(() => []); // a failed check never blocks the request
+  if (!found.length) return send();
+  button.disabled = false;
+  askStatus.textContent = "";
+  const all = new URLSearchParams({ niveau: asked.level, matiere: asked.subject, classe: asked.classe });
+  askFound.innerHTML = `<h3>Votre sujet est peut-être déjà là</h3>
+    <ul>${found.slice(0, 5).map((x) => `<li><a href="lire.html?doc=${x.id}"><strong>${esc(x.title)}</strong><span>Lire</span></a></li>`).join("")}</ul>
+    ${found.length > 5 ? `<p><a href="bibliotheque.html?${esc(all.toString())}">Voir tous les sujets de cette matière</a></p>` : ""}
+    <button type="button" class="cta ghost">Non, envoyer ma demande</button>`;
+  askFound.hidden = false;
+  askFound.querySelector("button").addEventListener("click", () => { hideFound(); send(); });
+  askFound.scrollIntoView({ block: "nearest" });
+});
+
+async function send() {
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
   askStatus.textContent = "Envoi…";
@@ -67,7 +93,7 @@ form.addEventListener("submit", async (e) => {
     ? "Ce sujet était déjà demandé : on a ajouté votre voix. Vous serez plus nombreux à l'attendre !"
     : "Demande envoyée. Les autres membres sont invités à déposer ce sujet.";
   document.getElementById(`d-${id}`)?.classList.add("flash");
-});
+}
 
 // ---------------------------------------------------------------- list
 
@@ -137,7 +163,7 @@ openList.addEventListener("click", async (e) => {
   await load();
 });
 
-// ---------------------------------------------------------------- "déjà sur le site" (moderators)
+// ---------------------------------------------------------------- subjects that could answer a request
 
 const wordsOf = (text) => text.toLowerCase().split(/[^\p{L}\d]+/u).filter((w) => w.length > 1);
 
@@ -148,11 +174,33 @@ async function candidates(r, query) {
   else q = q.eq("level", r.level).eq("subject", r.subject);
   const { data, error } = await q.order("year", { ascending: false, nullsFirst: false }).limit(200);
   if (error) throw error;
+  return closest(r, data).slice(0, 8);
+}
+
+/** The most likely subjects first: same year, type and class, then words of the title in the details. */
+function closest(r, docs) {
   const wanted = new Set(wordsOf(r.details));
   const score = (x) => (r.year && x.year === r.year ? 8 : 0) + (x.kind === r.kind ? 4 : 0) + (x.classe === r.classe ? 4 : 0)
     + Math.min(3, wordsOf(x.title).filter((w) => wanted.has(w)).length);
-  return data.sort((a, b) => score(b) - score(a)).slice(0, 8);
+  return docs.sort((a, b) => score(b) - score(a));
 }
+
+/**
+ * What the student may have missed: same level, subject and class, same year if they gave one
+ * (or no year on the document).
+ * "Devoir" and "Examen" are often mixed up, so one matches the other; a course or a solution does not.
+ */
+async function alreadyThere(r) {
+  const kinds = ["devoir", "examen"].includes(r.kind) ? ["devoir", "examen"] : [r.kind];
+  let q = sb.from("documents").select("id,title,level,subject,classe,kind,year").eq("status", "published")
+    .eq("level", r.level).eq("subject", r.subject).eq("classe", r.classe).in("kind", kinds);
+  if (r.year) q = q.or(`year.eq.${r.year},year.is.null`);
+  const { data, error } = await q.order("year", { ascending: false, nullsFirst: false }).limit(200);
+  if (error) throw error;
+  return closest(r, data);
+}
+
+// ---------------------------------------------------------------- "déjà sur le site" (moderators)
 
 function openPicker(r, button) {
   const card = button.closest("li");
