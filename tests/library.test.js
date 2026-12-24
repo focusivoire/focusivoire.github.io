@@ -476,6 +476,24 @@ test("subject requests: members ask, others join, found once a matching upload i
   assert.match((await fan.sb.rpc("soutenir_demande", { demande: id, oui: false })).error.message, /plus ouverte/);
 });
 
+test("a moderator answers a request with a subject already on the site, and can undo it", async () => {
+  const asker = await member("Demandeuse");
+  const { data: id } = await asker.sb.rpc("demander", { level: "lycee", classe: "seconde", subject: "svt", kind: "devoir", year: 2017 });
+  const { data: docs } = await admin.from("documents").insert([
+    { ...meta(asker), status: "published" }, { ...meta(asker), status: "pending" }]).select("id,status");
+  const published = docs.find((d) => d.status === "published").id;
+  const pending = docs.find((d) => d.status === "pending").id;
+  const mine = async () => (await asker.sb.rpc("demandes_liste")).data.find((r) => r.id === id);
+
+  assert.ok((await asker.sb.rpc("demande_deja_la", { demande: id, sujet: published })).error, "not for members");
+  assert.match((await mod.sb.rpc("demande_deja_la", { demande: id, sujet: pending })).error.message, /plus publié/);
+  assert.strictEqual((await mod.sb.rpc("demande_deja_la", { demande: id, sujet: published })).error, null);
+  assert.strictEqual((await mine()).document_id, published);
+  assert.match((await mod.sb.rpc("demande_deja_la", { demande: id, sujet: published })).error.message, /déjà changé/);
+  assert.strictEqual((await mod.sb.rpc("demande_deja_la", { demande: id, sujet: null })).error, null);
+  assert.strictEqual((await mine()).statut, "ouverte");
+});
+
 test("personal follow-up: own marks only, published subjects, streak of days in a row", async () => {
   const eleve = await member("Élève");
   const autre = await member("Camarade");
