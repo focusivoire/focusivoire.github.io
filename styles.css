@@ -329,3 +329,33 @@ textarea:focus{outline:2px solid var(--sun);outline-offset:1px}
 .wa-go{flex:none;margin-left:auto;padding:9px 18px;border-radius:999px;background:#25D366;color:#04261A;font-weight:700}
 @media (max-width:480px){.wa-top{gap:10px;padding:10px 12px}.wa-top svg{width:26px;height:26px}.wa-txt strong{font-size:.95rem}.wa-txt span{font-size:.8rem}.wa-go{padding:8px 13px;font-size:.92rem}}
 .in-app h2{margin-top:0}
+
+/* Anciens sujets ENSEA (public page) */
+.annales-page{max-width:860px}
+.annales-page section{scroll-margin-top:110px}
+.annales-page section>p{max-width:640px}
+.annales-page h2{margin:56px 0 10px}
+.annales-page h3{margin:32px 0 6px}
+.sommaire{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
+.sommaire a{padding:8px 0;font-weight:600}
+.annales{list-style:none;padding:0;margin:18px 0;border-top:1px solid var(--border)}
+.annales a{display:grid;grid-template-columns:72px 1fr auto;gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border);color:var(--brand);text-decoration:none}
+.annales b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;line-height:1.2}
+.an-txt{display:contents}
+.an-txt span{grid-column:2/-1;grid-row:2}
+.an-p{grid-column:3;grid-row:1}
+.an-txt strong{font-weight:600}
+.an-txt span,.an-p{color:var(--muted);font-size:.95rem}
+.an-p{white-space:nowrap}
+.annales a:hover strong,.annales a:hover b{color:var(--sun-2)}
+.annales a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.epreuves{max-width:640px}
+.epreuves th:first-child,.epreuves td:first-child{padding-left:0}
+.epreuves td:nth-child(n+2),.epreuves th:nth-child(n+2){text-align:right;white-space:nowrap}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.deux h3{margin-top:16px}
+.dates{margin:18px 0;border-top:1px solid var(--border)}
+.dates div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+.dates dt{font-weight:700}
+.dates dd{margin:0;color:var(--muted)}
+@media (max-width:640px){.deux{grid-template-columns:1fr}.annales a{grid-template-columns:58px 1fr auto;gap:4px 12px}.dates div{grid-template-columns:108px 1fr}}
