@@ -1,21 +1,12 @@
 // Papers members are looking for: the list, "me too", and for moderators "already on the site".
-import { KINDS, subjectLabel, classeLabel } from "./catalog.js";
+import { decrireDemande } from "./classer.js";
 import { fold, wordFilters } from "./search.js";
 import { rangeeDe } from "./series.js";
 
-/** « Bac D, maths 2005 »: the words of the student when there are some, else the shelf. */
+/** « Mathématiques, Terminale D, examen 2005 », then the words of the student it does not say: « session normale ». */
 export function titreDemande(r) {
-  const mots = r.details || [subjectLabel(r.level, r.subject), classeLabel(r.level, r.classe)].join(", ");
-  const type = ["corrige", "cours"].includes(r.kind) && !/corrig|\bcours\b/.test(fold(mots)) ? `${KINDS[r.kind]} : ` : "";
-  return `${type}${mots}${r.year && !mots.includes(r.year) ? ` ${r.year}` : ""}`;
-}
-
-/** What the title does not say yet: « Mathématiques, Terminale ». */
-export function precision(r) {
-  if (!r.details) return "";
-  const dit = fold(r.details);
-  return [subjectLabel(r.level, r.subject), classeLabel(r.level, r.classe)]
-    .filter((x) => x && !dit.includes(fold(x)) && !(r.level === "concours" && x === "Concours d’entrée")).join(", ");
+  const { titre, mots } = decrireDemande(r);
+  return mots ? `${titre} (${mots})` : titre;
 }
 
 /** The database functions raise short French sentences; anything else gets the usual wording. */
@@ -61,10 +52,10 @@ export function montrerDemandes(app, { isMod }) {
   const bouton = (cle, id, texte, plus = "") => `<button type="button" class="lien" data-${cle}="${id}"${plus}>${texte}</button>`;
 
   function ligne(r) {
-    const n = r.soutiens + 1, plus = precision(r); // the requester and everyone who said "me too"
+    const n = r.soutiens + 1, { titre, mots } = decrireDemande(r); // the requester and everyone who said "me too"
     const qui = r.mienne ? "Demandé par vous" : `Demandé par ${esc(r.auteur)}`;
-    return `<li id="d-${r.id}"><strong>${esc(titreDemande(r))}</strong>
-      <p>${plus ? `${esc(plus)}. ` : ""}${qui}${n > 1 ? `, ${n}\u00a0élèves le cherchent` : ""}.</p>
+    return `<li id="d-${r.id}"><strong>${esc(titre)}</strong>
+      <p>${mots ? `«\u00a0${esc(mots)}\u00a0». ` : ""}${qui}${n > 1 ? `, ${n}\u00a0élèves le cherchent` : ""}.</p>
       ${actions([
         `<a href="deposer.html?demande=${r.id}">Je l’ai</a>`,
         !r.mienne && bouton("soutien", r.id, r.moi_aussi ? "Je ne le cherche plus" : "Je le cherche aussi", ` data-oui="${!r.moi_aussi}"`),

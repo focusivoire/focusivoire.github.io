@@ -1,7 +1,7 @@
 // From what a student types and picks to the shelf of the library.
 // The team still checks each paper before it goes online. Pure functions, tested in tests/classer.test.js.
 import { fold } from "./search.js";
-import { LEVELS, INCONNU, groupeLabel } from "./catalog.js";
+import { LEVELS, KINDS, INCONNU, groupeLabel, subjectLabel } from "./catalog.js";
 
 const MATIERES = [
   [/\bmaths?\b|mathemat|algebre|geometrie|arithmeti|probabilit/, "maths"],
@@ -77,6 +77,30 @@ export function rangerDemande({ level, classe, subject, kind, details = "" }) {
   if (level === "concours" || LEVELS[level].classes[classe]) return { level, classe, subject, kind };
   const [n, cle] = deviner(details).split("/");
   return { level, classe: n === level ? cle : INCONNU, subject, kind };
+}
+
+const SERIE = /^(?:(?:bac|baccalaureat|terminale|tle|premiere|1re|1ere) ?)?(?:serie ?)?([a-h]\d?)$/; // « D », « Bac D », « série D »
+
+/**
+ * A request in full: { titre, mots, serie }. « D » typed beside the lists gives « Mathématiques, Terminale D, examen 2005 ».
+ * `mots` is what the student added and the title does not say. At a contest the words name the paper: they are in the title.
+ */
+export function decrireDemande(r) {
+  const { level, classe, subject, kind } = { ...rangerDemande(r), details: undefined };
+  const concours = level === "concours", type = (KINDS[kind] || "").toLowerCase();
+  const matiere = subject === INCONNU ? "" : subjectLabel(level, subject);
+  const groupe = concours || classe === INCONNU ? "" : groupeLabel({ level, classe, subject });
+  let serie = "";
+  const mots = propre(r.details).split(",").map((p) => {
+    const sansAnnee = r.year ? p.replace(new RegExp(`\\b${r.year}\\b`), " ") : p;
+    return propre(kind === "corrige" ? sansAnnee.replace(/^\s*corrig\S*\s*:?\s*(du |de la |de l[’']|de |d[’'])?/i, "") : sansAnnee);
+  }).filter((p) => {
+    const f = fold(p), lettre = level === "lycee" && f.match(SERIE)?.[1];
+    if (lettre && !serie) { serie = lettre.toUpperCase(); return false; }
+    return f && ![matiere, subject, groupe].some((x) => x && fold(x) === fold(ECRITURES[f] || p));
+  }).join(", ");
+  const dedans = concours ? [fold(mots).startsWith(fold(matiere)) && mots ? "" : matiere, mots] : [matiere, `${groupe} ${serie}`.trim() && `${groupe || "Série"} ${serie}`.trim()];
+  return { titre: `${majuscule([...dedans, type].filter(Boolean).join(", "))}${r.year ? ` ${r.year}` : ""}`, mots: concours ? "" : mots, serie };
 }
 
 /** « , Terminale »: the class or the school, when the words do not say it themselves. */

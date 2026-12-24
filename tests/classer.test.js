@@ -1,7 +1,7 @@
 // From the words of a student to the shelf of the library (scripts/classer.js). No database needed.
 import { test } from "node:test";
 import assert from "node:assert";
-import { lire, classer, deviner, rangerDemande, titreDe, detailsDe } from "../scripts/classer.js";
+import { lire, classer, deviner, rangerDemande, titreDe, detailsDe, decrireDemande } from "../scripts/classer.js";
 
 const rayon = (lequel, matiere, choisi) => {
   const { level, classe, subject, kind } = classer({ lequel, matiere, rayon: choisi });
@@ -76,4 +76,20 @@ test("a paper sent for a request goes to the class of the request", () => {
   assert.equal(rangerDemande({ ...r, classe: "DS n° 3" }).classe, "prepa1"); // two requests of one shelf, kept apart by their words
   assert.equal(rangerDemande({ ...r, classe: "DS n° 3", details: "DS n° 3" }).classe, "à préciser");
   assert.deepEqual(rangerDemande({ level: "concours", classe: "Présélection AS", subject: "ensea", kind: "examen" }), { level: "concours", classe: "Présélection AS", subject: "ensea", kind: "examen" });
+});
+
+test("a request is shown in full, whatever the student typed beside the lists", () => {
+  const lycee = { level: "lycee", classe: "terminale", subject: "maths", kind: "examen", year: null, details: "" };
+  const dit = (x) => { const { titre, mots } = decrireDemande({ ...lycee, ...x }); return mots ? `${titre} | ${mots}` : titre; };
+  assert.equal(dit({ details: "D" }), "Mathématiques, Terminale D, examen");
+  assert.equal(dit({ details: "D", year: 2005 }), "Mathématiques, Terminale D, examen 2005");
+  assert.equal(dit({ details: "Bac D, maths", year: 2005 }), "Mathématiques, Terminale D, examen 2005");
+  assert.equal(dit({ details: "Bac C, maths", classe: "Bac C" }), "Mathématiques, Terminale C, examen");
+  assert.equal(dit({ details: "BAC série D, session normale", year: 2019 }), "Mathématiques, Terminale D, examen 2019 | session normale");
+  assert.equal(dit({}), "Mathématiques, Terminale, examen");
+  const prepa = { level: "prepa", classe: "prepa1", subject: "chimie", kind: "devoir", year: 2009 };
+  assert.equal(dit({ ...prepa, details: "DS n° 5, chimie, Prépa 1re année" }), "Chimie, Prépa 1re année, devoir 2009 | DS n° 5");
+  const ensea = { level: "concours", classe: "entree", subject: "ensea" };
+  assert.equal(dit({ ...ensea, kind: "corrige", year: 2020, details: "Présélection AS 2020" }), "ENSEA, Présélection AS, corrigé 2020");
+  assert.equal(dit({ ...ensea, subject: "Police nationale", details: "Police nationale, français" }), "Police nationale, français, examen");
 });

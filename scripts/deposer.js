@@ -1,6 +1,6 @@
 // « Je l’ai » sends a paper of any level, « Je le cherche » asks for one. The team checks how it is filed.
 import { connecte } from "./memoire.js";
-import { lire, classer, deviner, rangerDemande, titreDe, detailsDe } from "./classer.js";
+import { lire, classer, deviner, rangerDemande, decrireDemande, titreDe, detailsDe } from "./classer.js";
 import { LEVELS, subjectLabel, classeLabel } from "./catalog.js";
 import { isPdf, isPhoto, photosToPdf, MAX_PHOTOS } from "./photos.js";
 
@@ -99,7 +99,9 @@ async function membre() {
     if (demande) {
       note.replaceChildren("Un élève cherche ce sujet : ", Object.assign(document.createElement("strong"), { textContent: titreDemande(demande) }), ". Il le verra dès sa mise en ligne.");
       const m = subjectLabel(demande.level, demande.subject);
-      f.lequel.value = (demande.details || classeLabel(demande.level, demande.classe)).slice(0, 80);
+      const { serie } = decrireDemande(demande), classe = classeLabel(demande.level, demande.classe);
+      // « D » alone says little as the name of a paper: « Terminale D »
+      f.lequel.value = (serie && demande.details.trim().length < 3 ? `${classe} ${serie}` : demande.details || classe).slice(0, 80);
       f.matiere.value = demande.level === "concours" ? f.matiere.value || "Maths" : m;
       f.annee.value = demande.year || "";
       $("choix").hidden = $("rayon").hidden = true;
