@@ -16,7 +16,7 @@ async function appel(nom, params) {
 function etat(c) {
   if (c.bloque) return "Désactivé";
   if (!c.utilisations) return `Créé le ${formatDate(c.cree_le)}, pas encore utilisé`;
-  return `${c.utilisations} téléchargement${c.utilisations > 1 ? "s" : ""} sur 20, dernier le ${formatDate(c.dernier_le)}`;
+  return `Utilisé le ${formatDate(c.dernier_le)}`;
 }
 
 function bouton(texte, code, action, question) {
@@ -49,7 +49,7 @@ async function afficher() {
     detail.textContent = etat(c);
     infos.append(code, ` ${c.note}`);
     actions.className = "ligne";
-    if (c.lie) actions.append(bouton("Libérer le nom", c.code, "liberer", "Le code acceptera un nouveau nom et repartira à zéro. Continuer ?"));
+    if (c.utilisations) actions.append(bouton("Redonner un téléchargement", c.code, "liberer", "Ce code pourra servir encore une fois. Continuer ?"));
     actions.append(c.bloque ? bouton("Réactiver", c.code, "reactiver") : bouton("Désactiver", c.code, "bloquer"));
     li.append(infos, detail, actions);
     return li;
@@ -75,7 +75,7 @@ $("creer").addEventListener("submit", async (e) => {
 });
 
 $("copier").addEventListener("click", async () => {
-  const message = `Bonjour, paiement reçu, merci. Voici votre code : ${dernier}\nOuvrez https://focusivoire.com/cv.html, entrez le code et touchez « Télécharger ». Il marche pour un seul nom, le vôtre.`;
+  const message = `Bonjour, paiement reçu, merci. Voici votre code : ${dernier}\nOuvrez https://focusivoire.com/cv.html, entrez le code et touchez « Télécharger ». Il ne sert qu’une seule fois : relisez bien votre CV avant.`;
   try { await navigator.clipboard.writeText(message); $("copie").textContent = "Message copié."; }
   catch { $("copie").textContent = "Copie impossible : recopiez le code."; }
 });

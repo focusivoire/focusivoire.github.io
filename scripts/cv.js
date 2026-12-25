@@ -91,11 +91,10 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
 
   // --- Code et téléchargement ------------------------------------------------
   var REFUS = {
-    nom: "Écrivez d’abord vos prénoms et votre nom : le code sera lié à ce nom.",
+    nom: "Écrivez d’abord vos prénoms et votre nom : ils sont obligatoires sur le CV.",
     inconnu: "Ce code n’existe pas. Vérifiez chaque lettre.",
     bloque: "Ce code a été désactivé. Écrivez-nous sur WhatsApp.",
-    autre_nom: "Ce code est déjà lié à un autre nom. Si vous avez seulement corrigé le vôtre, écrivez-nous sur WhatsApp.",
-    epuise: "Ce code a servi trop de fois. Écrivez-nous sur WhatsApp."
+    epuise: "Ce code a déjà servi. Un code ne marche qu’une seule fois. Un problème ? Écrivez-nous sur WhatsApp."
   };
   // « Koné Awa » et « awa kone » sont la même personne.
   function nomSimple(nom) {
@@ -144,12 +143,17 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     return fichier;
   }
+  // Le CV déjà payé sur cette page : si le fichier n'est pas arrivé, le même se télécharge encore sans nouveau code.
+  var paye = null;
   $("deblocage").onsubmit = function (ev) {
     ev.preventDefault();
     var e = apercu(), b = $("telecharger");
     if (!M.net(e.donnees.prenoms) || !M.net(e.donnees.nom)) return dire(REFUS.nom);
     if (e.page.deborde) return dire("Votre CV dépasse une page. Raccourcissez-le avant d’utiliser le code.");
+    var contenu = JSON.stringify(e.donnees);
+    if (contenu === paye) return dire("Téléchargé : " + enregistrer(e.page, e.nom), true);
     if (!M.net($("code").value)) { dire("Entrez le code reçu sur WhatsApp."); $("code").focus(); return; }
+    if (!window.confirm("Votre code ne sert qu’une seule fois. Après le téléchargement, vous ne pourrez plus corriger ce CV avec ce code. Avez-vous bien tout relu ?")) return;
     b.disabled = true; dire("Vérification du code…", true);
     // Les polices d'abord : si le réseau coupe, le code n'est pas consommé.
     chargerPolices(function (ok) {
@@ -157,6 +161,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
       utiliserCode($("code").value, e.nom, function (refus) {
         b.disabled = false;
         if (refus) return dire(refus);
+        paye = contenu;
         dire("Téléchargé : " + enregistrer(e.page, e.nom), true);
         $("apres").hidden = false;
       });
