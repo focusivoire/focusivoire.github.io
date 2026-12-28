@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --test-force-exit --test-concurrency=1 *.test.js"
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./annotations.js --test-reporter-destination=stdout *.test.js"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.0",
