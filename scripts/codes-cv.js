@@ -1,11 +1,23 @@
-// Admin page: creates the codes that unlock the CV download (cv.html).
+// Admin page: creates the codes that unlock the book (livre.html) and the CV (cv.html). They are not interchangeable.
 // The database functions refuse anyone but an admin; hiding the page is only a courtesy.
 import { sb, requireProfile, formatDate, errorText } from "./app.js";
 
 const $ = (id) => document.getElementById(id);
 const say = (t) => { $("status").textContent = t; };
-const lisible = (code) => `CV-${code.slice(0, 4)}-${code.slice(4)}`;
-let dernier = "";
+const PRODUITS = {
+  livre: {
+    prefixe: "LIVRE", somme: "5 000",
+    aide: "Écrivez le nom de l’acheteur : il sera imprimé en bas de chaque page de son livre.",
+    message: (code) => `Bonjour, paiement reçu, merci. Voici votre code : ${code}\nOuvrez https://focusivoire.com/livre.html dans votre navigateur (pas dans TikTok), entrez le code et touchez « Télécharger ». Il donne un seul exemplaire, à votre nom.`,
+  },
+  cv: {
+    prefixe: "CV", somme: "1 000",
+    aide: "Un nom ou un numéro, pour retrouver le paiement.",
+    message: (code) => `Bonjour, paiement reçu, merci. Voici votre code : ${code}\nOuvrez https://focusivoire.com/cv.html, entrez le code et touchez « Télécharger ». Il ne sert qu’une seule fois : relisez bien votre CV avant.`,
+  },
+};
+let produit = "livre", dernier = "";
+const lisible = (code) => `${PRODUITS[produit].prefixe}-${code.slice(0, 4)}-${code.slice(4)}`;
 
 async function appel(nom, params) {
   const { data, error } = await sb.rpc(nom, params);
@@ -28,7 +40,7 @@ function bouton(texte, code, action, question) {
     if (question && !confirm(question)) return;
     b.disabled = true;
     try {
-      await appel("modifier_code_cv", { p_code: code, p_action: action });
+      await appel(`modifier_code_${produit}`, { p_code: code, p_action: action });
       await afficher();
       say("");
     } catch (err) { say(errorText(err)); b.disabled = false; }
@@ -37,7 +49,9 @@ function bouton(texte, code, action, question) {
 }
 
 async function afficher() {
-  const codes = await appel("liste_codes_cv");
+  const demande = produit;
+  const codes = await appel(`liste_codes_${demande}`);
+  if (demande !== produit) return; // the other list was chosen meanwhile
   $("total").textContent = codes.length ? `${codes.length} code${codes.length > 1 ? "s" : ""}` : "Aucun code pour l’instant";
   $("codes").replaceChildren(...codes.map((c) => {
     const li = document.createElement("li");
@@ -63,7 +77,7 @@ $("creer").addEventListener("submit", async (e) => {
   const b = e.target.querySelector("button");
   b.disabled = true;
   try {
-    dernier = lisible(await appel("creer_code_cv", { p_note: note }));
+    dernier = lisible(await appel(`creer_code_${produit}`, { p_note: note }));
     $("note").value = "";
     $("copie").textContent = "";
     $("gros-code").textContent = dernier;
@@ -75,14 +89,25 @@ $("creer").addEventListener("submit", async (e) => {
 });
 
 $("copier").addEventListener("click", async () => {
-  const message = `Bonjour, paiement reçu, merci. Voici votre code : ${dernier}\nOuvrez https://focusivoire.com/cv.html, entrez le code et touchez « Télécharger ». Il ne sert qu’une seule fois : relisez bien votre CV avant.`;
+  const message = PRODUITS[produit].message(dernier);
   try { await navigator.clipboard.writeText(message); $("copie").textContent = "Message copié."; }
   catch { $("copie").textContent = "Copie impossible : recopiez le code."; }
 });
 
+async function choisir(p) {
+  produit = p;
+  $("somme").textContent = PRODUITS[p].somme;
+  $("aide-note").textContent = PRODUITS[p].aide;
+  $("nouveau").hidden = true;
+  $("codes").replaceChildren();
+  $("total").textContent = "";
+  try { await afficher(); say(""); } catch (err) { say(errorText(err)); }
+}
+for (const r of document.querySelectorAll('[name="produit"]')) r.addEventListener("change", () => choisir(r.value));
+
 const { role } = await requireProfile();
 if (role !== "admin") say("Cette page est réservée à l’administrateur.");
 else {
-  try { await afficher(); $("zone").hidden = false; say(""); }
-  catch (err) { say(errorText(err)); }
+  await choisir(document.querySelector('[name="produit"]:checked').value);
+  $("zone").hidden = false;
 }

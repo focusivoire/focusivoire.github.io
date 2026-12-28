@@ -9,6 +9,7 @@ Bibliothèque gratuite de sujets scolaires et universitaires. Pages statiques se
 | `*.html`, `site.css` | Pages du site. Les élèves ont quatre onglets : `index` (les sujets, un rayon par niveau : lycée, prépa, université, concours), `deposer` (envoyer ou demander un sujet), `probleme`, `compte`. `lire` ouvre un sujet. `concours` et `anciens-sujets-ensea` présentent le concours ENSEA. |
 | `moderation`, `statistiques`, `codes-cv`, `admin.css` | Pages de l'équipe. |
 | `cv.html`, `page-cv.css` | Créateur de CV, avec sa propre mise en page pour l'impression. |
+| `livre.html`, `page-livre.css` | Le livre « Réussir l'ENSEA » : 5 minutes de lecture gratuite, puis un code pour le PDF. |
 | `bibliotheque`, `niveaux`, `demandes` | Anciennes adresses : elles renvoient vers les nouvelles pages, pour les liens déjà partagés. |
 | `scripts/` | Code des pages (modules ES, sans étape de compilation). `supabase-config.js` désigne le projet Supabase utilisé, `catalog.js` les niveaux, les classes et les matières, `sujets.js` les sujets écrits en dur sur l'accueil. |
 | `js/`, `styles.css`, `cv.css`, `fonts/inter.woff2`, `fonts/bricolage.woff2`, `fonts/syne.woff2` | L'ancien site, à ne plus modifier. Un téléphone qui a gardé une ancienne page en mémoire y trouve encore ses fichiers. À supprimer à partir d'avril 2027. |
@@ -25,6 +26,12 @@ Bibliothèque gratuite de sujets scolaires et universitaires. Pages statiques se
 2. **Dépôt** : l'élève donne le fichier, la classe ou le concours, le nom du sujet, la matière et l'année. `scripts/classer.js` en déduit le rayon (niveau, classe, matière, type) et l'équipe corrige avant de publier. Le document est créé « en attente », le PDF va dans le dossier `incoming`, puis la fonction vérifie que c'est un PDF lisible (10 Mo maximum).
 3. **Modération** : un modérateur corrige les informations, puis publie ou refuse avec une raison visible par l'auteur.
 4. **Lecture** : le PDF publié n'est jamais envoyé tel quel. La fonction ajoute sur chaque page « Lu par {nom} · {date} » et un identifiant de lecteur, enregistre la lecture, puis la page l'affiche. Limite : 30 ouvertures par heure et par lecteur. Sans compte, on voit la première page quand elle existe dans `images/`, sinon une couverture avec l'année.
+
+## Le livre
+
+Les 776 pages (images) et le PDF ne sont **jamais dans ce dépôt**, il est public. Ils sont dans le dossier privé `livre` de Supabase : `pages/1.webp` à `pages/776.webp`, et `livre.pdf`. La fonction `livre` donne les pages pendant 5 minutes, puis le PDF contre un code, avec le nom de l'acheteur en bas des pages. Durée, limites et codes : `supabase/migrations/20261228190000_livre.sql`. L'administrateur crée les codes sur `codes-cv.html`.
+
+Nouvelle version du livre : relancer `preparer.py` (dossier du livre, `pour-le-site`), remplacer les fichiers dans Supabase, et changer `PAGES` dans `supabase/functions/livre/index.ts` et `scripts/livre.js` si le nombre de pages change.
 
 ## Comment les sujets se rangent sur l'accueil
 

@@ -1,0 +1,53 @@
+/* The page of the ENSEA book: the reader on the left, how to buy it on the right.
+   The steps, the code and the messages are those of page-cv.css. */
+.page-livre .intro { max-width: 680px; }
+.lecteur { scroll-margin-top: 12px; }
+.lecteur .bouton svg { display: block; }
+.temps { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-bottom: 12px; }
+.temps p { line-height: 1.25; }
+.temps b { margin-right: 4px; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.temps.presque b { color: var(--lien); }
+.temps .champ { width: 158px; min-height: 46px; padding-block: 8px; font-size: 1rem; }
+.page-livre-cadre { position: relative; margin-inline: calc(-1 * var(--marge)); background: #FFF; aspect-ratio: 439 / 649; overflow: hidden; }
+.page-livre-cadre img { width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: opacity .12s; }
+.page-livre-cadre.attend img { opacity: .35; }
+#commencer { width: 100%; margin-bottom: 16px; }
+[data-etat="avant"] .page-livre-cadre { width: 62%; margin-inline: auto; box-shadow: 0 0 0 1px var(--trait); }
+.tourner { display: grid; grid-template-columns: 76px 1fr 1fr; gap: 12px; align-items: center; margin-top: 12px; }
+.tourner p { text-align: center; }
+#message-lecture:empty { display: none; }
+[data-etat="lecture"] #commencer,
+[data-etat="avant"] .tourner, [data-etat="fini"] .tourner,
+[data-etat="avant"] #aller, [data-etat="fini"] #aller,
+[data-etat="fini"] #commencer { display: none; }
+[data-etat="fini"] .page-livre-cadre { display: none; }
+
+.page-livre #achat { margin-top: 44px; scroll-margin-top: 20px; }
+#titre-achat:focus { outline: none; }
+.page-livre #deblocage label { display: block; margin-bottom: 7px; font-weight: 600; }
+.page-livre #deblocage progress { margin-top: 14px; }
+.page-livre #achat .note { margin: 0 0 22px; }
+.page-livre .note p + p { margin-top: 8px; }
+
+@media (max-width: 479px) { .page-livre .ligne-code { grid-template-columns: 1fr; } }
+
+.contenu-livre { margin-top: 56px; }
+.deux-parties { display: grid; gap: 34px; margin-top: 18px; }
+.chapitres { margin-top: 12px; }
+.chapitres button { font: inherit; }
+
+@media (max-width: 899px) {
+  [data-etat="fini"] { display: none; } /* the time is up: the page now opens on how to get the rest */
+}
+@media (min-width: 560px) and (max-width: 899px) { .page-livre-cadre { margin-inline: 0; } }
+@media (min-width: 900px) {
+  .page-livre .vue { padding-top: 52px; }
+  .page-livre .intro h1 { font-size: 3rem; }
+  .page-livre .atelier { grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 72px; }
+  .page-livre #achat { margin-top: 0; max-width: 480px; }
+  .page-livre-cadre { margin-inline: 0; border-radius: 2px; }
+  [data-etat="avant"] .page-livre-cadre, [data-etat="fini"] .page-livre-cadre { display: block; width: 400px; margin-inline: 0; box-shadow: 0 0 0 1px var(--trait); }
+  [data-etat="avant"] #commencer { width: auto; }
+  .contenu-livre { margin-top: 84px; }
+  .deux-parties { grid-template-columns: 1fr 1fr; gap: 72px; }
+}

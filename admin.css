@@ -45,3 +45,4 @@
   .cles { grid-template-columns: repeat(3, 1fr); }
   .grille { grid-template-columns: repeat(3, 1fr); }
 }
+#zone > .choix { margin-bottom: 26px; }

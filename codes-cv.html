@@ -8,7 +8,7 @@
 <link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="admin.css">
-<title>Codes des CV – FocusIvoire</title>
+<title>Codes à envoyer – FocusIvoire</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
@@ -24,6 +24,7 @@
 <a class="marque" href="index.html" aria-label="FocusIvoire, accueil"><img src="images/logo.webp" alt="" width="42" height="42"><img src="images/mot.svg" alt="" width="166" height="14"></a>
 <nav class="menu" aria-label="Menu principal">
 <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg><span>Sujets</span></a>
+<a class="cv" href="livre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M9 7h6"/></svg><span>Livre<span class="large"> ENSEA</span></span></a>
 <a class="cv" href="cv.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="plein" x="4" y="2" width="16" height="20" rx="2"/><circle cx="9.5" cy="8" r="1.8"/><path d="M14 7h2M14 10h2M8 14h8M8 18h5"/></svg><span>CV<span class="large"> ENSEA</span></span></a>
 <a href="deposer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/><path d="M12 15V3M7 8l5-5 5 5"/></svg><span>Déposer<span class="large"> un sujet</span></span></a>
 <a href="probleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span>Problème<span class="large"> du jour</span></span></a>
@@ -36,14 +37,18 @@
 <main id="contenu" tabindex="-1">
 <div class="vue page">
 <div>
-<h1>Codes des CV</h1>
+<h1>Codes à envoyer</h1>
 <p class="lead">Pour l’administrateur. Un paiement reçu, un code à envoyer.</p>
 <p class="etat bien" id="status" role="status">Chargement…</p>
 </div>
 <div id="zone" hidden>
-<p class="note"><strong>Regardez d’abord dans Wave que les 1 000 F CFA sont bien arrivés.</strong> Une capture d’écran peut être truquée.</p>
+<div class="choix" role="radiogroup" aria-label="Ce qui a été payé">
+<input type="radio" name="produit" id="p-livre" value="livre" checked><label for="p-livre">Le livre</label>
+<input type="radio" name="produit" id="p-cv" value="cv"><label for="p-cv">Le CV</label>
+</div>
+<p class="note"><strong>Regardez d’abord dans Wave que les <span id="somme">5 000</span> F CFA sont bien arrivés.</strong> Une capture d’écran peut être truquée.</p>
 <form class="formulaire" id="creer">
-<div><label class="nom" for="note">Qui a payé ?</label><input class="champ" id="note" maxlength="80" autocomplete="off" placeholder="Nom ou numéro" required></div>
+<div><label class="nom" for="note">Qui a payé ?</label><input class="champ" id="note" maxlength="60" autocomplete="off" required><p class="petit doux" id="aide-note"></p></div>
 <button class="bouton" type="submit">Créer le code</button>
 </form>
 <div class="merci" id="nouveau" hidden>
