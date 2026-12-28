@@ -1,5 +1,5 @@
 // The ENSEA book: what the Edge Function hands out, and the buyer's name in the PDF. No Supabase needed.
-import { test } from "node:test";
+import { test, before } from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { chargerFonctionLivre } from "./fonction-livre.js";
@@ -30,12 +30,15 @@ test("no name can break the PDF", () => {
 
 const appels = [];
 let reponse = { ok: true, jeton: "j", reste: 300 };
-const repondre = await chargerFonctionLivre({
-  rpc: async (nom, p) => { appels.push([nom, p]); return { data: reponse }; },
-  storage: { from: () => ({
-    createSignedUrls: async (f) => ({ data: f.map((x) => ({ signedUrl: `signe:${x}` })) }),
-    download: async () => ({ data: new Blob([faux()]) }),
-  }) },
+let repondre; // loaded in before(): with --test-force-exit, Node 22 leaves during a top-level await
+before(async () => {
+  repondre = await chargerFonctionLivre({
+    rpc: async (nom, p) => { appels.push([nom, p]); return { data: reponse }; },
+    storage: { from: () => ({
+      createSignedUrls: async (f) => ({ data: f.map((x) => ({ signedUrl: `signe:${x}` })) }),
+      download: async () => ({ data: new Blob([faux()]) }),
+    }) },
+  });
 });
 const appeler = (corps) => repondre(new Request("http://local/", { method: "POST", body: JSON.stringify(corps) }));
 
