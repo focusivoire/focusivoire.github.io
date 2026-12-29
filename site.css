@@ -106,6 +106,14 @@ button.lien:disabled { color: var(--doux); text-decoration: none; cursor: defaul
 .a-vendre .carte-cv .bouton { order: 2; margin-top: auto; min-height: 44px; padding: 8px 10px; font-size: 1rem; }
 .a-vendre .carte-cv img { top: auto; bottom: 0; left: 14px; width: calc(100% - 28px); height: 82px; object-fit: cover; object-position: top; border-radius: 3px 3px 0 0; }
 
+/* A dated event, one line above the book and the CV. */
+.annonce { display: grid; gap: 3px; margin-top: 24px; padding: 14px 44px 15px 18px; position: relative; border-radius: 10px; background: var(--papier); color: var(--encre); text-decoration: none; }
+.annonce strong { font: 700 1.25rem/1.2 var(--titres); letter-spacing: -.012em; }
+.annonce span { font-size: .9375rem; line-height: 1.4; color: var(--encre-douce); }
+.annonce::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid #A34F00; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.annonce + script + .a-vendre { margin-top: 12px; }
+.tous .annonce { display: none; }
+
 main { flex: 1; display: flex; flex-direction: column; }
 .vue { width: 100%; max-width: 1240px; margin-inline: auto; padding: 32px var(--marge) 72px; }
 

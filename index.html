@@ -58,6 +58,14 @@
 <p id="etat-accueil">Lisez-les gratuitement, et déposez ceux que vous avez gardés.</p>
 <form class="cherche" role="search" action="index.html"><label class="cache" for="q">Chercher un sujet</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="champ" id="q" name="q" type="search" placeholder="Matière, année, chapitre" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
 <p class="resultat petit" role="status"></p>
+<a class="annonce" id="annonce" href="concours-blanc.html"><strong>Concours blanc ENSEA</strong><span>Jeudi 31 décembre à 9 h, sur le site. Gratuit.</span></a>
+<script>
+// The mock exam of 31 December 2026: what the line says follows the date, and it leaves on 11 January.
+(function (a, t) {
+  if (t >= Date.UTC(2027, 0, 11)) a.hidden = true;
+  else if (t >= Date.UTC(2026, 11, 31, 9)) a.lastChild.textContent = "Le sujet est ouvert. Vous avez 3 heures. Gratuit.";
+})(document.getElementById("annonce"), Date.now());
+</script>
 <div class="a-vendre">
 <section class="carte-cv">
 <div><h2>Le livre pour l’ENSEA</h2>

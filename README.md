@@ -33,6 +33,10 @@ Les 776 pages (images) et le PDF ne sont **jamais dans ce dépôt**, il est publ
 
 Nouvelle version du livre : relancer `preparer.py` (dossier du livre, `pour-le-site`), remplacer les fichiers dans Supabase, et changer `PAGES` dans `supabase/functions/livre/index.ts` et `scripts/livre.js` si le nombre de pages change.
 
+## Le concours blanc
+
+`concours-blanc.html` ouvre un sujet à une heure fixée, puis son corrigé si `corrige_le` a une date (vide : personne ne peut le lire). Le sujet et le corrigé ne sont **jamais dans ce dépôt** avant l'épreuve, il est public : ils sont dans le dossier privé `concours-blanc` de Supabase, rangés par date (`2026-12-31/sujet.pdf`, `sujet-tel-1.webp`, `sujet-pc-1.webp`, et pareil pour `corrige`). La table `concours_blancs` donne les heures, et la base refuse les fichiers avant (`supabase/migrations/20261229210000_concours_blanc.sql`). Pour changer l'heure : modifier `ouvre_le` et `corrige_le`, puis la phrase de `concours-blanc.html`, `index.html` et `liens.html`.
+
 ## Comment les sujets se rangent sur l'accueil
 
 L'accueil a un rayon par niveau, et dans chaque rayon un groupe par classe ou par école. Les examens et les concours ont une case par année ; les devoirs, les cours et les corrigés ont une ligne chacun, avec leur établissement. Un rayon vide le dit, et propose de déposer le premier sujet. L'accueil s'ouvre sur le niveau choisi à l'inscription ou sur le dernier rayon lu ; à la première visite, ou si ce rayon est vide, sur Concours, le plus rempli aujourd'hui (`n = "concours"` et `ecrits` dans `index.html`).

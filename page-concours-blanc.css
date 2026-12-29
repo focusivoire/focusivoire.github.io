@@ -1,0 +1,25 @@
+/* The mock exam: the paper on white sheets, one per exercise, and the time that is left above them. */
+.consignes { padding: 24px 22px 26px; }
+.consignes ul { display: grid; gap: 12px; margin-top: 14px; padding-left: 1.1em; list-style: disc; }
+.consignes li::marker { color: #A34F00; }
+
+.chrono { position: sticky; z-index: 4; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-inline: calc(-1 * var(--marge)); padding: 9px var(--marge); background: var(--fond); border-bottom: 1px solid var(--trait); }
+.chrono p { line-height: 1.25; }
+.chrono b { margin-right: 4px; font-size: 1.75rem; line-height: 1; }
+.chrono.presque b { color: var(--lien); }
+.chrono.arrete { position: static; }
+.chrono.arrete b { display: none; }
+#onglets { margin-top: 14px; justify-content: flex-start; gap: 30px; }
+#mode-corrige { margin-top: 18px; max-width: 60ch; }
+
+/* The images carry no margin of their own: at 375 px their text reads at 16 px. */
+.copie { margin: 18px calc(-1 * var(--marge)) 0; padding: 22px 16px 26px; border-radius: 0; }
+.copie header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.copie header span { font-size: .9375rem; color: var(--encre-douce); white-space: nowrap; }
+.copie img { width: 100%; }
+
+@media (min-width: 600px) {
+  .consignes { padding: 30px 34px 34px; }
+  .chrono { margin-inline: 0; padding-inline: 0; }
+  .copie { margin-inline: 0; padding: 30px 34px 36px; border-radius: 2px; }
+}
