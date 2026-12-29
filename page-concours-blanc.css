@@ -23,3 +23,15 @@
   .chrono { margin-inline: 0; padding-inline: 0; }
   .copie { margin-inline: 0; padding: 30px 34px 36px; border-radius: 2px; }
 }
+
+/* Sending the copy: the pages chosen so far, in order. */
+#copie-pages li { display: flex; align-items: center; gap: 14px; padding: 4px 0; }
+#copie-pages small { flex: 1; min-width: 0; overflow: hidden; color: var(--doux); font-size: .9375rem; text-overflow: ellipsis; white-space: nowrap; }
+#copie-pages .lien { padding-block: 11px; }
+
+/* The results. */
+#resultats { margin-bottom: 26px; padding: 24px 22px 26px; }
+#resultats p { margin-top: 10px; }
+#classement { margin-top: 18px; }
+#classement li { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid #d9ddd2; }
+#classement strong { font-weight: 600; overflow-wrap: anywhere; }

@@ -46,3 +46,8 @@
   .grille { grid-template-columns: repeat(3, 1fr); }
 }
 #zone > .choix { margin-bottom: 26px; }
+
+/* Marking a copy: the mark, a word for the student, one button. */
+.noter { display: grid; grid-template-columns: 92px auto 1fr; align-items: center; gap: 10px 12px; margin-top: 6px; }
+.noter .bouton { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 479px) { .noter .champ + span + .champ { grid-column: 1 / -1; } }

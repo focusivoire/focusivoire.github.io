@@ -63,6 +63,7 @@
 // The mock exam of 31 December 2026: what the line says follows the date, and it leaves on 11 January.
 (function (a, t) {
   if (t >= Date.UTC(2027, 0, 11)) a.hidden = true;
+  else if (t >= Date.UTC(2027, 0, 1)) a.lastChild.textContent = "Le sujet est en ligne. Gratuit.";
   else if (t >= Date.UTC(2026, 11, 31, 9)) a.lastChild.textContent = "Le sujet est ouvert. Vous avez 3 heures. Gratuit.";
 })(document.getElementById("annonce"), Date.now());
 </script>

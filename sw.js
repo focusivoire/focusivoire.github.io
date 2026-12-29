@@ -8,7 +8,7 @@ const KEEP = [SHELL, LIBS, "focusivoire-sujets"];
 
 const PAGES = [
   "./", "index.html", "lire.html", "concours.html", "probleme.html", "compte.html", "deposer.html", "connexion.html",
-  "hors-ligne.html", "anciens-sujets-ensea.html", "classement.html", "cv.html", "livre.html", "liens.html", "concours-blanc.html",
+  "hors-ligne.html", "anciens-sujets-ensea.html", "classement.html", "cv.html", "livre.html", "liens.html", "concours-blanc.html", "copies.html",
   "mentions-legales.html", "confidentialite.html", "moderation.html", "statistiques.html", "codes-cv.html",
   "site.css", "page-cv.css", "page-livre.css", "page-concours-blanc.css", "admin.css", "fonts/texte.woff2", "fonts/titres.woff2", "fonts/chiffres.woff2",
   "logo.png", "images/logo.webp", "images/mot.svg", "images/cv-exemple.webp", "images/livre-couverture.webp", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
@@ -17,7 +17,7 @@ const PAGES = [
   "scripts/accueil.js", "scripts/lire.js", "scripts/pages.js", "scripts/discussions.js", "scripts/entrer.js", "scripts/connexion.js", "scripts/compte.js", "scripts/alertes.js",
   "scripts/probleme.js", "scripts/probleme-equipe.js", "scripts/enigme.js", "scripts/deposer.js", "scripts/demandes.js", "scripts/classer.js",
   "scripts/classement.js", "scripts/hors-ligne.js", "scripts/moderation.js", "scripts/statistiques.js", "scripts/codes-cv.js",
-  "scripts/livre.js", "scripts/concours-blanc.js", "scripts/cv.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
+  "scripts/livre.js", "scripts/concours-blanc.js", "scripts/concours-copie.js", "scripts/copies.js", "scripts/cv.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
 ];
 // The PDF reader is needed to show a saved subject offline.
 const READER = [

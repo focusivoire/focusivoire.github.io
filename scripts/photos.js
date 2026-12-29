@@ -54,26 +54,28 @@ async function toJpeg(image, maxSide, quality) {
 
 /**
  * Photos → PDF File under maxBytes. Throws an Error with a French message the page can show.
- * onStep(text) reports progress.
+ * onStep(text) reports progress. sizes: [longest side, JPEG quality], tried in order until the file is small enough.
+ * One photo is open at a time: ten of them at once would fill the memory of a small phone.
  */
-export async function photosToPdf(files, maxBytes, onStep = () => {}) {
+export async function photosToPdf(files, maxBytes, onStep = () => {}, sizes = [[2200, 0.85], [1800, 0.75], [1400, 0.65]]) {
   if (files.length > MAX_PHOTOS) throw new Error(`${MAX_PHOTOS} photos maximum par document.`);
   const { PDFDocument } = await import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm");
-  const images = [];
-  for (const [i, file] of files.entries()) {
-    onStep(`Préparation de la photo ${i + 1} sur ${files.length}…`);
-    try {
-      images.push(await decode(file));
-    } catch {
-      throw new Error(`La photo « ${file.name} » ne s'ouvre pas. Envoyez-la en JPG ou PNG.`);
-    }
-  }
   // Sharp enough to read small handwriting; smaller again only if the file is too big.
-  for (const [maxSide, quality] of [[2200, 0.85], [1800, 0.75], [1400, 0.65]]) {
+  for (const [maxSide, quality] of sizes) {
     const pages = [];
-    for (const image of images) pages.push(await toJpeg(image, maxSide, quality));
+    for (const [i, file] of files.entries()) {
+      onStep(`Préparation de la photo ${i + 1} sur ${files.length}…`);
+      let image;
+      try {
+        image = await decode(file);
+      } catch {
+        throw new Error(`La photo « ${file.name} » ne s'ouvre pas. Envoyez-la en JPG ou PNG.`);
+      }
+      pages.push(await toJpeg(image, maxSide, quality));
+      image.close?.();
+    }
     const bytes = await pagesToPdf(PDFDocument, pages);
     if (bytes.length <= maxBytes) return new File([bytes], "sujet.pdf", { type: "application/pdf" });
   }
-  throw new Error("Trop de photos pour un seul document (plus de 10 Mo). Envoyez-les en deux fois.");
+  throw new Error(`Trop de photos pour un seul document (plus de ${Math.round(maxBytes / 1048576)} Mo). Envoyez-les en deux fois.`);
 }

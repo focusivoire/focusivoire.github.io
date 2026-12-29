@@ -1,16 +1,17 @@
 // The mock exam (concours-blanc.html). The database says when the paper and its answers open, and hands out the files
-// only from that time on (supabase/migrations/20261229210000_concours_blanc.sql). No account, nothing about the reader is sent:
-// the time they started stays on their device.
+// only from that time on (supabase/migrations/20261229210000_concours_blanc.sql). No account: the time they started stays on their
+// device, and only those who send a copy give a name (supabase/migrations/20261229230000_concours_copies.sql).
 import { API_URL, API_KEY, rpcPublic } from "./supabase-config.js";
 import { limite } from "./enigme.js";
 import { whatsappLink } from "./share.js";
+import { annonce, copies } from "./concours-copie.js";
 
 const $ = (id) => document.getElementById(id);
 const PANNE = "Le sujet ne s’affiche pas. Vérifiez votre réseau, puis rechargez la page.";
 const dire = (t) => { $("etat").textContent = t; };
 const el = (balise, texte = "", classe = "") => Object.assign(document.createElement(balise), { textContent: texte, className: classe });
 
-let c, decalage = 0, cle = "", horloge = 0, essai = {}; // essai: { debut, fin }, kept on the device
+let c, envoi, decalage = 0, cle = "", horloge = 0, essai = {}; // essai: { debut, fin }, kept on the device
 const maintenant = () => Date.now() + decalage;          // the server's time, whatever the clock of the phone says
 const ouvert = () => maintenant() >= Date.parse(c.ouvre_le);
 const corrige = () => Boolean(c.corrige_le) && maintenant() >= Date.parse(c.corrige_le); // no date: not announced yet
@@ -89,7 +90,8 @@ async function montrer(doc) {
 
 /* ---------------------------------------------------------------- the clock */
 const total = () => c.minutes * 60000;
-const suite = () => (corrige() ? "Le corrigé est en ligne." : c.corrige_le ? `Le corrigé arrive ${moment(c.corrige_le)}.` : "Gardez votre copie : le corrigé sera publié plus tard.");
+const suite = () => (envoi.attendue() ? `Envoyez votre copie ci-dessous, ${avant()}.` : corrige() ? "Le corrigé est en ligne." : c.corrige_le ? `Le corrigé arrive ${moment(c.corrige_le)}.` : "Le corrigé sera publié plus tard.");
+const avant = () => { const m = moment(c.envoi_fin).replace("aujourd’hui à 23\u00a0h\u00a059", "avant minuit"); if (m === "avant minuit") return m; return m.startsWith("aujourd’hui") ? m.replace("aujourd’hui à", "avant") : `avant ${m}`; };
 
 function battre() {
   if (!$("onglets").hidden !== corrige()) onglets();
@@ -125,6 +127,7 @@ function epreuve() {
   $("legende").textContent = "restantes";
   $("finir").textContent = "J’ai fini";
   onglets();
+  envoi.montrer();
   clearInterval(horloge);
   horloge = setInterval(battre, 500);
   battre();
@@ -139,7 +142,11 @@ function commencer() {
 
 $("commencer").addEventListener("click", commencer);
 $("finir").addEventListener("click", () => {
-  if (!essai.fin) return arreter(maintenant());
+  if (!essai.fin) {
+    arreter(maintenant());
+    if (envoi.attendue()) $("copie").scrollIntoView();
+    return;
+  }
   if (maintenant() >= essai.debut + total()) return commencer();
   garder({ debut: essai.debut }); // the time went on meanwhile
   epreuve();
@@ -185,6 +192,10 @@ try {
 if (c) {
   decalage = Date.parse(c.maintenant) - Date.now();
   cle = `concours-blanc-${c.id}`;
+  envoi = copies(c, { maintenant, avant, change: () => { if (essai.fin) legendeFin(); } });
+  $("regle-envoi").hidden = !c.envoi_fin || maintenant() > Date.parse(c.envoi_fin);
+  $("date-resultats").textContent = annonce(c, maintenant());
+  envoi.resultats();
   try { essai = JSON.parse(localStorage.getItem(cle)) || {}; } catch { /* private browsing */ }
   accueil();
 }

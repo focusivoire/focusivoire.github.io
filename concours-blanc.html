@@ -58,14 +58,21 @@
 <p class="etat" id="etat" role="status"></p>
 </div>
 <div>
+<section class="feuille" id="resultats" hidden>
+<h2>Les résultats</h2>
+<p id="ma-note" hidden></p>
+<p id="bilan"></p>
+<ol id="classement"></ol>
+</section>
 <section class="feuille consignes" id="avant">
 <h2>Avant de commencer</h2>
 <ul>
-<li>Prenez des feuilles et un stylo. La calculatrice n’est pas nécessaire : les valeurs utiles sont dans le sujet.</li>
+<li>Prenez des feuilles et un stylo qui écrit bien foncé. La calculatrice n’est pas nécessaire : les valeurs utiles sont dans le sujet.</li>
 <li>Gardez 3 heures sans interruption, et prévenez à la maison.</li>
 <li>Fermez vos cours et vos cahiers.</li>
 <li>Quand vous commencez, le temps s’affiche en haut de la page.</li>
-<li id="regle-corrige">Gardez votre copie : le corrigé sera publié plus tard, avec les points de chaque question.</li>
+<li id="regle-envoi">Numérotez vos pages. À la fin, vous nous envoyez votre copie en photo, avant minuit. Nous la corrigeons. <span id="date-resultats"></span></li>
+<li id="regle-corrige">Le corrigé sera publié plus tard, avec les points de chaque question.</li>
 </ul>
 </section>
 <section id="epreuve" hidden>
@@ -74,6 +81,19 @@
 <p class="doux" id="mode-corrige" hidden>Les points sont écrits après chaque réponse. Comptez les vôtres, puis faites le total sur 20.</p>
 <div id="feuilles" aria-live="polite"></div>
 <p class="petit apres-feuille" id="pdf" hidden><a target="_blank" rel="noopener">Télécharger en PDF</a></p>
+</section>
+<section class="bloc apres-feuille" id="copie" hidden>
+<h2>Envoyer votre copie</h2>
+<p id="copie-texte"></p>
+<form class="formulaire" id="copie-form" hidden>
+<div><label class="nom" for="copie-nom">Votre nom</label><input class="champ" id="copie-nom" name="nom" minlength="2" maxlength="40" autocomplete="name" required><p class="petit doux">Un surnom convient aussi. Si vous avez 10 ou plus, ce nom et votre note pourront être affichés avec les résultats.</p></div>
+<div><label class="fichier"><input class="cache" type="file" id="copie-fichiers" accept="image/*,application/pdf,.pdf" multiple><strong id="copie-ajout">Ajouter mes photos</strong><span class="petit doux">Une photo par page, dans l’ordre. Un PDF convient aussi.</span></label>
+<ol class="liste" id="copie-pages" hidden></ol></div>
+<button class="bouton" type="submit">Envoyer ma copie</button>
+</form>
+<p class="etat" id="copie-etat" role="status"></p>
+<p class="ligne" id="copie-encore" hidden><button class="lien" type="button" id="copie-remplacer">Remplacer ma copie</button></p>
+<p class="petit doux">Votre copie sert seulement à la correction. <a href="confidentialite.html#concours-blanc">Ce que nous gardons</a></p>
 </section>
 <section class="bloc apres-feuille" id="reviser"><h2>Pour réviser</h2><ul class="liens">
 <li><a href="anciens-sujets-ensea.html">Les anciens sujets de l’ENSEA</a></li>
