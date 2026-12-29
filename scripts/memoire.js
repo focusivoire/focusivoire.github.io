@@ -59,3 +59,8 @@ export function prendreNouveau() {
     return id;
   } catch { return ""; }
 }
+
+// The answer to the problem of the day given without an account. Sent once the visitor signs in.
+const REPONSE = "focusivoire-reponse";
+export const lireReponse = (id) => { const r = lire(REPONSE, null); return r?.id === id ? r.choix : 0; };
+export const garderReponse = (id, choix) => ecrire(REPONSE, id ? { id, choix } : null);

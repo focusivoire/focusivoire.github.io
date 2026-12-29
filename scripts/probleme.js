@@ -1,14 +1,13 @@
-// Problem of the day: the puzzle, sending a solution, and the previous days with their answers.
-// Anyone can read it; the Supabase library is only loaded for members.
-import { paragraphs, reste, limite } from "./enigme.js";
+// Problem of the day: the puzzle, its choices, the ranking of the week and the previous days with their answers.
+// Anyone can read and answer; an account is needed to be ranked, so the Supabase library is only loaded for members.
+import { paragraphs, reste, limite, lettre } from "./enigme.js";
 import { rpcPublic } from "./supabase-config.js";
-import { connecte } from "./memoire.js";
+import { connecte, lireReponse, garderReponse } from "./memoire.js";
 import { whatsappLink } from "./share.js";
 
-const MAX = 10 * 1024 * 1024;
 const $ = (id) => document.getElementById(id);
-const form = $("envoi"), etat = $("envoi-etat"), repondre = $("repondre");
-const dire = (texte, bien = false) => { etat.textContent = texte; etat.classList.toggle("bien", bien); };
+const form = $("qcm"), etat = $("qcm-etat"), bouton = form.querySelector("button");
+const dire = (texte, alerte = false) => { etat.textContent = texte; etat.classList.toggle("alerte", alerte); };
 const el = (balise, texte, classe) => {
   const e = document.createElement(balise);
   if (texte) e.textContent = texte;
@@ -16,23 +15,97 @@ const el = (balise, texte, classe) => {
   return e;
 };
 const jour = (iso) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+const nomme = (p, n) => `${lettre(n)}. ${p.choix[n - 1]}`;
 
 let ouvert = null; // the problem open now
+let app, membre; // { user, profile, isMod }
+let miennes = new Map(); // problem → my choice
 
-/** What became of a closed problem: its answer, then whose solution was kept. */
+/** My answer to a problem: the one the server kept, else the one waiting on this device. */
+const mienne = (p) => miennes.get(p.id) || lireReponse(p.id);
+
+/** What became of a closed problem: its answer, mine, then the explanation. */
 function reponse(p) {
   const bloc = document.createDocumentFragment();
-  const rep = el("div");
+  const rep = el("div"), n = p.choix && mienne(p);
   rep.innerHTML = paragraphs(p.solution || "La réponse arrive bientôt.");
-  bloc.append(el("h3", "La réponse"), rep);
+  bloc.append(el("h3", "La réponse"));
+  if (p.bonne) {
+    const ligne = el("p");
+    ligne.append(el("strong", nomme(p, p.bonne)));
+    if (n) ligne.append(n === p.bonne ? ". C’était votre réponse." : `. Vous aviez répondu ${nomme(p, n)}.`);
+    bloc.append(ligne);
+  }
+  bloc.append(rep);
   if (p.gagnant_nom) {
     const g = el("p", "Meilleure solution : ");
     g.append(el("strong", p.gagnant_nom));
     bloc.append(g);
-  } else if (p.participants) bloc.append(el("p", "L’équipe lit encore les solutions reçues."));
+  }
   return bloc;
 }
 
+/* ---------------------------------------------------------------- the choices */
+function montrerChoix(p) {
+  form.hidden = false;
+  form.querySelector("fieldset").append(...p.choix.map((texte, i) => {
+    const label = el("label"), radio = el("input");
+    Object.assign(radio, { type: "radio", name: "choix", value: i + 1, required: true });
+    label.append(radio, el("b", lettre(i + 1)), el("span", texte));
+    return label;
+  }));
+  dire(`Une seule réponse par personne. La bonne s’affiche ici ${quand(p)}.`);
+}
+
+const quand = (p) => limite(new Date(new Date(p.fin).getTime() + 1000)).replace(",", " à"); // 6:59:59 is 7 o’clock
+
+/** The answer is given: nothing can be changed any more. */
+function repondu(n) {
+  form.elements.choix[n - 1].checked = true;
+  form.querySelector("fieldset").disabled = true;
+  bouton.hidden = true;
+  dire(membre ? `Votre réponse est enregistrée. La bonne s’affiche ici ${quand(ouvert)}.`
+    : `Votre réponse est gardée sur cet appareil. La bonne s’affiche ici ${quand(ouvert)}.`);
+}
+
+/** Without an account the answer stays on this device; signing in sends it. */
+async function proposerCompte() {
+  if (!$("entrer").hidden) return;
+  $("entrer").hidden = false;
+  $("entrer").replaceChildren(el("h2", "Entrez dans le classement"),
+    el("p", "Il faut un compte, il est gratuit. Votre réponse sera envoyée dès que vous êtes connecté.", "doux"), el("div"));
+  const { entrer } = await import("./entrer.js");
+  entrer($("entrer").lastChild).commencer();
+}
+
+async function envoyer(n) {
+  const { data, error } = await app.sb.rpc("repondre_probleme", { p_probleme: ouvert.id, p_choix: n });
+  if (error) throw error;
+  garderReponse(null);
+  miennes.set(ouvert.id, data);
+  repondu(data);
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const n = Number(form.elements.choix.value);
+  bouton.disabled = true;
+  await pret;
+  try {
+    if (membre) await envoyer(n);
+    else {
+      garderReponse(ouvert.id, n);
+      repondu(n);
+      proposerCompte();
+    }
+  } catch (err) {
+    dire(err?.code === "P0002" ? "Ce problème vient de se terminer. Rechargez la page pour voir le nouveau." : app.errorText(err), true);
+  } finally {
+    bouton.disabled = false;
+  }
+});
+
+/* ---------------------------------------------------------------- the page */
 function montrer(p) {
   $("titre").textContent = p.titre;
   $("enonce").innerHTML = paragraphs(p.enonce) + paragraphs(p.question);
@@ -57,7 +130,18 @@ function montrer(p) {
   };
   minuterie();
   setInterval(minuterie, 30000);
-  $("participer").hidden = false;
+  if (p.choix) montrerChoix(p);
+}
+
+/** Yesterday’s result, for those who answered. */
+function montrerHier(p) {
+  const n = p?.bonne && mienne(p);
+  if (!n) return;
+  const lien = el("a", "Lire l’explication");
+  lien.href = "#passes";
+  lien.addEventListener("click", () => { $("passes-liste").querySelector("details").open = true; });
+  $("hier").append(`« ${p.titre} » : `, el("strong", n === p.bonne ? "vous aviez la bonne réponse" : `la bonne réponse était ${nomme(p, p.bonne)}`), ". ", lien);
+  $("hier").hidden = false;
 }
 
 function montrerPasses(liste, combien = 6) {
@@ -74,90 +158,21 @@ function montrerPasses(liste, combien = 6) {
   $("passes-plus").onclick = () => montrerPasses(liste, liste.length);
 }
 
-/* ---------------------------------------------------------------- the member's solution */
-let app, membre; // { user, profile, isMod }
+/* ---------------------------------------------------------------- start */
 const pret = connecte() ? import("./app.js").then(async (m) => {
   app = m;
   const user = await app.currentUser();
   const profile = await app.getProfile(user);
-  if (!profile) return null;
+  if (!profile) return;
   membre = { user, profile, isMod: ["moderator", "admin"].includes(profile.role) };
-  return membre;
-}).catch(() => null) : Promise.resolve(null);
+  const { data } = await app.sb.from("reponses_probleme").select("probleme_id, choix").eq("author_id", user.id)
+    .order("envoye_le", { ascending: false }).limit(40);
+  miennes = new Map((data || []).map((r) => [r.probleme_id, r.choix]));
+}).catch(() => {}) : Promise.resolve();
 
-function dejaEnvoyee(mine) {
-  if (!mine) return;
-  dire(`Votre solution est bien arrivée. Vous pouvez la remplacer jusqu’à ${limite(ouvert.fin)}.`, true);
-  repondre.textContent = "Remplacer ma solution";
-  repondre.classList.add("second");
-}
-
-repondre.addEventListener("click", async () => {
-  repondre.disabled = true;
-  await pret;
-  repondre.disabled = false;
-  $("consigne").parentElement.hidden = true;
-  if (membre) {
-    form.hidden = false;
-    form.elements.file.focus();
-    return;
-  }
-  $("entrer").hidden = false;
-  $("entrer").replaceChildren(el("p", "Il faut un compte pour envoyer une solution. Il est gratuit.", "lead"), el("div"));
-  const { entrer } = await import("./entrer.js");
-  entrer($("entrer").lastChild).commencer();
-});
-
-form.elements.file.addEventListener("change", () => {
-  const files = [...form.elements.file.files];
-  $("choisi").textContent = !files.length ? "Choisir mes photos ou un PDF" : files.length > 1 ? `${files.length} photos choisies` : files[0].name;
-  dire("");
-});
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const { isPdf, isPhoto, photosToPdf, MAX_PHOTOS } = await import("./photos.js");
-  const files = [...form.elements.file.files], pdfs = files.filter(isPdf);
-  if (!files.length) return dire("Choisissez vos photos ou votre PDF.");
-  if (pdfs.length && files.length > 1) return dire("Envoyez un seul PDF, ou bien des photos.");
-  if (!pdfs.length && !files.every(isPhoto)) return dire("Seuls les photos et les PDF sont acceptés.");
-  if (!pdfs.length && files.length > MAX_PHOTOS) return dire(`${MAX_PHOTOS} photos au maximum.`);
-  if (pdfs.length && files[0].size > MAX) return dire("Le fichier dépasse 10 Mo.");
-  if (!form.elements.nom.checked) return dire("Cochez la case pour que votre nom puisse être affiché.");
-  const bouton = form.querySelector("[type=submit]");
-  bouton.disabled = true;
-  $("progres").hidden = false;
-  try {
-    // Photos become one PDF here, so moderators open it like any other solution.
-    const file = pdfs.length ? files[0] : await photosToPdf(files, MAX, (t) => dire(t, true));
-    dire("Envoi du fichier…", true);
-    const { sb } = app, { user, profile } = membre;
-    const { error: upErr } = await sb.storage.from("solutions")
-      .upload(`${user.id}/${ouvert.id}.pdf`, file, { contentType: "application/pdf", upsert: true });
-    if (upErr) throw upErr;
-    const row = { probleme_id: ouvert.id, author_id: user.id, author_name: profile.display_name, envoye_le: new Date().toISOString() };
-    const { data: mine, error } = await sb.from("solutions")
-      .upsert(row, { onConflict: "probleme_id,author_id" }).select("envoye_le").single();
-    if (error) throw error;
-    form.reset();
-    form.hidden = true;
-    $("choisi").textContent = "Choisir mes photos ou un PDF";
-    $("consigne").parentElement.hidden = false;
-    $("consigne").hidden = true;
-    dejaEnvoyee(mine);
-  } catch (err) {
-    // photosToPdf throws sentences written for the reader.
-    dire(/^(La photo|Trop de photos|\d+ photos)/.test(err?.message || "") ? err.message : app.errorText(err));
-  } finally {
-    bouton.disabled = false;
-    $("progres").hidden = true;
-  }
-});
-
-/* ---------------------------------------------------------------- start */
 let tous = null;
 try {
-  tous = await rpcPublic("problemes_publics");
+  tous = await rpcPublic("problemes_du_jour");
 } catch {
   $("titre").textContent = navigator.onLine ? "Le problème ne s’affiche pas" : "Vous êtes hors connexion";
   $("enonce").innerHTML = "<p>Vérifiez votre réseau, puis rechargez la page.</p>";
@@ -165,19 +180,23 @@ try {
 if (tous) {
   ouvert = tous.find((p) => p.ouvert) || null;
   const passes = tous.filter((p) => !p.ouvert), premier = ouvert || passes[0];
-  if (premier) montrer(premier);
-  else {
+  if (ouvert) montrer(ouvert); // at once; the rest needs to know who is reading
+  await pret;
+  if (!ouvert && premier) montrer(premier);
+  if (!premier) {
     $("titre").textContent = "Le premier problème arrive bientôt";
     $("enonce").innerHTML = "<p>Revenez demain matin.</p>";
   }
+  if (ouvert) montrerHier(passes[0]);
   montrerPasses(ouvert ? passes : passes.slice(1));
+  if (ouvert?.choix) {
+    const n = mienne(ouvert);
+    if (membre && n && !miennes.has(ouvert.id)) await envoyer(n).catch((err) => dire(app.errorText(err), true));
+    else if (n) repondu(n);
+    if (n && !membre) proposerCompte();
+  }
+  if (tous.some((p) => p.choix)) import("./probleme-classement.js").then((m) => m.classement(membre && app, membre?.isMod)).catch(() => {});
   import("./alertes.js").catch(() => {});
 }
-if (await pret) {
-  if (ouvert) {
-    const { data } = await app.sb.from("solutions").select("envoye_le")
-      .eq("probleme_id", ouvert.id).eq("author_id", membre.user.id).maybeSingle();
-    dejaEnvoyee(data);
-  }
-  if (membre.isMod) (await import("./probleme-equipe.js")).equipe(app);
-}
+await pret;
+if (membre?.isMod) (await import("./probleme-equipe.js")).equipe(app);

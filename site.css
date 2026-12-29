@@ -299,7 +299,28 @@ select.champ option { background: var(--fond); }
 .enigme { padding: 28px var(--marge) 34px; margin-inline: calc(var(--marge) * -1); border-radius: 0; box-shadow: none; }
 .enigme .titre { font-weight: 800; font-size: 1.75rem; letter-spacing: -.02em; }
 .enigme p { margin-top: 14px; line-height: 1.62; max-width: 62ch; }
-.enigme p:last-child { font-weight: 600; margin-top: 20px; }
+#enonce p:last-child { font-weight: 600; margin-top: 20px; }
+.reponses { margin-top: 18px; border-top: 1px solid #DDE4DC; }
+.reponses label { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid #DDE4DC; }
+.reponses input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.reponses b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8FA196; font-weight: 600; }
+.reponses input:checked ~ b { background: var(--encre); box-shadow: none; color: var(--papier); }
+.reponses input:checked ~ span { font-weight: 600; }
+.reponses input:focus-visible ~ b { outline: 2px solid #A34F00; outline-offset: 3px; }
+.reponses:disabled label { cursor: default; }
+.reponses:disabled input:not(:checked) ~ * { color: var(--encre-douce); }
+#qcm .bouton { margin-top: 24px; }
+#qcm-etat { color: var(--encre-douce); font-size: .9375rem; line-height: 1.5; margin-top: 16px; }
+#qcm-etat.alerte { color: #A34F00; font-weight: 600; }
+#entrer { margin-top: 34px; }
+#entrer h2 + p { margin-top: 8px; }
+#entrer:not([hidden]) ~ #classement { display: none; } /* it already offers to sign in */
+#hier { margin-top: 14px; color: var(--doux); max-width: 44ch; }
+#hier strong { color: var(--texte); font-weight: 600; }
+#classement .choix, #classement-etat { margin-top: 16px; }
+.proposer > div { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; margin-top: 10px; }
+.proposer input[type="radio"] { width: 22px; height: 22px; margin: 0; }
+.proposer .petit { margin-top: 10px; }
 .apres-feuille { margin-top: 40px; }
 
 /* ---------------------------------------------------------------- forms */

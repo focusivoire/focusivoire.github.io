@@ -15,7 +15,7 @@ const PAGES = [
   "scripts/supabase-config.js", "scripts/vendor/supabase.js", "scripts/app.js", "scripts/adresses.js", "scripts/memoire.js", "scripts/offline.js", "scripts/pwa.js",
   "scripts/sujets.js", "scripts/series.js", "scripts/search.js", "scripts/catalog.js", "scripts/dates.js", "scripts/rangs.js", "scripts/share.js", "scripts/photos.js",
   "scripts/accueil.js", "scripts/lire.js", "scripts/pages.js", "scripts/discussions.js", "scripts/entrer.js", "scripts/connexion.js", "scripts/compte.js", "scripts/alertes.js",
-  "scripts/probleme.js", "scripts/probleme-equipe.js", "scripts/enigme.js", "scripts/deposer.js", "scripts/demandes.js", "scripts/classer.js",
+  "scripts/probleme.js", "scripts/probleme-equipe.js", "scripts/probleme-classement.js", "scripts/enigme.js", "scripts/deposer.js", "scripts/demandes.js", "scripts/classer.js",
   "scripts/classement.js", "scripts/hors-ligne.js", "scripts/moderation.js", "scripts/statistiques.js", "scripts/codes-cv.js",
   "scripts/livre.js", "scripts/concours-blanc.js", "scripts/concours-copie.js", "scripts/copies.js", "scripts/cv.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
 ];

@@ -7,7 +7,7 @@
 <link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <title>Problème du jour – FocusIvoire</title>
-<meta name="description" content="Chaque jour à 7 h, un problème de logique à résoudre. Envoyez votre solution en photo ou en PDF : la mieux expliquée est affichée avec le nom de son auteur.">
+<meta name="description" content="Chaque jour à 7 h, un problème de logique. Choisissez votre réponse, la bonne s’affiche le lendemain. Un classement chaque semaine.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04261A">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="FocusIvoire">
 <meta property="og:locale" content="fr_CI">
 <meta property="og:title" content="Problème du jour – FocusIvoire">
-<meta property="og:description" content="Chaque jour à 7 h, un problème de logique à résoudre. Envoyez votre solution en photo ou en PDF : la mieux expliquée est affichée avec le nom de son auteur.">
+<meta property="og:description" content="Chaque jour à 7 h, un problème de logique. Choisissez votre réponse, la bonne s’affiche le lendemain. Un classement chaque semaine.">
 <meta property="og:url" content="https://focusivoire.com/probleme.html">
 <meta property="og:image" content="https://focusivoire.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -49,25 +49,24 @@
 <div>
 <h1>Le problème du jour</h1>
 <p class="lead" id="intro">Un nouveau problème chaque matin à 7 h.</p>
-<div id="participer" hidden>
-<div class="agir">
-<button class="bouton" type="button" id="repondre">Envoyer ma solution</button>
-<p class="petit" id="consigne">Rédigez sur une feuille, puis prenez-la en photo. La solution juste la mieux expliquée est affichée ici, avec le nom de son auteur.</p>
-</div>
-<div class="etroit" id="entrer" hidden></div>
-<form class="formulaire" id="envoi" hidden>
-<label class="fichier"><input class="cache" type="file" name="file" accept="image/*,application/pdf,.pdf" multiple><strong id="choisi">Choisir mes photos ou un PDF</strong><span class="petit doux">10 Mo au maximum</span></label>
-<label class="case"><input type="checkbox" name="nom"><span>J’accepte que mon nom soit affiché si ma solution est choisie.</span></label>
-<button class="bouton" type="submit">Envoyer</button>
-<progress id="progres" hidden></progress>
-</form>
-<p class="etat" id="envoi-etat" role="status"></p>
-</div>
+<p class="petit" id="hier" hidden></p>
 </div>
 <div>
-<article class="feuille enigme" id="enigme"><h2 class="titre" id="titre">Un instant…</h2><div id="enonce"><p>Le problème arrive.</p></div></article>
+<article class="feuille enigme" id="enigme"><h2 class="titre" id="titre">Un instant…</h2><div id="enonce"><p>Le problème arrive.</p></div>
+<form id="qcm" hidden><fieldset class="reponses"><legend class="cache">Votre réponse</legend></fieldset>
+<button class="bouton" type="submit">Valider ma réponse</button>
+<p id="qcm-etat" role="status"></p></form></article>
+<div class="etroit" id="entrer" hidden></div>
 <noscript><p>Pour lire le problème, activez JavaScript dans les réglages de votre navigateur.</p></noscript>
 <p class="petit apres-feuille" id="partage" hidden><a id="partager" href="https://wa.me/" target="_blank" rel="noopener">Partager ce problème sur WhatsApp</a></p>
+<section class="bloc apres-feuille" id="classement" hidden><h2>Le classement de la semaine</h2>
+<fieldset class="choix" hidden><legend class="cache">Semaine</legend>
+<input type="radio" name="semaine" id="s-courante" value="0" checked><label for="s-courante">Cette semaine</label>
+<input type="radio" name="semaine" id="s-derniere" value="7"><label for="s-derniere">La semaine dernière</label>
+</fieldset>
+<p class="etat bien" id="classement-etat" role="status"></p>
+<ol class="liste rangs" id="rangs"></ol>
+<p class="petit doux sous">Un point par bonne réponse, du lundi au dimanche. À égalité, le plus rapide passe devant. Seuls les membres connectés voient les noms.</p></section>
 <div id="alertes" hidden></div>
 <section class="bloc apres-feuille" id="passes" hidden><h2>Les problèmes d’avant</h2><div class="liens" id="passes-liste"></div>
 <button class="bouton second" type="button" id="passes-plus" hidden>Voir les plus anciens</button></section>

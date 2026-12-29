@@ -29,3 +29,6 @@ export function limite(fin, now = new Date()) {
   if (n === 1) return `demain, ${heure}`;
   return `${f.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}, ${heure}`;
 }
+
+/** The letter of a choice: 1 → A, 2 → B… */
+export const lettre = (n) => "ABCDEF"[n - 1];
