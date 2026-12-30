@@ -358,7 +358,7 @@ test("problem of the week: send a PDF solution while open, moderators pick the w
   assert.strictEqual(after.participants, 1);
 });
 
-test("problem of the day with choices: one final answer, hidden until the end, ranking of the week", async () => {
+test("problem of the day with choices: one final answer, its result at once, more points for the first to find", async () => {
   const anon = createClient(URL, ANON, { auth: { persistSession: false } });
   const hour = 3600e3, iso = (t) => new Date(t).toISOString();
   const [kofi, aya, mod, stranger] = [await member("Kofi Choix"), await member("Aya Choix"),
@@ -384,41 +384,53 @@ test("problem of the day with choices: one final answer, hidden until the end, r
   assert.ok((await anon.from("problemes").select("bonne")).error);
   assert.deepStrictEqual((await kofi.sb.from("problemes").select("bonne")).data ?? [], [], "members can't read it either");
 
-  // One answer, the first one.
+  const resultat = async (who, pb = id) => (await who.sb.rpc("resultat_probleme", { p_probleme: pb })).data;
+  assert.deepStrictEqual(await resultat(kofi), [], "nothing before answering");
+  assert.ok((await anon.rpc("resultat_probleme", { p_probleme: id })).error);
+  assert.ok((await kofi.sb.rpc("points_problemes", { p_de: iso(0), p_a: iso(Date.now()) })).error, "internal");
+
+  // One answer, the first one. A moderator answers first and takes nobody's place.
   const rep = (who, choix, pb = id) => who.sb.rpc("repondre_probleme", { p_probleme: pb, p_choix: choix });
+  assert.strictEqual((await rep(mod, 3)).data, 3);
   assert.ok((await anon.rpc("repondre_probleme", { p_probleme: id, p_choix: 3 })).error);
   assert.match((await rep(stranger, 3)).error?.message || "", /compte/);
   assert.ok((await rep(kofi, 4)).error, "no such choice");
   assert.strictEqual((await rep(kofi, 3)).data, 3);
   assert.strictEqual((await rep(kofi, 1)).data, 3, "the first answer stays");
   assert.strictEqual((await rep(aya, 3)).data, 3);
-  assert.strictEqual((await rep(mod, 3)).data, 3);
   assert.ok((await kofi.sb.from("reponses_probleme").insert({ probleme_id: id, author_id: kofi.uid, choix: 3 })).error, "no direct writes");
   assert.strictEqual((await kofi.sb.from("reponses_probleme").select("choix")).data.length, 1, "only my own");
   assert.strictEqual((await mod.sb.from("problemes").select("reponses_probleme(count)").eq("id", id).single()).data.reponses_probleme[0].count, 3);
   assert.ok((await kofi.sb.from("solutions").insert({ probleme_id: id, author_id: kofi.uid, author_name: "Kofi Choix" })).error, "no PDF for these");
 
-  // The ranking says nothing before the end, then ranks by points and by time.
-  const rang = async (who, p_jour = null) => (await who.sb.rpc("classement_problemes", { p_jour })).data;
-  assert.ok(!(await rang(kofi)).some((r) => r.moi), "today's answer is not given away");
+  // The result at once: 10 points for the first to find, 9 for the second.
+  assert.deepStrictEqual(await resultat(kofi), [{ choix: 3, bonne: 3, solution: "À Yao.", place: 1, points: 10 }]);
+  assert.deepStrictEqual((await resultat(aya)).map((x) => [x.place, x.points]), [[2, 9]]);
+  assert.deepStrictEqual([(await vu()).bonne, (await vu(aya.sb)).solution], [null, null], "still hidden from those who have not answered");
+  const rang = async (who, p_jour = null) => (await who.sb.rpc("classement_semaine", { p_jour })).data;
+  const court = (rows) => rows.map((x) => [x.rang, x.nom, x.points, x.moi]);
+  assert.deepStrictEqual(court(await rang(kofi)).find((x) => x[3]).slice(1), ["Kofi Choix", 10, true]);
+  assert.deepStrictEqual(court(await rang(mod)).find((x) => x[3]), [null, "Modo Choix", 10, true], "moderators see their line, without a rank");
+  assert.ok(!(await rang(kofi)).some((x) => x.nom === "Modo Choix"));
   const clore = (pb, debut) => admin.from("problemes").update({ debut: iso(debut), fin: iso(debut + hour) }).eq("id", pb);
   const passe = Date.UTC(2020, 1, 3, 7); // a closed week: Monday 3 February 2020
   const deux = (await make({})).id;
   await rep(kofi, 1, deux);
   await rep(aya, 3, deux);
+  assert.deepStrictEqual((await resultat(kofi, deux)).map((x) => [x.choix, x.bonne, x.place, x.points]), [[1, 3, null, 0]], "wrong: no point");
+  assert.deepStrictEqual((await resultat(aya, deux)).map((x) => [x.place, x.points]), [[1, 10]], "a wrong answer takes no place");
   await clore(id, passe);
   await clore(deux, passe + 6 * 24 * hour); // the Sunday
   await admin.from("reponses_probleme").update({ envoye_le: iso(passe + 60e3) }).eq("probleme_id", id).eq("author_id", kofi.uid);
-  const r = await rang(kofi, "2020-02-09");
-  assert.deepStrictEqual(r.map((x) => [x.rang, x.nom, x.justes, x.moi, x.problemes]),
-    [[1, "Aya Choix", 2, false, 2], [2, "Kofi Choix", 1, true, 2]], "moderators are not ranked");
+  assert.deepStrictEqual(court(await rang(kofi, "2020-02-09")), [[1, "Aya Choix", 19, false], [2, "Kofi Choix", 10, true]]);
   assert.deepStrictEqual(await rang(kofi, "2020-02-10"), [], "the next week starts on Monday");
-  assert.deepStrictEqual(await rang(stranger, "2020-02-09"), []);
-  assert.ok((await anon.rpc("classement_problemes", { p_jour: "2020-02-09" })).error, "members only");
+  const public_ = (await anon.rpc("classement_semaine", { p_jour: "2020-02-09" })).data;
+  assert.deepStrictEqual(court(public_), [[1, "Aya C.", 19, false], [2, "Kofi C.", 10, false]], "visitors never see a whole name");
+  assert.deepStrictEqual(court(await rang(stranger, "2020-02-09")), court(public_), "no profile: same as a visitor");
 
-  // Equal: the faster one first.
+  // Kofi first both times: 20 points against 18.
   await admin.from("reponses_probleme").update({ choix: 3, envoye_le: iso(passe + 6 * 24 * hour + 60e3) }).eq("probleme_id", deux).eq("author_id", kofi.uid);
-  assert.deepStrictEqual((await rang(aya, "2020-02-03")).map((x) => [x.rang, x.nom]), [[1, "Kofi Choix"], [2, "Aya Choix"]]);
+  assert.deepStrictEqual((await rang(aya, "2020-02-03")).map((x) => [x.rang, x.nom, x.points]), [[1, "Kofi Choix", 20], [2, "Aya Choix", 18]]);
   assert.ok((await rep(kofi, 3, (await make({ debut: iso(passe), fin: iso(passe + hour) })).id)).error, "closed");
 });
 

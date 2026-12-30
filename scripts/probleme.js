@@ -1,9 +1,11 @@
 // Problem of the day: the puzzle, its choices, the ranking of the week and the previous days with their answers.
-// Anyone can read and answer; an account is needed to be ranked, so the Supabase library is only loaded for members.
-import { paragraphs, reste, limite, lettre } from "./enigme.js";
+// Anyone can read and answer; an account is needed to be ranked; the Supabase library is only loaded for members.
+import { paragraphs, reste, lettre } from "./enigme.js";
+import { plural } from "./rangs.js";
 import { rpcPublic } from "./supabase-config.js";
 import { connecte, lireReponse, garderReponse } from "./memoire.js";
 import { whatsappLink } from "./share.js";
+import { classement, monter } from "./probleme-classement.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("qcm"), etat = $("qcm-etat"), bouton = form.querySelector("button");
@@ -54,18 +56,34 @@ function montrerChoix(p) {
     label.append(radio, el("b", lettre(i + 1)), el("span", texte));
     return label;
   }));
-  dire(`Une seule réponse par personne. La bonne s’affiche ici ${quand(p)}.`);
+  dire("Une seule réponse par personne. Les premiers à trouver gagnent plus de points.");
 }
-
-const quand = (p) => limite(new Date(new Date(p.fin).getTime() + 1000)).replace(",", " à"); // 6:59:59 is 7 o’clock
 
 /** The answer is given: nothing can be changed any more. */
 function repondu(n) {
   form.elements.choix[n - 1].checked = true;
   form.querySelector("fieldset").disabled = true;
   bouton.hidden = true;
-  dire(membre ? `Votre réponse est enregistrée. La bonne s’affiche ici ${quand(ouvert)}.`
-    : `Votre réponse est gardée sur cet appareil. La bonne s’affiche ici ${quand(ouvert)}.`);
+  dire(membre ? "Votre réponse est enregistrée." : "Votre réponse n’est pas encore comptée. Elle part dès que vous êtes connecté.");
+}
+
+const e = (n) => (n === 1 ? "1re" : `${n}e`);
+
+/** Members who have answered see at once whether it was right, what it was worth and why. */
+async function montrerResultat() {
+  const { data, error } = await app.sb.rpc("resultat_probleme", { p_probleme: ouvert.id });
+  const r = data?.[0];
+  if (error || !r) return ""; // the answer is saved all the same
+  form.elements.choix[r.bonne - 1].closest("label").classList.add("juste");
+  const details = el("details", "", "explication");
+  details.append(el("summary", "Lire l’explication"), reponse({ ...ouvert, bonne: r.bonne, solution: r.solution }));
+  form.after(details);
+  const texte = r.choix !== r.bonne ? `Ce n’est pas ça. La bonne réponse était ${nomme(ouvert, r.bonne)}.`
+    : membre.isMod ? "Bonne réponse. L’équipe n’est pas classée."
+    : `Bonne réponse ! Vous êtes la ${e(r.place)} personne à trouver : ${plural(r.points, "point")}.`;
+  dire(texte);
+  etat.classList.add("resultat");
+  return texte;
 }
 
 /** Without an account the answer stays on this device; signing in sends it. */
@@ -73,7 +91,7 @@ async function proposerCompte() {
   if (!$("entrer").hidden) return;
   $("entrer").hidden = false;
   $("entrer").replaceChildren(el("h2", "Entrez dans le classement"),
-    el("p", "Il faut un compte, il est gratuit. Votre réponse sera envoyée dès que vous êtes connecté.", "doux"), el("div"));
+    el("p", "Il faut un compte, il est gratuit. Vous saurez aussitôt si votre réponse est juste.", "doux"), el("div"));
   const { entrer } = await import("./entrer.js");
   entrer($("entrer").lastChild).commencer();
 }
@@ -84,10 +102,14 @@ async function envoyer(n) {
   garderReponse(null);
   miennes.set(ouvert.id, data);
   repondu(data);
+  const texte = await montrerResultat().catch(() => "");
+  const place = await monter().catch(() => null);
+  if (texte && place?.rang) dire(`${texte} ${place.avant > place.rang ? `Vous passez de la ${e(place.avant)} à la ${e(place.rang)} place.`
+    : `Vous êtes à la ${e(place.rang)} place cette semaine.`}`);
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
   const n = Number(form.elements.choix.value);
   bouton.disabled = true;
   await pret;
@@ -133,7 +155,7 @@ function montrer(p) {
   if (p.choix) montrerChoix(p);
 }
 
-/** Yesterday’s result, for those who answered. */
+/** Yesterday’s result, for visitors who answered: members saw theirs at once. */
 function montrerHier(p) {
   const n = p?.bonne && mienne(p);
   if (!n) return;
@@ -187,15 +209,18 @@ if (tous) {
     $("titre").textContent = "Le premier problème arrive bientôt";
     $("enonce").innerHTML = "<p>Revenez demain matin.</p>";
   }
-  if (ouvert) montrerHier(passes[0]);
+  const rangs = classement(app, membre);
+  if (ouvert && !membre) montrerHier(passes[0]);
   montrerPasses(ouvert ? passes : passes.slice(1));
   if (ouvert?.choix) {
     const n = mienne(ouvert);
-    if (membre && n && !miennes.has(ouvert.id)) await envoyer(n).catch((err) => dire(app.errorText(err), true));
-    else if (n) repondu(n);
+    if (membre && n && !miennes.has(ouvert.id)) await rangs.then(() => envoyer(n)).catch((err) => dire(app.errorText(err), true));
+    else if (n) {
+      repondu(n);
+      if (membre) montrerResultat().catch(() => {});
+    }
     if (n && !membre) proposerCompte();
   }
-  if (tous.some((p) => p.choix)) import("./probleme-classement.js").then((m) => m.classement(membre && app, membre?.isMod)).catch(() => {});
   import("./alertes.js").catch(() => {});
 }
 await pret;

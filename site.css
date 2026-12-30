@@ -300,24 +300,38 @@ select.champ option { background: var(--fond); }
 .enigme .titre { font-weight: 800; font-size: 1.75rem; letter-spacing: -.02em; }
 .enigme p { margin-top: 14px; line-height: 1.62; max-width: 62ch; }
 #enonce p:last-child { font-weight: 600; margin-top: 20px; }
-.reponses { margin-top: 18px; border-top: 1px solid #DDE4DC; }
-.reponses label { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid #DDE4DC; }
-.reponses input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.reponses b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8FA196; font-weight: 600; }
-.reponses input:checked ~ b { background: var(--encre); box-shadow: none; color: var(--papier); }
-.reponses input:checked ~ span { font-weight: 600; }
-.reponses input:focus-visible ~ b { outline: 2px solid #A34F00; outline-offset: 3px; }
-.reponses:disabled label { cursor: default; }
-.reponses:disabled input:not(:checked) ~ * { color: var(--encre-douce); }
+.enigme .reponses { margin-top: 18px; border-top: 1px solid #DDE4DC; }
+.enigme .reponses label { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid #DDE4DC; }
+.enigme .reponses input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.enigme .reponses b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8FA196; font-weight: 600; }
+.enigme .reponses input:checked ~ b { background: var(--encre); box-shadow: none; color: var(--papier); }
+.enigme .reponses input:checked ~ span { font-weight: 600; }
+.enigme .reponses input:focus-visible ~ b { outline: 2px solid #A34F00; outline-offset: 3px; }
+.enigme .reponses:disabled label { cursor: default; }
+.enigme .reponses .juste input ~ b { background: #00704A; box-shadow: none; color: #FFF; }
+.enigme .reponses:disabled .juste input ~ span { color: #00603F; font-weight: 600; }
+.enigme .reponses:disabled input:not(:checked) ~ * { color: var(--encre-douce); }
 #qcm .bouton { margin-top: 24px; }
 #qcm-etat { color: var(--encre-douce); font-size: .9375rem; line-height: 1.5; margin-top: 16px; }
 #qcm-etat.alerte { color: #A34F00; font-weight: 600; }
 #entrer { margin-top: 34px; }
 #entrer h2 + p { margin-top: 8px; }
-#entrer:not([hidden]) ~ #classement { display: none; } /* it already offers to sign in */
 #hier { margin-top: 14px; color: var(--doux); max-width: 44ch; }
 #hier strong { color: var(--texte); font-weight: 600; }
+#classement { margin-top: 40px; }
 #classement .choix, #classement-etat { margin-top: 16px; }
+#classement-etat { color: var(--doux); }
+#classement-etat:empty { display: none; }
+#rangs:empty { display: none; }
+div:has(> #entrer:not([hidden])) ~ #classement .invite { display: none; } /* the sign-in block above already says it */
+#rangs > li { background: var(--fond); }
+#rangs > .moi { position: relative; z-index: 1; }
+#rangs strong { line-height: 1.35; }
+.suite { margin-top: 34px; }
+#qcm-etat.resultat { color: var(--encre); font-size: 1rem; font-weight: 600; }
+.explication { margin-top: 10px; }
+.explication summary { padding: 11px 0; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.explication h3 { margin-top: 10px; }
 .proposer > div { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; margin-top: 10px; }
 .proposer input[type="radio"] { width: 22px; height: 22px; margin: 0; }
 .proposer .petit { margin-top: 10px; }
@@ -515,6 +529,12 @@ progress::-moz-progress-bar { background: var(--vert); }
   .page > div:first-child { position: sticky; top: 40px; }
   .page > div + div { margin-top: 0; }
   .page h1 { font-size: 3rem; }
+  /* The problem of the day: its ranking stays in view on the left. */
+  .avec-rangs { grid-template-rows: auto 1fr auto; }
+  .avec-rangs > div:first-child { position: static; }
+  .avec-rangs > div:nth-child(2) { grid-column: 2; grid-row: 1 / 3; }
+  .avec-rangs > #classement { grid-column: 1; grid-row: 2 / 4; margin-top: 38px; }
+  .avec-rangs > .suite { grid-column: 2; grid-row: 3; margin-top: 34px; }
   .agir .bouton { justify-self: start; }
 
   .lire { grid-template-rows: auto 1fr; }

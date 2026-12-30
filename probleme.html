@@ -45,7 +45,7 @@
 </header>
 
 <main id="contenu" tabindex="-1">
-<div class="vue page">
+<div class="vue page avec-rangs">
 <div>
 <h1>Le problème du jour</h1>
 <p class="lead" id="intro">Un nouveau problème chaque matin à 7 h.</p>
@@ -58,15 +58,17 @@
 <p id="qcm-etat" role="status"></p></form></article>
 <div class="etroit" id="entrer" hidden></div>
 <noscript><p>Pour lire le problème, activez JavaScript dans les réglages de votre navigateur.</p></noscript>
-<p class="petit apres-feuille" id="partage" hidden><a id="partager" href="https://wa.me/" target="_blank" rel="noopener">Partager ce problème sur WhatsApp</a></p>
-<section class="bloc apres-feuille" id="classement" hidden><h2>Le classement de la semaine</h2>
+</div>
+<section id="classement"><h2>Le classement de la semaine</h2>
 <fieldset class="choix" hidden><legend class="cache">Semaine</legend>
 <input type="radio" name="semaine" id="s-courante" value="0" checked><label for="s-courante">Cette semaine</label>
 <input type="radio" name="semaine" id="s-derniere" value="7"><label for="s-derniere">La semaine dernière</label>
 </fieldset>
-<p class="etat bien" id="classement-etat" role="status"></p>
+<p id="classement-etat" role="status">Un instant…</p>
 <ol class="liste rangs" id="rangs"></ol>
-<p class="petit doux sous">Un point par bonne réponse, du lundi au dimanche. À égalité, le plus rapide passe devant. Seuls les membres connectés voient les noms.</p></section>
+<p class="petit doux sous">La première personne à trouver gagne 10 points, la deuxième 9, et ainsi de suite jusqu’à 1 point. Une mauvaise réponse donne 0.</p></section>
+<div class="suite">
+<p class="petit" id="partage" hidden><a id="partager" href="https://wa.me/" target="_blank" rel="noopener">Partager ce problème sur WhatsApp</a></p>
 <div id="alertes" hidden></div>
 <section class="bloc apres-feuille" id="passes" hidden><h2>Les problèmes d’avant</h2><div class="liens" id="passes-liste"></div>
 <button class="bouton second" type="button" id="passes-plus" hidden>Voir les plus anciens</button></section>
