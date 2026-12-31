@@ -2,11 +2,14 @@
 // at download time, to public.utiliser_code_cv(). No supabase.js here: this page must stay light.
 import { MoteurCV as M } from "./cv-moteur.js";
 import { EXEMPLE_CV } from "./cv-exemple.js";
+import { surIphone, partager, telecharger } from "./enregistrer.js";
 import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
 
 (function () {
   var WHATSAPP = "2250574828808", NUMERO = "0574828808";
   var LOCAL = ["localhost", "127.0.0.1"].indexOf(location.hostname) >= 0;
+
+  var IPHONE = surIphone(navigator);
 
   var CLE = "cv-brouillon";
   var $ = function (id) { return document.getElementById(id); };
@@ -78,6 +81,9 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
     var nom = M.net(d.prenoms + " " + d.nom);
     var t = "Bonjour, voici la capture de mon paiement Wave de 1 000 F CFA pour le CV ENSEA." + (nom ? " Je m’appelle " + nom + "." : "");
     $("demander").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+    // Sur iPhone, le CV payé attend qu'on l'enregistre. Il change ? Il faut un autre code, comme ailleurs.
+    var pret = IPHONE && paye !== null && JSON.stringify(d) === paye;
+    $("pret").hidden = !pret; $("achat").hidden = pret;
     return { donnees: d, page: page, commence: a, nom: nom };
   }
   function change() {
@@ -133,18 +139,43 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
     });
   }
   function dire(texte, bien) { $("message").textContent = texte; $("message").className = "message" + (bien ? " bien" : ""); }
-  function enregistrer(page, nom) {
-    var titre = "CV " + nom, base = nom.replace(/[œŒ]/g, "oe");
+  function fichierDe(page, nom) {
+    var base = nom.replace(/[œŒ]/g, "oe");
     if (base.normalize) base = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     var fichier = "CV-" + base.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
-    var url = URL.createObjectURL(new Blob([M.pdf(page, titre, polices)], { type: "application/pdf" }));
-    var a = document.createElement("a");
-    a.href = url; a.download = fichier; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-    return fichier;
+    return { nom: fichier, blob: new Blob([M.pdf(page, "CV " + nom, polices)], { type: "application/pdf" }) };
+  }
+  function enregistrer(page, nom) {
+    var f = fichierDe(page, nom);
+    telecharger(f.blob, f.nom);
+    return f.nom;
   }
   // Le CV déjà payé sur cette page : si le fichier n'est pas arrivé, le même se télécharge encore sans nouveau code.
-  var paye = null;
+  // Sur iPhone, l'affichage du PDF peut remplacer la page : l'onglet s'en souvient quand on revient en arrière.
+  var paye = null, PAYE = "cv-paye";
+  function retenir(contenu) {
+    paye = contenu;
+    if (IPHONE) try { sessionStorage.setItem(PAYE, contenu); } catch (e) {}
+  }
+  function direPret(texte, bien) { $("message-pret").textContent = texte; $("message-pret").className = "message" + (bien ? " bien" : ""); }
+  $("enregistrer").onclick = function () {
+    var e = apercu(), b = $("enregistrer");
+    // Déjà chargées, sauf après un retour en arrière. Le menu Partager doit s'ouvrir dans l'élan de l'appui.
+    if (!polices) return chargerPolices(function (ok) { direPret(ok ? "Appuyez encore une fois sur le bouton." : "Connexion trop faible. Réessayez."); });
+    var f = fichierDe(e.page, e.nom), envoi;
+    try { envoi = partager(navigator, new File([f.blob], f.nom, { type: "application/pdf" })); }
+    catch (err) { envoi = Promise.resolve("impossible"); }
+    b.disabled = true; direPret("");
+    envoi.then(function (r) {
+      b.disabled = false;
+      if (r === "partage") direPret("Ouvrez l’app Fichiers et vérifiez que " + f.nom + " y est. Sinon, appuyez encore sur le bouton.", true);
+      else if (r === "annule") direPret("Votre CV n’est pas encore enregistré. Appuyez encore sur le bouton.");
+      else {
+        direPret("Si votre CV s’affiche, appuyez sur Partager (le carré avec une flèche vers le haut), puis sur «\u00a0Enregistrer dans Fichiers\u00a0».");
+        telecharger(f.blob, f.nom, true);
+      }
+    });
+  };
   $("deblocage").onsubmit = function (ev) {
     ev.preventDefault();
     var e = apercu(), b = $("telecharger");
@@ -161,9 +192,11 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
       utiliserCode($("code").value, e.nom, function (refus) {
         b.disabled = false;
         if (refus) return dire(refus);
-        paye = contenu;
-        dire("Téléchargé : " + enregistrer(e.page, e.nom), true);
+        retenir(contenu);
         $("apres").hidden = false;
+        if (!IPHONE) return dire("Téléchargé : " + enregistrer(e.page, e.nom), true);
+        remplir(e.donnees); change(); // le CV payé, même si un champ a bougé pendant la vérification
+        dire(""); apercu(); $("enregistrer").focus();
       });
     });
   };
@@ -175,7 +208,8 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
   });
   $("effacer").onclick = function () {
     if (!window.confirm("Effacer tout ce que vous avez écrit ?")) return;
-    try { localStorage.removeItem(CLE); } catch (e) {}
+    try { localStorage.removeItem(CLE); sessionStorage.removeItem(PAYE); } catch (e) {}
+    direPret("");
     remplir({}); $("code").value = ""; dire(""); $("apres").hidden = true; apercu(); window.scrollTo(0, 0);
   };
   $("copier-numero").onclick = function () {
@@ -206,7 +240,9 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./supabase-config.js";
   form.addEventListener("input", change);
   form.addEventListener("change", change);
   form.onsubmit = function (ev) { ev.preventDefault(); };
+  if (IPHONE) try { paye = sessionStorage.getItem(PAYE); } catch (e) {}
   apercu();
+  if (!$("pret").hidden) { $("apres").hidden = false; chargerPolices(function () {}); }
   // L'aperçu est redessiné quand les polices du site sont arrivées.
   if (document.fonts && document.fonts.load) {
     Promise.all(["400 16px Inter", "600 16px Inter", '700 16px "Bricolage Grotesque"'].map(function (f) { return document.fonts.load(f); })).then(apercu, function () {});

@@ -22,7 +22,9 @@
 .cadre canvas { display: block; width: 100%; height: auto; }
 #legende { margin-top: 10px; }
 .alerte { color: var(--lien); }
-#achat { margin-top: 34px; }
+#achat, #pret { margin-top: 34px; }
+#pret p:not(.message) { margin-top: 8px; }
+#pret .bouton { width: 100%; margin-top: 18px; }
 #prix { margin-top: 8px; font-weight: 600; }
 .etapes { margin: 14px 0 22px; padding-left: 1.3em; list-style: decimal; color: var(--doux); }
 .etapes li + li { margin-top: 10px; }

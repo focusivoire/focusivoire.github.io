@@ -17,7 +17,7 @@ const PAGES = [
   "scripts/accueil.js", "scripts/lire.js", "scripts/pages.js", "scripts/discussions.js", "scripts/entrer.js", "scripts/connexion.js", "scripts/compte.js", "scripts/alertes.js",
   "scripts/probleme.js", "scripts/probleme-equipe.js", "scripts/probleme-classement.js", "scripts/enigme.js", "scripts/deposer.js", "scripts/demandes.js", "scripts/classer.js",
   "scripts/classement.js", "scripts/hors-ligne.js", "scripts/moderation.js", "scripts/statistiques.js", "scripts/codes-cv.js",
-  "scripts/livre.js", "scripts/concours-blanc.js", "scripts/concours-copie.js", "scripts/copies.js", "scripts/cv.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
+  "scripts/livre.js", "scripts/concours-blanc.js", "scripts/concours-copie.js", "scripts/copies.js", "scripts/cv.js", "scripts/enregistrer.js", "scripts/cv-moteur.js", "scripts/cv-exemple.js",
 ];
 // The PDF reader is needed to show a saved subject offline.
 const READER = [
