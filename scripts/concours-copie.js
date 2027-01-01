@@ -114,7 +114,7 @@ export function copies(c, { maintenant, avant, change }) {
       const r = await rpcPublic("resultats_concours", { p_copie: copie.id || null });
       if (!r.publie) return;
       $("bilan").textContent = r.liste.length
-        ? `${r.corriges} copies corrigées, dont ${r.liste.length} à 10 ou plus.`.replace(/^1 copies corrigées/, "1 copie corrigée")
+        ? `${r.corriges} copies corrigées, ${r.liste.length} admis au concours blanc, avec 10 sur 20 ou plus.`.replace(/^1 copies corrigées/, "1 copie corrigée")
         : `${r.corriges} copies corrigées.`;
       if (r.moi) {
         $("ma-note").hidden = false;
