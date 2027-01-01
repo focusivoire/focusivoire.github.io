@@ -15,6 +15,8 @@ let c, envoi, decalage = 0, cle = "", horloge = 0, essai = {}; // essai: { debut
 const maintenant = () => Date.now() + decalage;          // the server's time, whatever the clock of the phone says
 const ouvert = () => maintenant() >= Date.parse(c.ouvre_le);
 const corrige = () => Boolean(c.corrige_le) && maintenant() >= Date.parse(c.corrige_le); // no date: not announced yet
+// Over once the copies are in, or the answers out: nobody starts any more, the paper and its answers stay to be read.
+const termine = () => corrige() || (Boolean(c.envoi_fin) && maintenant() > Date.parse(c.envoi_fin));
 const garder = (v) => { essai = v; try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* private browsing: kept with the page */ } };
 /** "aujourd’hui à 18 h", "jeudi 31 décembre à 9 h" */
 const moment = (iso, depuis = maintenant()) => limite(iso, new Date(depuis)).replace(", ", " à ");
@@ -159,15 +161,28 @@ $("onglets").addEventListener("click", (e) => {
   montrer(a.hash.slice(1));
 });
 
-/* ---------------------------------------------------------------- the three moments: before, open, answers out */
+/* ---------------------------------------------------------------- the three moments: before, open, over */
+function fini() {
+  const jour = new Date(c.ouvre_le).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  $("quand").textContent = `L’épreuve du ${jour} est terminée. ${corrige() ? "Voici le sujet et le corrigé, avec les points de chaque question." : `Voici le sujet. ${c.corrige_le ? `Le corrigé arrive ${moment(c.corrige_le)}.` : "Le corrigé sera publié plus tard."}`} ${c.resultats_le ? "" : annonce(c, maintenant())}`.trim();
+  $("partager").href = whatsappLink(corrige()
+    ? "Le corrigé du concours blanc ENSEA est en ligne sur FocusIvoire, avec les points de chaque question."
+    : "Le sujet du concours blanc ENSEA est en ligne sur FocusIvoire.", "concours-blanc.html");
+  $("commencer").hidden = $("avant").hidden = $("chrono").hidden = true;
+  $("epreuve").hidden = false;
+  $("onglets").hidden = !corrige();
+  envoi.montrer(); // those who sent a copy still see its number
+  return montrer(corrige() && location.hash !== "#sujet" ? "corrige" : "sujet");
+}
+
 function accueil() {
+  if (termine()) return fini();
   const heures = `une épreuve de maths comme à la présélection, à faire en ${duree(total())}`;
   const quand = $("quand"), jour = moment(c.ouvre_le, 0);
   $("partager").href = whatsappLink(ouvert()
     ? "Le concours blanc ENSEA est ouvert sur FocusIvoire. Une épreuve de maths comme à la présélection, en 3 heures. Tu composes ?"
     : `Concours blanc ENSEA ${moment(c.ouvre_le, 0)}, sur FocusIvoire. Une épreuve de maths comme à la présélection, en 3 heures. Tu composes ?`, "concours-blanc.html");
-  if (corrige()) $("regle-corrige").textContent = "Le corrigé est en ligne, avec les points de chaque question. Lisez-le seulement après avoir composé.";
-  else if (c.corrige_le) $("regle-corrige").firstChild.textContent = `Le corrigé arrive ${moment(c.corrige_le)}, avec les points de chaque question. Vous notez vous-même votre copie sur 20.`;
+  if (c.corrige_le) $("regle-corrige").firstChild.textContent = `Le corrigé arrive ${moment(c.corrige_le)}, avec les points de chaque question. Vous notez vous-même votre copie sur 20.`;
 
   if (ouvert()) {
     quand.textContent = `Le sujet est ouvert : ${heures}.`;

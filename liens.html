@@ -52,14 +52,10 @@
 <div class="agir"><a class="bouton" href="index.html">Voir les sujets</a></div>
 </div>
 <div>
-<a class="annonce" id="annonce" href="concours-blanc.html"><strong>Concours blanc ENSEA</strong><span>Jeudi 31 décembre à 9 h, sur le site. Gratuit.</span></a>
+<a class="annonce" id="annonce" href="concours-blanc.html"><strong>Concours blanc ENSEA</strong><span>Le sujet et le corrigé sont en ligne. Gratuit.</span></a>
 <script>
-// The mock exam of 31 December 2026: what the line says follows the date, and it leaves on 11 January.
-(function (a, t) {
-  if (t >= Date.UTC(2027, 0, 11)) a.hidden = true;
-  else if (t >= Date.UTC(2027, 0, 1)) a.lastChild.textContent = "Le sujet est en ligne. Gratuit.";
-  else if (t >= Date.UTC(2026, 11, 31, 9)) a.lastChild.textContent = "Le sujet est ouvert. Vous avez 3 heures. Gratuit.";
-})(document.getElementById("annonce"), Date.now());
+// The mock exam of 31 December 2026 is over: the line leaves on 11 January.
+if (Date.now() >= Date.UTC(2027, 0, 11)) document.getElementById("annonce").hidden = true;
 </script>
 <div class="a-vendre">
 <section class="carte-cv">
