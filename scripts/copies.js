@@ -94,7 +94,7 @@ for (const r of document.querySelectorAll('[name="tri"]')) r.addEventListener("c
 
 $("copier").addEventListener("click", async () => {
   const n = notees();
-  const texte = ["Résultats du concours blanc ENSEA", `${pluriel(n.length, "copie")} ${n.length > 1 ? "corrigées" : "corrigée"}`, "",
+  const texte = ["Les admis du concours blanc ENSEA", `${n.filter((k) => k.note >= 10).length} admis`, "",
     ...n.filter((k) => k.note >= 10).map((k) => `${n.filter((x) => x.note > k.note).length + 1}. ${k.nom} : ${nombre(k.note)}/20`)].join("\n");
   try { await navigator.clipboard.writeText(texte); dire("Liste copiée : les notes à partir de 10."); } catch { dire("Copie impossible sur cet appareil."); }
 });

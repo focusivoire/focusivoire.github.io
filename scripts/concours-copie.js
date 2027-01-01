@@ -114,12 +114,12 @@ export function copies(c, { maintenant, avant, change }) {
       const r = await rpcPublic("resultats_concours", { p_copie: copie.id || null });
       if (!r.publie) return;
       $("bilan").textContent = r.liste.length
-        ? `${r.corriges} copies corrigées, ${r.liste.length} admis au concours blanc, avec 10 sur 20 ou plus.`.replace(/^1 copies corrigées/, "1 copie corrigée")
-        : `${r.corriges} copies corrigées.`;
+        ? `${r.liste.length} admis`
+        : "Aucun admis cette fois.";
       if (r.moi) {
         $("ma-note").hidden = false;
         $("ma-note").replaceChildren(...(r.moi.note === null ? [`Votre copie, numéro ${r.moi.numero}, n’est pas encore notée.`]
-          : ["Votre note : ", el("strong", `${nombre(r.moi.note)} / 20`), `, ${rang(r.moi.rang)} sur ${r.corriges}.${r.moi.mot ? ` ${r.moi.mot}` : ""}`]));
+          : ["Votre note : ", el("strong", `${nombre(r.moi.note)} / 20`), `, ${rang(r.moi.rang)}.${r.moi.mot ? ` ${r.moi.mot}` : ""}`]));
       }
       $("classement").replaceChildren(...r.liste.map((x) => {
         const li = el("li");
